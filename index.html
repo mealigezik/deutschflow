@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101a2e">
+  <meta name="description" content="Almanca B2–C1 dersleri, YouTube videoları, haftalık hedefler ve cihazlar arası takip.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="DeutschFlow">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-180.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>DeutschFlow · B2 + C1</title>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Ana menü">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">D<span>↗</span></div>
+        <div><div class="brand-name">DeutschFlow<span class="brand-dot">.</span></div><div class="brand-caption">B2 + C1 LEARNING</div></div>
+      </div>
+      <p class="menu-label">ÇALIŞMA ALANIN</p>
+      <nav class="side-menu">
+        <button type="button" data-view="dashboard" class="nav-item active"><span class="nav-emoji">◫</span> Genel Bakış</button>
+        <button type="button" data-view="lessons" class="nav-item"><span class="nav-emoji">▤</span> Ders Kütüphanesi <span class="nav-counter">107</span></button>
+        <button type="button" data-view="stats" class="nav-item"><span class="nav-emoji">◴</span> İstatistikler</button>
+        <button type="button" data-view="settings" class="nav-item"><span class="nav-emoji">⚙</span> Ayarlar & Senkron</button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="sidebar-level">HEDEF YOLCULUĞU</div>
+        <div class="pathway"><span class="path-pass">B1 ✓</span><span>—</span><span class="path-current">B2</span><span>—</span><span>C1</span></div>
+        <div class="sidebar-progress-track"><div id="sidebar-progress" class="sidebar-progress-bar"></div></div>
+        <div class="sidebar-progress-bottom"><span id="sidebar-done">13 / 107 ders</span><span id="sidebar-percent">12%</span></div>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left"><span class="topbar-asterisk" aria-hidden="true">✳</span><span id="topbar-name">Öğrenme paneli</span><span class="topbar-divider">/</span><span class="topbar-muted">Kişisel çalışma alanın</span></div>
+        <div class="topbar-actions"><span id="network-status" class="network-status"><i></i> Cihazda kayıtlı</span><button type="button" id="cloud-button" class="topbar-account" title="Senkronizasyon ve hesap">☁ <span>Hesap</span></button></div>
+      </header>
+      <main id="app-content" class="content" aria-label="Uygulama içeriği"><div class="boot-screen">Derslerin hazırlanıyor…</div></main>
+      <footer class="site-footer"><span>DEUTSCHFLOW · B2/C1</span><span>Her küçük adım ilerlemedir. ✦</span></footer>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Mobil menü">
+    <button type="button" data-view="dashboard" class="mobile-nav-item active"><span class="mobile-nav-glyph">◫</span><span>Özet</span></button>
+    <button type="button" data-view="lessons" class="mobile-nav-item"><span class="mobile-nav-glyph">▤</span><span>Dersler</span></button>
+    <button type="button" data-view="stats" class="mobile-nav-item"><span class="mobile-nav-glyph">◴</span><span>Analiz</span></button>
+    <button type="button" data-view="settings" class="mobile-nav-item"><span class="mobile-nav-glyph">⚙</span><span>Ayarlar</span></button>
+  </nav>
+
+  <div id="modal-overlay" class="modal-overlay" hidden><div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-heading"><h2 id="modal-title"></h2><button type="button" class="close-modal" data-close-modal aria-label="Kapat">✕</button></div><div id="modal-body"></div></div></div>
+  <div id="toast-stack" class="toast-stack" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
