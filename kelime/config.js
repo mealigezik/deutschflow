@@ -1,0 +1,2 @@
+export const URL = "https://cciwxluamfmywgqlsqbw.supabase.co";
+export const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNjaXd4bHVhbWZteXdncWxzcWJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI0Mjg4MzYsImV4cCI6MjEwODAwNDgzNn0.XLcRD3KUDwxQove9BS_pIEYMyQwnehElPBxerGuWuF0";
