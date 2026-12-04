@@ -2,6 +2,8 @@ import {URL as SB,KEY} from './config.js';
 const $=id=>document.getElementById(id);
 const fields={word:'Almanca kelime',meaning:'Türkçe anlamı',explanation:'Basit Almanca açıklama',syn:'Eş / yakın anlamlılar',coll:'Kolokasyonlar',example:'Örnek cümle'};
 const sessionKey='deutschakademie-supabase-session-v1';
+const oauthVerifierKey='deutschakademie-google-verifier-v1';
+const redirectUrl=location.origin+location.pathname;
 let session=null,words=[],map=new Map(),progress={},edits={},events=[],queue=[],current=0,revealed=false,reverse=false,tab='study',libPage=1,editing=null,working=false,seen=new Set(),pending=null,test=false,chosen=null,choiceCard=null,choices=[];
 const day=t=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(t));
 const text=(el,t)=>el.textContent=t;
@@ -56,7 +58,36 @@ function openEdit(id){editing=id;let box=$('edit-fields');box.replaceChildren();
 $('edit-form').onsubmit=async e=>{e.preventDefault();const btn=e.submitter;btn.disabled=true;let data=Object.fromEntries(new FormData(e.target));try{if(session){await api('deutschakademie_edits?on_conflict=user_id,card_id',{method:'POST',prefer:'resolution=merge-duplicates,return=minimal',body:{user_id:session.user.id,card_id:editing,data}});report('Kelime değişikliği buluta kaydedildi.')}else report('Deneme modu · Değişiklik kalıcı değildir.');edits[editing]=data;$('edit-dialog').close();render();if(tab==='library')renderLibrary()}catch(e){text($('edit-error'),'Kaydedilemedi: '+e.message)}finally{btn.disabled=false}};
 $('original').onclick=()=>{let w=map.get(editing);for(let k of Object.keys(fields))$('edit-form').elements[k].value=w[k]};
 for(const b of document.querySelectorAll('dialog .close'))b.onclick=()=>b.closest('dialog').close();
-function accountDialog(){let active=!!session;$('login-fields').hidden=active;$('logout').hidden=!active;text($('auth-message'),active?'Giriş yapıldı: '+(session.user?.email||''):'');$('account').showModal()}
+async function checkGoogle(){
+ const b=$('google-login');b.disabled=true;text($('google-status'),'Google bağlantısı kontrol ediliyor…');
+ try{const settings=await req('/auth/v1/settings',{auth:false});b.disabled=!settings?.external?.google;text($('google-status'),b.disabled?'Google bağlantısı henüz etkinleştirilmedi.':'Google hesabınla şifre oluşturmadan giriş yap.')}
+ catch{ text($('google-status'),'Google bağlantısı şu anda doğrulanamadı. E-posta ile giriş yapabilirsin.')}
+}
+const base64url=bytes=>btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+$('google-login').onclick=async()=>{
+ const b=$('google-login');b.disabled=true;
+ try{
+  const verifier=base64url(crypto.getRandomValues(new Uint8Array(32)));
+  const challenge=base64url(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))));
+  sessionStorage.setItem(oauthVerifierKey,verifier);
+  const u=new URL(SB+'/auth/v1/authorize');
+  u.search=new URLSearchParams({provider:'google',redirect_to:redirectUrl,code_challenge:challenge,code_challenge_method:'s256',scopes:'openid email profile'}).toString();
+  location.assign(u.toString());
+ }catch(e){b.disabled=false;text($('google-status'),'Google girişi başlatılamadı: '+e.message)}
+};
+async function finishGoogle(){
+ const p=new URLSearchParams(location.search),code=p.get('code'),error=p.get('error_description')||p.get('error');
+ if(!code&&!error)return false;
+ history.replaceState(null,'',redirectUrl);
+ const verifier=sessionStorage.getItem(oauthVerifierKey);sessionStorage.removeItem(oauthVerifierKey);
+ if(error)throw Error('Google girişi tamamlanamadı: '+error);
+ if(!verifier)throw Error('Google giriş oturumu süresi doldu. Tekrar giriş yap.');
+ const data=await req('/auth/v1/token?grant_type=pkce',{method:'POST',auth:false,body:{auth_code:code,code_verifier:verifier}});
+ if(!data?.access_token||!data?.refresh_token)throw Error('Google giriş oturumu alınamadı.');
+ saveSession({...data,expires_at:Math.floor(Date.now()/1000)+(data.expires_in||3600)});
+ return true;
+}
+function accountDialog(){let active=!!session;$('login-fields').hidden=active;$('logout').hidden=!active;text($('auth-message'),active?'Giriş yapıldı: '+(session.user?.email||''):'');$('account').showModal();if(!active)checkGoogle()}
 $('account-btn').onclick=accountDialog;
 async function authenticate(signup){if(!$('auth-form').reportValidity())return;let f=$('auth-form'),email=f.elements.email.value.trim(),password=f.elements.password.value;text($('auth-message'),'Bağlanıyor...');try{let v=await req(signup?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{method:'POST',auth:false,body:{email,password}});if(!v.access_token){text($('auth-message'),'E-postana gelen doğrulama bağlantısını aç, sonra burada giriş yap.');return}saveSession({...v,expires_at:Math.floor(Date.now()/1000)+(v.expires_in||3600)});await loadCloud();f.reset();$('account').close()}catch(e){if(session){saveSession(null);resetPrivate();}text($('auth-message'),e.message)}}
 $('auth-form').onsubmit=e=>{e.preventDefault();authenticate(false)};$('signup').onclick=()=>authenticate(true);$('logout').onclick=async()=>{try{await req('/auth/v1/logout',{method:'POST'})}catch{}saveSession(null);resetPrivate();$('account').close();report('Deneme modu · Kalıcı takip için giriş yap.')};
@@ -64,4 +95,4 @@ $('test-toggle').onclick=()=>{if(working||pending)return;test=!test;revealed=fal
 $('mode').onchange=$('category').onchange=()=>{if(!pending){seen=new Set();rebuild()}};$('speak').onclick=e=>{e.stopPropagation();if('speechSynthesis' in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(actual(queue[current]).word);u.lang='de-DE';speechSynthesis.speak(u)}};
 let start=null,skip=false;const zone=$('swipe-zone');zone.onpointerdown=e=>{if(e.target.closest('button')||e.button!==0||working)return;start={x:e.clientX,y:e.clientY,id:e.pointerId};skip=false;zone.setPointerCapture(e.pointerId)};zone.onpointermove=e=>{if(!start||e.pointerId!==start.id)return;let x=e.clientX-start.x,y=e.clientY-start.y;if(Math.max(Math.abs(x),Math.abs(y))>12)skip=true;zone.style.transform='translate('+Math.max(-55,Math.min(55,x*.3))+'px,'+Math.max(-28,Math.min(28,y*.2))+'px)'};zone.onpointerup=e=>{if(!start)return;let x=e.clientX-start.x,y=e.clientY-start.y;start=null;zone.style.transform='';if(Math.max(Math.abs(x),Math.abs(y))<42)return;skip=true;if(Math.abs(x)>Math.abs(y))move(x>0?-1:1);else reveal(y<0)};zone.onpointercancel=()=>{start=null;skip=true;zone.style.transform=''};zone.onclick=e=>{if(skip){skip=false;return}if(!e.target.closest('button'))reveal()};zone.onkeydown=e=>{if(e.target!==zone)return;switch(e.key){case 'ArrowLeft':move(-1);break;case 'ArrowRight':move(1);break;case 'ArrowUp':reveal(true);break;case 'ArrowDown':reveal(false);break;case ' ':case 'Enter':reveal();break;default:return}e.preventDefault()};
 document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>grade(b.dataset.rate));document.querySelectorAll('nav [data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));$('search').oninput=()=>{libPage=1;renderLibrary()};$('lib-prev').onclick=()=>{libPage--;renderLibrary()};$('lib-next').onclick=()=>{libPage++;renderLibrary()};$('export').onclick=()=>{let a=make('a');let blob=new Blob([JSON.stringify({progress,edits,events,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='deutschakademie-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-async function boot(){try{const sets=await Promise.all(Array.from({length:6},(_,i)=>fetch('vocabulary-'+(i+1)+'.json?v=1').then(r=>{if(!r.ok)throw Error('Kelime listesi yüklenemedi');return r.json()})));words=sets.flat();map=new Map(words.map(w=>[w.id,w]));let select=$('category');select.append(new Option('Tüm konular','all'));for(const cat of [...new Set(words.map(w=>w.category))].sort())select.append(new Option(cat,cat));rebuild();let saved;try{saved=JSON.parse(localStorage.getItem(sessionKey))}catch{}if(saved?.refresh_token){saveSession(saved);try{await refresh();await loadCloud();return}catch(e){saveSession(null);resetPrivate();report('Bulut bağlantısı kurulamadı, tekrar giriş yap: '+e.message,true);return}}report('Deneme modu · Kalıcı ilerleme için giriş yap.')}catch(e){report(e.message,true)}}boot();
+async function boot(){try{const sets=await Promise.all(Array.from({length:6},(_,i)=>fetch('vocabulary-'+(i+1)+'.json?v=1').then(r=>{if(!r.ok)throw Error('Kelime listesi yüklenemedi');return r.json()})));words=sets.flat();map=new Map(words.map(w=>[w.id,w]));let select=$('category');select.append(new Option('Tüm konular','all'));for(const cat of [...new Set(words.map(w=>w.category))].sort())select.append(new Option(cat,cat));rebuild();try{if(await finishGoogle()){await loadCloud();return}}catch(e){saveSession(null);resetPrivate();report(e.message,true);return}let saved;try{saved=JSON.parse(localStorage.getItem(sessionKey))}catch{}if(saved?.refresh_token){saveSession(saved);try{await refresh();await loadCloud();return}catch(e){saveSession(null);resetPrivate();report('Bulut bağlantısı kurulamadı, tekrar giriş yap: '+e.message,true);return}}report('Deneme modu · Kalıcı ilerleme için giriş yap.')}catch(e){report(e.message,true)}}boot();
