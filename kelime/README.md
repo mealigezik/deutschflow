@@ -35,3 +35,8 @@ Yetkili ChatGPT Supabase bağlantısıyla `select public.deutschakademie_add_car
 - Official existing Bilge Panter logo from the VakaLab V4 brand asset (resized, not redesigned).
 - Premium study-focused layout, desktop sidebar, mobile bottom navigation, light/dark theme, consistent controls, color-coded recall ratings.
 - Shared and personal card counts displayed separately. No database or authentication changes.
+
+## v8 - Mobile-first single-screen study
+- Filters, language direction, shuffle and install controls moved to a separate settings sheet.
+- Fixed-height viewport study surface; answer replaces the front in place with a compact word header and independent scrolling details. Rating controls use a separate one-row footer and never overlay content.
+- Quiz content scrolls within the study surface; navigation and scoring remain available. No database or authentication changes.

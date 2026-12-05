@@ -217,3 +217,143 @@ dialog input,dialog textarea{display:block;font-weight:400;margin-top:5px}
 }
 @media(max-width:350px){.brand-name strong{font-size:.82rem}.brand-logo{width:35px;height:35px}.brand-name small{font-size:.61rem}.account-button{padding:8px}.header-actions .icon-button{width:34px}.workspace{padding-inline:10px}.toolbar{gap:4px}.card-tools button{font-size:.7rem}.gesture-guide{font-size:.62rem}.card-top{font-size:.68rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* V8: full-viewport learning surface, with a separate non-overlapping rating footer. */
+body.study-active{height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+body.study-active .site-header{flex:0 0 auto}
+body.study-active .header-inner{padding-block:8px;min-height:56px}
+body.study-active .brand-logo{width:37px;height:37px}
+body.study-active .workspace{flex:1;min-height:0;width:100%;padding-block:12px;align-items:stretch}
+body.study-active main{display:flex;flex-direction:column;min-height:0;height:100%;padding:0}
+#study{display:flex;flex:1;min-height:0;flex-direction:column;gap:8px;overflow:hidden}
+.study-top{display:flex;gap:8px;align-items:center;min-height:44px;flex-shrink:0}
+.study-top .icon{min-height:44px;width:44px;padding:0;background:transparent}
+.study-top .position{flex:1;min-width:0;gap:8px}
+.study-top .position b{font-size:.82rem;white-space:nowrap;line-height:1.15}
+.study-top .track{height:4px;min-width:14px}
+.top-divider{height:24px;width:1px;background:var(--line);margin:0 2px}
+#study-settings{background:var(--paper)}
+#test-toggle{height:44px;min-width:50px;font-size:.81rem;padding:8px 11px}
+#study-notice{flex:0 0 auto;color:var(--danger);font-size:.75rem;line-height:1.3;padding:6px 9px;border:1px solid var(--line);border-radius:8px;max-height:58px;overflow:auto}
+.study-stage{display:flex;flex:1;min-height:0;flex-direction:column;gap:8px;overflow:hidden;position:relative}
+#card{display:flex;flex-direction:column;flex:1;min-height:0;border-radius:20px;box-shadow:none;background:var(--paper);overflow:hidden}
+#card:before{display:none}
+.card-meta{flex-shrink:0;display:flex;align-items:center;gap:9px;padding:6px 14px 0;min-height:45px}
+.card-meta .tag{font-size:.69rem;color:var(--muted);max-width:initial}
+#card-number{color:var(--muted);font-size:.69rem;white-space:nowrap}
+.card-meta #edit{width:40px;height:40px;min-height:40px;padding:0;background:transparent;border-color:transparent;border-radius:9px}
+.card-meta #edit svg{width:18px;height:18px}
+#swipe-zone{flex:1;min-height:0!important;display:flex;flex-direction:column;justify-content:center;overflow:hidden;touch-action:none}
+.word-area{padding:10px 24px 23px;display:flex;justify-content:center;align-items:center;gap:18px;min-height:0}
+.word-labels{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:.76rem;color:var(--muted);line-height:1.25}
+.word-labels #side-label{font-weight:600}
+.word-labels #level{font-size:inherit;font-weight:500;gap:5px}
+.word-labels #level:before{width:5px;height:5px}
+.word-line{display:flex;flex-direction:column;align-items:center;gap:16px;max-width:100%;min-width:0}
+#word{font-size:clamp(2rem,7.3vw,3.8rem);line-height:1.12;letter-spacing:-.05em;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+#speak{min-height:44px;padding:8px 15px;margin:0;font-size:.8rem}
+#gesture-hint{margin:0;font-size:.72rem}
+#card.open #swipe-zone{flex:0 0 auto;overflow:visible}
+#card.open .word-area{align-items:flex-start;text-align:left;padding:3px 17px 9px;gap:6px}
+#card.open .word-labels{justify-content:flex-start;font-size:.71rem}
+#card.open .word-line{flex-direction:row;align-items:center;gap:8px;width:100%;justify-content:space-between}
+#card.open #word{font-size:clamp(1.45rem,4.7vw,2rem);line-height:1.18;letter-spacing:-.04em;text-align:left;overflow-wrap:anywhere;min-width:0;max-width:100%;flex:1}
+#card.open #speak{width:42px;height:42px;min-height:42px;flex:none;padding:0;border-radius:10px}
+#card.open #speak span{display:none}
+#card.open #gesture-hint{display:none}
+#details{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;padding:10px 17px 18px;border-top:1px solid var(--line);scrollbar-width:thin}
+#details:focus-visible{outline-offset:-3px}
+#details .meaning{margin:0 0 11px;font-size:clamp(1.15rem,4vw,1.42rem);line-height:1.35;font-weight:740;letter-spacing:-.015em}
+#details .detail{padding:8px 0 9px}
+#details .detail b{font-size:.68rem;line-height:1.3;margin-bottom:3px}
+#details .detail p{font-size:.9rem;line-height:1.48}
+.study-actions{flex:0 0 auto;min-height:52px;display:flex;align-items:stretch}
+.study-actions > .wide{margin:0;min-height:52px}
+#grades{position:static!important;width:100%;padding:0!important;margin:0!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px;background:transparent;border:0;align-items:stretch;z-index:auto}
+#grades button{min-height:52px;font-weight:750;line-height:1.15;gap:3px;font-size:.82rem;padding:6px 2px}
+#grades small{font-size:.68rem;line-height:1.15}
+#study .gesture-guide{flex:0 0 auto;justify-content:space-between;margin:0 2px;font-size:.66rem;line-height:1.25}
+#study .gesture-guide span{white-space:nowrap}
+.study-stage #empty{flex:1;display:grid;align-content:center;justify-items:center}
+.study-stage.quiz-stage{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.study-stage.quiz-stage #card{flex:0 0 auto;min-height:0}
+.study-stage.quiz-stage #card #swipe-zone{min-height:125px!important}
+.study-stage.quiz-stage #card.open #swipe-zone{min-height:0!important}
+.study-stage.quiz-stage #card .word-area{padding:12px 18px;gap:7px}
+.study-stage.quiz-stage #card #word{font-size:clamp(1.25rem,4.6vw,1.85rem);line-height:1.35}
+.study-stage.quiz-stage #card.open #details{flex:auto;overflow:visible;min-height:auto}
+.study-stage #choices{gap:7px;margin:0;flex:0 0 auto}
+.study-stage #choices button{min-height:49px;font-size:.86rem;padding:9px;line-height:1.3}
+.study-stage #answer-form{margin:0;padding:9px;flex:0 0 auto}
+#study.testing .gesture-guide{display:none}
+#study.testing .study-actions{min-height:0}
+#study.testing .study-actions:has(#test-next[hidden]){display:none}
+#study-settings-dialog .sync-strip{padding:8px 0 14px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;font-size:.76rem;margin:0 0 13px;border-bottom:1px solid var(--line)}
+#study-settings-dialog .toolbar{display:flex;flex-direction:column;align-items:stretch;gap:13px;margin:0 0 16px}
+#study-settings-dialog .filter-field label{font-size:.82rem}
+#study-settings-dialog .toolbar select{font-size:.93rem}
+#study-settings-dialog #shuffle{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font-size:.9rem}
+#study-settings-dialog #shuffle:after{content:"Kartları karıştır"}
+#study-settings-dialog #test-panel{margin-bottom:13px;flex-wrap:wrap;background:transparent}
+#study-settings-dialog #test-panel select{max-width:none;flex:1;min-width:140px}
+.settings-direction{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:.85rem;padding:8px 0}
+#study-settings-dialog #install{margin-top:11px}
+body.study-active .workspace:has(#grades:not([hidden])){padding-bottom:12px}
+@media(min-width:851px){body.study-active .workspace{padding-top:16px;padding-bottom:15px}body.study-active main{max-width:790px}body.study-active #study{gap:11px}.study-top{max-width:100%}#card.open .word-area{padding-inline:26px}#details{padding-inline:26px}.card-meta{padding-inline:22px}.word-area{gap:20px}.study-actions{min-height:54px}#grades button{font-size:.9rem}}
+@media(max-width:850px){
+ body.study-active .header-inner{padding:7px 12px;min-height:51px}
+ body.study-active .workspace{display:flex;flex-direction:column;margin:0;padding:8px 10px 0!important;gap:0;min-height:0;height:auto}
+ body.study-active main{flex:1;min-height:0;height:auto;max-width:620px;width:100%;padding:0}
+ body.study-active nav{order:2;position:static;inset:auto;flex:0 0 auto;width:calc(100% + 20px);margin:6px -10px 0;padding:3px 5px calc(3px + env(safe-area-inset-bottom));height:calc(54px + env(safe-area-inset-bottom));display:grid;align-items:center;gap:0}
+ body.study-active nav button{min-height:44px;height:44px;gap:3px;padding:2px;font-size:.65rem}
+ body.study-active nav button svg{width:19px;height:19px}
+ body.study-active nav button.selected svg{padding:3px 8px;border-radius:7px}
+ body.study-active .brand-logo{width:32px;height:32px}
+ body.study-active .brand-name strong{font-size:.85rem}
+ body.study-active .brand-name small{font-size:.65rem}
+ body.study-active .brand{gap:6px}
+ body.study-active .header-actions{gap:3px}
+ body.study-active .header-actions .icon-button{width:34px}
+ body.study-active .account-button{min-height:39px;font-size:.73rem;padding:7px 10px}
+ #study{gap:6px}
+ .study-top{gap:5px;min-height:42px}
+ .study-top .icon{width:38px;min-height:42px}
+ #test-toggle{min-width:45px;height:42px;min-height:42px;padding:6px 8px;font-size:.75rem}
+ .study-top .position{gap:6px}
+ .study-top .position b{font-size:.76rem}
+ .top-divider{margin:0;height:22px}
+ #card{border-radius:16px}
+ .card-meta{padding:3px 11px 0;min-height:39px}
+ .card-meta #edit{height:36px;width:36px;min-height:36px}
+ #card.open .word-area{padding:0 12px 8px;gap:5px}
+ #details{padding:8px 12px 14px}
+ #details .detail p{font-size:.89rem}
+ #details .meaning{font-size:1.17rem;margin-bottom:9px}
+ #details .detail{padding:7px 0}
+ .study-actions{min-height:48px}
+ .study-actions>.wide{min-height:48px}
+ #grades button{min-height:48px;font-size:.77rem}
+ #grades small{font-size:.65rem}
+ #study .gesture-guide{font-size:.62rem}
+ #study-settings-dialog{margin:auto 0 0;width:100%;max-width:none;border-radius:20px 20px 0 0;max-height:calc(100dvh - 20px);padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+}
+@media(max-width:350px){.study-top{gap:4px}.study-top .icon{width:34px}.study-top .position b{font-size:.71rem}#test-toggle{min-width:40px;padding:6px}#study .gesture-guide{font-size:.58rem}#details .detail p{font-size:.84rem}}
+@media(max-height:550px) and (max-width:850px){
+ body.study-active .header-inner{min-height:43px;padding-block:2px}
+ body.study-active nav{height:calc(48px + env(safe-area-inset-bottom));margin-top:3px}
+ body.study-active .workspace{padding-top:4px!important}
+ #study{gap:4px}.study-top{min-height:36px}.study-top .icon,#test-toggle{height:36px;min-height:36px}
+ #study .gesture-guide{display:none}
+ .card-meta{min-height:32px;padding-top:0}.card-meta #edit{min-height:32px;height:32px}
+ #card.open .word-area{gap:3px;padding-bottom:4px}
+ #card.open #speak{height:34px;width:34px;min-height:34px}
+ #details{padding-top:6px}
+ .word-area{gap:9px;padding-block:10px}
+ .word-line{gap:8px}
+}
+#word.long-word{font-size:clamp(1.35rem,5vw,2.4rem);line-height:1.24}
+#word.very-long-word{font-size:clamp(1.05rem,3.8vw,1.8rem);line-height:1.35}
+#card.open #word.long-word{font-size:clamp(1.1rem,3.4vw,1.55rem)}
+#card.open #word.very-long-word{font-size:1rem}
+#details::-webkit-scrollbar{width:5px}
+#details::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
