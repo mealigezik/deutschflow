@@ -1,5 +1,25 @@
 plugins { id 'com.android.application' }
+def releaseKeyPath = System.getenv('DEUTSCHFLOW_UPLOAD_KEYSTORE')
+def releaseKeyPassword = System.getenv('DEUTSCHFLOW_UPLOAD_STORE_PASSWORD')
+def releaseKeyAlias = System.getenv('DEUTSCHFLOW_UPLOAD_KEY_ALIAS')
+def releaseKeyPass = System.getenv('DEUTSCHFLOW_UPLOAD_KEY_PASSWORD')
+def signingReady = [releaseKeyPath, releaseKeyPassword, releaseKeyAlias, releaseKeyPass].every { it }
 android {
+    signingConfigs {
+        if (signingReady) {
+            release {
+                storeFile file(releaseKeyPath)
+                storePassword releaseKeyPassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPass
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (signingReady) signingConfig signingConfigs.release
+        }
+    }
     namespace 'com.bilgepanter.deutschflow'
     compileSdk 36
     defaultConfig {
