@@ -1,0 +1,49 @@
+name: Build signed DeutschFlow Play bundle
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  signed-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: ""
+          log-accepted-android-sdk-licenses: false
+      - run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Sign release with protected upload key
+        env:
+          KEYSTORE_B64: ${{ secrets.DEUTSCHFLOW_UPLOAD_KEYSTORE_B64 }}
+          DEUTSCHFLOW_UPLOAD_STORE_PASSWORD: ${{ secrets.DEUTSCHFLOW_UPLOAD_STORE_PASSWORD }}
+          DEUTSCHFLOW_UPLOAD_KEY_ALIAS: ${{ secrets.DEUTSCHFLOW_UPLOAD_KEY_ALIAS }}
+          DEUTSCHFLOW_UPLOAD_KEY_PASSWORD: ${{ secrets.DEUTSCHFLOW_UPLOAD_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$KEYSTORE_B64" || -z "$DEUTSCHFLOW_UPLOAD_STORE_PASSWORD" || -z "$DEUTSCHFLOW_UPLOAD_KEY_ALIAS" || -z "$DEUTSCHFLOW_UPLOAD_KEY_PASSWORD" ]]; then
+            echo "::error::Protected upload-key credentials must be configured before this workflow can build a Play release."
+            exit 1
+          fi
+          umask 077
+          export DEUTSCHFLOW_UPLOAD_KEYSTORE="$RUNNER_TEMP/deutschflow-upload.jks"
+          trap 'rm -f "$DEUTSCHFLOW_UPLOAD_KEYSTORE"' EXIT
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$DEUTSCHFLOW_UPLOAD_KEYSTORE"
+          unset KEYSTORE_B64
+          gradle -p kelime/android :app:bundleRelease
+          jarsigner -verify kelime/android/app/build/outputs/bundle/release/app-release.aab >/dev/null
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deutschflow-play-signed-aab
+          path: kelime/android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 7
