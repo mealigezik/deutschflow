@@ -15,3 +15,9 @@ Supabase Dashboard > Authentication > Sign In / Providers > Google bölümüne i
 Authentication > URL Configuration altında uygulama adresini (https://mealigezik.github.io/deutschflow/kelime/) yönlendirme listesine ekleyin.
 Google istemci secret değerini GitHub deposuna koymayın.
 Google sağlayıcısı Supabase'de etkinleşene kadar düğme devre dışı kalır. Uygulama parola toplamaz; giriş işlemi Google'ın kendi resmi sayfasında gerçekleşir.
+
+## ChatGPT ile otomatik kelime ekleme
+
+İlk 519 kartın kimlikleri sabittir. Yeni kelimeler Supabase `public.deutschakademie_cards` kataloğuna eklenir ve uygulama yeniden açıldığında, odaklandığında veya açıkken yaklaşık dakikada bir eşitlenir. Yeni kelimeler filtresi henüz çalışılmamış ek kartları gösterir; günlük plan yeni ChatGPT kartlarına öncelik verir. Katalog herkes için ortak eğitim kelimelerini içerir, öğrenme kayıtları kullanıcıya özeldir. Tarayıcıların kataloğa ekleme yetkisi yoktur.
+
+Yetkili ChatGPT Supabase bağlantısıyla `select public.deutschakademie_add_card(p_word, p_meaning, p_explanation, p_syn, p_coll, p_example);` işlevini çağır. Argümanlar metin olmalı: Almanca sözlük biçimi (isimlerde artikel), Türkçe anlam, basit Almanca açıklama, eş anlamlılar, kolokasyon, Almanca örnek ve Türkçe çeviri. SQL değerlerini güvenli biçimde kaçışla. Fonksiyon aynı sözcüğün tekrar eklenmesini engeller ve id ile added değerini döndürür. Kelime eklemek için GitHub sürüm dağıtımı gerekmez.

@@ -4,6 +4,7 @@ const fields={word:'Almanca kelime',meaning:'Türkçe anlamı',explanation:'Basi
 const sessionKey='deutschakademie-supabase-session-v1';
 const oauthVerifierKey='deutschakademie-google-verifier-v1';
 const redirectUrl=location.origin+location.pathname;
+let catalogSyncing=false, catalogReady=false;
 let session=null,words=[],map=new Map(),progress={},edits={},events=[],queue=[],current=0,revealed=false,reverse=false,tab='study',libPage=1,editing=null,working=false,seen=new Set(),pending=null,test=false,chosen=null,choiceCard=null,choices=[];
 const day=t=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(t));
 const text=(el,t)=>el.textContent=t;
@@ -23,12 +24,29 @@ async function loadCloud(){
  const [p,e,r]=await Promise.all([api('deutschakademie_progress?select=*'),api('deutschakademie_edits?select=card_id,data'),api('deutschakademie_reviews?select=review_id,card_id,rating,reviewed_at&order=reviewed_at.desc&limit=1000')]);
  progress=Object.fromEntries(p.map(x=>[x.card_id,x]));edits=Object.fromEntries(e.map(x=>[x.card_id,x.data]));events=r;seen=new Set();pending=null;report('Bulut kaydı aktif · Öğrenme verilerin gizli');rebuild();
 }
+function ensureCategories(){const select=$('category');if(!select.options.length)select.append(new Option('Tüm konular','all'));const known=new Set(Array.from(select.options,o=>o.value));for(const cat of [...new Set(words.map(w=>w.category))].sort())if(!known.has(cat))select.append(new Option(cat,cat));}
+async function syncCatalog(initial=false){
+ if(catalogSyncing||(!initial&&(!catalogReady||working||pending||$('edit-dialog').open)))return;
+ catalogSyncing=true;
+ try{
+  let after=519;const additions=[];
+  while(true){const rows=await req('/rest/v1/deutschakademie_cards?select=id,word,meaning,explanation,syn,coll,example,category,priority&id=gt.'+after+'&order=id.asc&limit=500',{auth:false});if(!Array.isArray(rows))throw Error('Kart kataloğu okunamadı');additions.push(...rows);if(rows.length<500)break;after=rows[rows.length-1].id;}
+  if(!initial&&(working||pending||revealed||test||$('edit-dialog').open))return;
+  const existing=new Set(words.map(w=>w.id));const fresh=additions.filter(w=>!existing.has(w.id));
+  if(fresh.length){const previous=queue[current],wasOpen=revealed,oldChoice=chosen;words=[...words,...fresh];map=new Map(words.map(w=>[w.id,w]));ensureCategories();
+   if(!initial){rebuild(previous);if(queue[current]===previous){revealed=wasOpen;chosen=oldChoice;render()}if(tab==='library')renderLibrary();if(tab==='progress')renderProgress();}
+  }
+  text($('catalog-status'),words.length+' kelime · '+words.filter(w=>w.id>519).length+' yeni ChatGPT kartı');catalogReady=true;
+ }catch(e){text($('catalog-status'),words.length+' kelime · Yeni kartlar henüz eşitlenemedi');catalogReady=true;}
+ finally{catalogSyncing=false;}
+}
 function resetPrivate(){progress={};edits={};events=[];seen=new Set();pending=null;rebuild()}
 function actual(id){return {...map.get(id),...edits[id]}}
 function rebuild(first){let mode=$('mode').value,cat=$('category').value,now=Date.now();let pool=words.filter(w=>cat==='all'||w.category===cat);
+ if(mode==='new')pool=pool.filter(w=>w.id>519&&!progress[w.id]).sort((a,b)=>b.id-a.id);
  if(mode==='weak')pool=pool.filter(w=>progress[w.id]&&(progress[w.id].lapses>0||progress[w.id].last_rating==='hard')).sort((a,b)=>progress[b.id].lapses-progress[a.id].lapses);
  if(mode==='due')pool=pool.filter(w=>progress[w.id]&&Number(progress[w.id].due_at)<=now).sort((a,b)=>Number(progress[a.id].due_at)-Number(progress[b.id].due_at));
- if(mode==='today'){let todayIds=new Set(events.filter(e=>day(e.reviewed_at)===day(now)).map(e=>e.card_id));let fresh=words.filter(w=>progress[w.id]&&progress[w.id].attempts===1&&todayIds.has(w.id)).length;const due=pool.filter(w=>progress[w.id]&&Number(progress[w.id].due_at)<=now);pool=[...due,...pool.filter(w=>!progress[w.id]).slice(0,Math.max(0,20-fresh))]}
+ if(mode==='today'){let todayIds=new Set(events.filter(e=>day(e.reviewed_at)===day(now)).map(e=>e.card_id));let fresh=words.filter(w=>progress[w.id]&&progress[w.id].attempts===1&&todayIds.has(w.id)).length;const due=pool.filter(w=>progress[w.id]&&Number(progress[w.id].due_at)<=now);pool=[...due,...pool.filter(w=>!progress[w.id]).sort((a,b)=>(b.id>519)-(a.id>519)||(a.id>519&&b.id>519?b.id-a.id:0)).slice(0,Math.max(0,20-fresh))]}
  queue=pool.map(w=>w.id).filter(id=>!seen.has(id));current=first&&queue.includes(first)?queue.indexOf(first):0;revealed=false;chosen=null;choiceCard=null;render();
 }
 function render(){
@@ -53,7 +71,7 @@ async function grade(rating){if(working||!revealed||!queue.length)return;const i
  }catch(e){report('Kaydedilemedi: '+e.message,true)}finally{working=false;document.querySelectorAll('[data-rate]').forEach(x=>x.disabled=false);render()}
 }
 function renderLibrary(){let query=$('search').value.toLocaleLowerCase('de-DE');let list=words.filter(w=>Object.values(actual(w.id)).join(' ').toLocaleLowerCase('de-DE').includes(query));let pages=Math.max(1,Math.ceil(list.length/25));libPage=Math.min(libPage,pages);let wrap=$('word-list');wrap.replaceChildren();for(const obj of list.slice((libPage-1)*25,libPage*25)){const w=actual(obj.id),row=make('div',undefined,'row'),open=make('button',undefined,'open-word'),edit=make('button','✎','edit-word');open.append(make('b',w.word),make('small',w.meaning));open.onclick=()=>{$('mode').value='all';$('category').value='all';seen=new Set();rebuild(w.id);setTab('study')};edit.setAttribute('aria-label',w.word+' düzenle');edit.onclick=()=>openEdit(w.id);row.append(open,edit);wrap.append(row)}text($('matches'),list.length+' sonuç');text($('lib-page'),libPage+' / '+pages);$('lib-prev').disabled=libPage===1;$('lib-next').disabled=libPage===pages}
-function renderProgress(){const vals=Object.values(progress),total=vals.reduce((s,p)=>s+Number(p.attempts),0),correct=vals.reduce((s,p)=>s+Number(p.correct),0),stats=$('stats');stats.replaceChildren();for(const [l,n] of [['Toplam kelime',words.length],['Çalışılan',vals.length],['Öğrenildi',vals.filter(p=>p.stage>=3).length],['Tekrar zamanı',vals.filter(p=>p.due_at<=Date.now()).length],['Doğruluk',total?Math.round(correct/total*100)+'%':'0%'],['Toplam değerlendirme',total]]){let b=make('div',undefined,'stat');b.append(make('small',l),make('strong',n));stats.append(b)}const dates=Array.from({length:7},(_,i)=>new Date(Date.now()-(6-i)*864e5));let counts=dates.map(t=>events.filter(e=>day(e.reviewed_at)===day(t)).length),max=Math.max(1,...counts);$('chart').replaceChildren();dates.forEach((t,i)=>{let b=make('div');let bar=make('i');bar.style.height=Math.round(counts[i]/max*85)+'%';b.append(make('span',counts[i]),bar,make('small',t.toLocaleDateString('tr-TR',{weekday:'short',timeZone:'Europe/Berlin'})));$('chart').append(b)});$('weak-list').replaceChildren();let weak=vals.filter(p=>p.lapses>0||p.last_rating==='hard').sort((a,b)=>b.lapses-a.lapses).slice(0,12);if(!weak.length)$('weak-list').append(make('p','Henüz zor kelime kaydı yok.','muted'));for(const p of weak){let w=actual(p.card_id),b=make('button',undefined,'open-word');b.append(make('b',w.word),make('small',w.meaning));b.onclick=()=>{$('mode').value='all';$('category').value='all';seen=new Set();rebuild(w.id);setTab('study')};let row=make('div',undefined,'row');row.append(b,make('span',p.lapses+' yanlış'));$('weak-list').append(row)}}
+function renderProgress(){const vals=Object.values(progress).filter(p=>map.has(p.card_id)),total=vals.reduce((s,p)=>s+Number(p.attempts),0),correct=vals.reduce((s,p)=>s+Number(p.correct),0),stats=$('stats');stats.replaceChildren();for(const [l,n] of [['Toplam kelime',words.length],['Çalışılan',vals.length],['Öğrenildi',vals.filter(p=>p.stage>=3).length],['Tekrar zamanı',vals.filter(p=>p.due_at<=Date.now()).length],['Doğruluk',total?Math.round(correct/total*100)+'%':'0%'],['Toplam değerlendirme',total]]){let b=make('div',undefined,'stat');b.append(make('small',l),make('strong',n));stats.append(b)}const dates=Array.from({length:7},(_,i)=>new Date(Date.now()-(6-i)*864e5));let counts=dates.map(t=>events.filter(e=>day(e.reviewed_at)===day(t)).length),max=Math.max(1,...counts);$('chart').replaceChildren();dates.forEach((t,i)=>{let b=make('div');let bar=make('i');bar.style.height=Math.round(counts[i]/max*85)+'%';b.append(make('span',counts[i]),bar,make('small',t.toLocaleDateString('tr-TR',{weekday:'short',timeZone:'Europe/Berlin'})));$('chart').append(b)});$('weak-list').replaceChildren();let weak=vals.filter(p=>p.lapses>0||p.last_rating==='hard').sort((a,b)=>b.lapses-a.lapses).slice(0,12);if(!weak.length)$('weak-list').append(make('p','Henüz zor kelime kaydı yok.','muted'));for(const p of weak){let w=actual(p.card_id),b=make('button',undefined,'open-word');b.append(make('b',w.word),make('small',w.meaning));b.onclick=()=>{$('mode').value='all';$('category').value='all';seen=new Set();rebuild(w.id);setTab('study')};let row=make('div',undefined,'row');row.append(b,make('span',p.lapses+' yanlış'));$('weak-list').append(row)}}
 function openEdit(id){editing=id;let box=$('edit-fields');box.replaceChildren();let w=actual(id);for(const [k,label] of Object.entries(fields)){let l=make('label',label),f=make(k==='word'?'input':'textarea');f.name=k;f.value=w[k]||'';f.required=['word','meaning','explanation','coll'].includes(k);f.maxLength=4000;if(k!=='word')f.rows=2;l.append(f);box.append(l)}text($('edit-error'),'');$('edit-dialog').showModal()}
 $('edit-form').onsubmit=async e=>{e.preventDefault();const btn=e.submitter;btn.disabled=true;let data=Object.fromEntries(new FormData(e.target));try{if(session){await api('deutschakademie_edits?on_conflict=user_id,card_id',{method:'POST',prefer:'resolution=merge-duplicates,return=minimal',body:{user_id:session.user.id,card_id:editing,data}});report('Kelime değişikliği buluta kaydedildi.')}else report('Deneme modu · Değişiklik kalıcı değildir.');edits[editing]=data;$('edit-dialog').close();render();if(tab==='library')renderLibrary()}catch(e){text($('edit-error'),'Kaydedilemedi: '+e.message)}finally{btn.disabled=false}};
 $('original').onclick=()=>{let w=map.get(editing);for(let k of Object.keys(fields))$('edit-form').elements[k].value=w[k]};
@@ -121,9 +139,8 @@ async function boot(){
  try{
   const sets=await Promise.all(Array.from({length:6},(_,i)=>fetch('vocabulary-'+(i+1)+'.json?v=1').then(r=>{if(!r.ok)throw Error('Kelime listesi yüklenemedi');return r.json()})));
   words=sets.flat();map=new Map(words.map(w=>[w.id,w]));
-  let select=$('category');select.append(new Option('Tüm konular','all'));
-  for(const cat of [...new Set(words.map(w=>w.category))].sort())select.append(new Option(cat,cat));
-  rebuild();await restoreGoogleOrSavedSession();
+  ensureCategories();await syncCatalog(true);rebuild();await restoreGoogleOrSavedSession();
+  window.addEventListener('focus',()=>syncCatalog());document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncCatalog()});setInterval(()=>{if(!document.hidden)syncCatalog()},60000);
  }catch(e){report(e.message,true)}
 }
 boot();
