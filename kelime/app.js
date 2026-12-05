@@ -104,6 +104,8 @@ function rebuild(first){let mode=$('mode').value,cat=$('category').value,now=Dat
  queue=pool.map(w=>w.id).filter(id=>!seen.has(id));current=first&&queue.includes(first)?queue.indexOf(first):0;revealed=false;chosen=null;choiceCard=null;render();
 }
 let renderedId=null,renderedRevealed=false,renderedTest=false,detailTab='explain',detailScroll=0;
+const wideAnswer=matchMedia('(min-width:1000px) and (min-height:740px)');
+wideAnswer.addEventListener('change',()=>{if(revealed&&studyMethod==='quick')render()});
 function examplePairs(value){
  return String(value||'').trim().split(/\n\s*\n|\s+\/\s+/).filter(Boolean).map(block=>{
   const parts=block.split(/\s+=\s+|\s+-\s+|\n/);return [parts.shift().trim(),parts.join(' ').trim()];
@@ -171,7 +173,7 @@ function renderAnswer(w,p,id,fresh){
  if(!fresh){const previous=d.querySelector('.answer-content');detailScroll=previous?.scrollTop||0}
  d.replaceChildren(head,controls,scroller,actions);
  function select(key,reset=true){
-  detailTab=key;for(const [k] of slots){groups[k].hidden=k!==key;buttons[k].setAttribute('aria-pressed',String(k===key));buttons[k].classList.toggle('selected',k===key)}
+  detailTab=key;const expanded=wideAnswer.matches&&!test;controls.hidden=expanded;scroller.classList.toggle('answer-spread',expanded);for(const [k] of slots){groups[k].hidden=!expanded&&k!==key;buttons[k].setAttribute('aria-pressed',String(k===key));buttons[k].classList.toggle('selected',k===key)}
   if(reset){scroller.scrollTop=0;detailScroll=0}
  }
  for(const [key] of slots)buttons[key].onclick=()=>select(key);
