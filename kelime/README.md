@@ -21,3 +21,12 @@ Google sağlayıcısı Supabase'de etkinleşene kadar düğme devre dışı kal�
 İlk 519 kartın kimlikleri sabittir. Yeni kelimeler Supabase `public.deutschakademie_cards` kataloğuna eklenir ve uygulama yeniden açıldığında, odaklandığında veya açıkken yaklaşık dakikada bir eşitlenir. Yeni kelimeler filtresi henüz çalışılmamış ek kartları gösterir; günlük plan yeni ChatGPT kartlarına öncelik verir. Katalog herkes için ortak eğitim kelimelerini içerir, öğrenme kayıtları kullanıcıya özeldir. Tarayıcıların kataloğa ekleme yetkisi yoktur.
 
 Yetkili ChatGPT Supabase bağlantısıyla `select public.deutschakademie_add_card(p_word, p_meaning, p_explanation, p_syn, p_coll, p_example);` işlevini çağır. Argümanlar metin olmalı: Almanca sözlük biçimi (isimlerde artikel), Türkçe anlam, basit Almanca açıklama, eş anlamlılar, kolokasyon, Almanca örnek ve Türkçe çeviri. SQL değerlerini güvenli biçimde kaçışla. Fonksiyon aynı sözcüğün tekrar eklenmesini engeller ve id ile added değerini döndürür. Kelime eklemek için GitHub sürüm dağıtımı gerekmez.
+
+
+## v6
+- FSRS-6 default weights, target recall 90%, 10-minute relearning; existing histories/intervals retained, memory estimates initialized on the next review.
+- Six quiz types: choice, writing, listening (browser German speech synthesis), article, cloze and collocation. Cloze/collocation only use cards with an exact matching expression.
+- Per-account personal cards and edits via RLS. Shared catalog remains available to everybody.
+- Personalized local rules-based coach and optional copy of a report for ChatGPT; no external AI secret or paid API.
+- Installable PWA. After first online load, cached shared cards and current-account progress can be studied offline. Evaluations queue on this device for idempotent sync upon reconnect. Login and new/edited personal cards require internet. Logout clears local account snapshot and requires pending evaluations to sync. Browser data deletion before syncing loses the queued evaluations. Speech availability offline depends on installed voices.
+- Database migration: upgrade-v6.sql.
