@@ -1,4 +1,5 @@
 import {rate,exercise,matches} from './learning.js';
+import {createImmersive,metrics,renderMetrics,SKILLS,cleanWord} from './immersive.js?v=10';
 import {URL as SB,KEY} from './config.js';
 const $=id=>document.getElementById(id);
 const fields={word:'Almanca kelime',meaning:'Türkçe anlamı',explanation:'Basit Almanca açıklama',syn:'Eş / yakın anlamlılar',coll:'Kolokasyonlar',example:'2 örnek cümle (Almanca = Türkçe; araya boş satır)'};
@@ -10,9 +11,50 @@ const snapshotKey=()=>session?.user?.id?'deutschakademie-v6-'+session.user.id:nu
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
 const put=(k,v)=>{if(k)localStorage.setItem(k,JSON.stringify(v))};
 const outbox=()=>read(snapshotKey()+'-outbox',[]);
+let studyMethod='quick',returnToQuick=false,skillEvents=[],enrichment={},skillSyncs=new Map();
+const adaptiveKey=()=>session?.user?.id?'deutschakademie-adaptive-'+session.user.id:'deutschakademie-adaptive-guest';
+const skillKey=(user)=>'deutschakademie-skills-'+user;
+const skillOutbox=(user)=>read(skillKey(user)+'-outbox',[]);
+function mergeSkills(...groups){return [...new Map(groups.flat().filter(x=>x&&x.attempt_id).map(e=>[e.attempt_id,e])).values()]}
+function cacheSkills(user){if(session?.user?.id===user)put(skillKey(user),skillEvents)}
+function restoreSkills(user){skillEvents=user?mergeSkills(read(skillKey(user),[]),skillOutbox(user)):[];$('adaptive-toggle').checked=read(adaptiveKey(),true)}
+async function flushSkills(user=session?.user?.id){
+ if(!user||session?.user?.id!==user)return;
+ if(skillSyncs.has(user))return skillSyncs.get(user);
+ const promise=(async()=>{
+  while(session?.user?.id===user){const rows=skillOutbox(user).slice(0,100);if(!rows.length)break;
+   await api('deutschakademie_skill_attempts?on_conflict=user_id,attempt_id',{method:'POST',prefer:'resolution=ignore-duplicates,return=minimal',body:rows});
+   const ids=new Set(rows.map(r=>r.attempt_id));put(skillKey(user)+'-outbox',skillOutbox(user).filter(r=>!ids.has(r.attempt_id)));
+  }
+ })();
+ skillSyncs.set(user,promise);try{await promise}finally{skillSyncs.delete(user)}
+}
+async function loadSkills(){
+ const user=session?.user?.id;if(!user)return;restoreSkills(user);
+ try{await flushSkills(user);const rows=[];let offset=0;
+  while(session?.user?.id===user){const page=await api('deutschakademie_skill_attempts?select=attempt_id,card_id,skill,success,evidence,mode,attempted_at,user_id&order=attempt_id.asc&limit=1000&offset='+offset);if(!Array.isArray(page))throw Error('Beceri kayıtları alınamadı');rows.push(...page);if(page.length<1000)break;offset+=page.length}
+  if(session?.user?.id===user){skillEvents=mergeSkills(rows,skillOutbox(user),skillEvents);cacheSkills(user)}
+ }catch(e){if(session?.user?.id===user)report('Beceri kayıtları cihazda saklanıyor; bulut eşitlemesi bekliyor.',true)}
+}
+function recordSkill(card,skill,success,evidence,mode){
+ const user=session?.user?.id;const row={attempt_id:crypto.randomUUID(),card_id:card,skill,success:!!success,evidence,mode,attempted_at:new Date().toISOString()};
+ if(user)row.user_id=user;skillEvents.push(row);
+ if(user){put(skillKey(user)+'-outbox',[...skillOutbox(user),row]);cacheSkills(user);flushSkills(user).catch(()=>{if(session?.user?.id===user)report('Beceri kaydı cihazda; bulut eşitlemesi bekliyor.',true)})}
+}
+async function saveMnemonic(id,note){
+ if(!map.has(id))throw Error('Kart bulunamadı');
+ const data={...(edits[id]||{}),mnemonic:note};
+ const user=session?.user?.id;if(user)await api('deutschakademie_edits?on_conflict=user_id,card_id',{method:'POST',prefer:'resolution=merge-duplicates,return=minimal',body:{user_id:user,card_id:id,data}});
+ if(user!==session?.user?.id)throw Error('Hesap değişti.');edits[id]=data;snapshot();return session?'Hafıza ipucun hesabına kaydedildi.':'Deneme modunda kaydedildi; kalıcılık için giriş yap.'
+}
+function speakGerman(value){
+ if(!value||!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined')return false;
+ window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(value);u.lang='de-DE';const voices=window.speechSynthesis.getVoices();const v=voices.find(x=>x.lang.toLowerCase().startsWith('de-de')&&x.localService)||voices.find(x=>x.lang.toLowerCase().startsWith('de'));if(v)u.voice=v;u.rate=.9;window.speechSynthesis.speak(u);return true;
+}
+
 function snapshot(){if(session)put(snapshotKey(),{progress,edits,events,personal:words.filter(w=>w.owner_id)})}
 function ownCards(rows){words=[...words.filter(w=>!w.owner_id),...rows];map=new Map(words.map(w=>[w.id,w]));ensureCategories();text($('catalog-status'),words.filter(w=>!w.owner_id).length+' ortak kelime'+(words.some(w=>w.owner_id)?' + '+words.filter(w=>w.owner_id).length+' kişisel':''))}
-function offlineRestore(){const snap=read(snapshotKey(),null);if(!snap)return false;ownCards(snap.personal);({progress,edits,events}=snap);rebuild();report('Çevrimdışı · '+outbox().length+' değerlendirme eşitlenmeyi bekliyor');return true}
+function offlineRestore(){const snap=read(snapshotKey(),null);if(!snap)return false;restoreSkills(session.user.id);imm.reset();ownCards(snap.personal);({progress,edits,events}=snap);rebuild();report('Çevrimdışı · '+outbox().length+' değerlendirme eşitlenmeyi bekliyor');return true}
 async function flushReviews(){if(!session)return;for(const item of outbox()){await api('rpc/deutschakademie_review_v2',{method:'POST',body:item});put(snapshotKey()+'-outbox',outbox().filter(x=>x.p_event!==item.p_event))}}
 let session=null,words=[],map=new Map(),progress={},edits={},events=[],queue=[],current=0,revealed=false,reverse=false,tab='study',libPage=1,editing=null,working=false,seen=new Set(),pending=null,test=false,chosen=null,choiceCard=null,choices=[];
 const day=t=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(t));
@@ -32,31 +74,31 @@ async function loadCloud(){
  await api('rpc/deutschakademie_claim_migration',{method:'POST',body:{}});await flushReviews();
  const own=await api('deutschakademie_cards?owner_id=eq.'+session.user.id+'&select=id,word,meaning,explanation,syn,coll,example,category,priority,owner_id&order=id.asc&limit=1000');ownCards(own);
  const [p,e,r]=await Promise.all([api('deutschakademie_progress?select=*'),api('deutschakademie_edits?select=card_id,data'),api('deutschakademie_reviews?select=review_id,card_id,rating,reviewed_at&order=reviewed_at.desc&limit=1000')]);
- progress=Object.fromEntries(p.map(x=>[x.card_id,x]));edits=Object.fromEntries(e.map(x=>[x.card_id,x.data]));events=r;seen=new Set();pending=null;snapshot();report('Bulut kaydı aktif · Öğrenme verilerin gizli');rebuild();
+ progress=Object.fromEntries(p.map(x=>[x.card_id,x]));edits=Object.fromEntries(e.map(x=>[x.card_id,x.data]));events=r;seen=new Set();pending=null;snapshot();report('Bulut kaydı aktif · Öğrenme verilerin gizli');await loadSkills();imm.reset();rebuild();
 }
 function ensureCategories(){const select=$('category'),previous=select.value;select.replaceChildren(new Option('Tüm konular','all'));for(const cat of [...new Set(words.map(w=>w.category))].sort())select.append(new Option(cat,cat));if([...select.options].some(o=>o.value===previous))select.value=previous;}
 async function syncCatalog(initial=false){
- if(catalogSyncing||(!initial&&(!catalogReady||working||pending||$('edit-dialog').open)))return;
+ if(catalogSyncing||(!initial&&(!catalogReady||working||pending||studyMethod!=='quick'||$('edit-dialog').open)))return;
  catalogSyncing=true;
  try{
   let after=519;const additions=[];
   while(true){const rows=await req('/rest/v1/deutschakademie_cards?select=id,word,meaning,explanation,syn,coll,example,category,priority&owner_id=is.null&id=gt.'+after+'&order=id.asc&limit=500',{auth:false});if(!Array.isArray(rows))throw Error('Kart kataloğu okunamadı');additions.push(...rows);if(rows.length<500)break;after=rows[rows.length-1].id;}
   if(!initial&&(working||pending||revealed||test||$('edit-dialog').open))return;
   put('deutschakademie-public-v6',additions);const existing=new Set(words.map(w=>w.id));const fresh=additions.filter(w=>!existing.has(w.id));
-  if(fresh.length){const previous=queue[current],wasOpen=revealed,oldChoice=chosen;words=[...words,...fresh];map=new Map(words.map(w=>[w.id,w]));ensureCategories();
+  if(fresh.length||additions.some(w=>JSON.stringify(map.get(w.id))!==JSON.stringify(w))){const previous=queue[current],wasOpen=revealed,oldChoice=chosen;const latest=new Map(additions.map(w=>[w.id,w]));words=[...words.map(w=>latest.get(w.id)||w),...fresh];map=new Map(words.map(w=>[w.id,w]));ensureCategories();
    if(!initial){rebuild(previous);if(queue[current]===previous){revealed=wasOpen;chosen=oldChoice;render()}if(tab==='library')renderLibrary();if(tab==='progress')renderProgress();}
   }
   text($('catalog-status'),words.filter(w=>!w.owner_id).length+' ortak kelime'+(words.some(w=>w.owner_id)?' + '+words.filter(w=>w.owner_id).length+' kişisel':''));catalogReady=true;
  }catch(e){text($('catalog-status'),words.length+' kelime · Yeni kartlar henüz eşitlenemedi');catalogReady=true;}
  finally{catalogSyncing=false;}
 }
-function resetPrivate(){ownCards([]);progress={};edits={};events=[];seen=new Set();pending=null;rebuild()}
+function resetPrivate(){restoreSkills(null);returnToQuick=false;imm.reset();ownCards([]);progress={};edits={};events=[];seen=new Set();pending=null;rebuild()}
 function actual(id){return {...map.get(id),...edits[id]}}
 function rebuild(first){let mode=$('mode').value,cat=$('category').value,now=Date.now();let pool=words.filter(w=>cat==='all'||w.category===cat);
  if(mode==='personal')pool=pool.filter(w=>w.owner_id);
  if(test)pool=pool.filter(w=>exercise(actual(w.id),$('test-kind').value,reverse));
  if(mode==='new')pool=pool.filter(w=>w.id>519&&!progress[w.id]).sort((a,b)=>b.id-a.id);
- if(mode==='weak')pool=pool.filter(w=>progress[w.id]&&(progress[w.id].lapses>0||progress[w.id].last_rating==='hard')).sort((a,b)=>progress[b.id].lapses-progress[a.id].lapses);
+ if(mode==='weak'){const missed=new Map();for(const e of skillEvents)if(!e.success)missed.set(e.card_id,(missed.get(e.card_id)||0)+1);pool=pool.filter(w=>(progress[w.id]&&(progress[w.id].lapses>0||progress[w.id].last_rating==='hard'))||missed.has(w.id)).sort((a,b)=>(Number(progress[b.id]?.lapses||0)+(missed.get(b.id)||0))-(Number(progress[a.id]?.lapses||0)+(missed.get(a.id)||0)))}
  if(mode==='due')pool=pool.filter(w=>progress[w.id]&&Number(progress[w.id].due_at)<=now).sort((a,b)=>Number(progress[a.id].due_at)-Number(progress[b.id].due_at));
  if(mode==='today'){let todayIds=new Set(events.filter(e=>day(e.reviewed_at)===day(now)).map(e=>e.card_id));let fresh=words.filter(w=>progress[w.id]&&progress[w.id].attempts===1&&todayIds.has(w.id)).length;const due=pool.filter(w=>progress[w.id]&&Number(progress[w.id].due_at)<=now);pool=[...due,...pool.filter(w=>!progress[w.id]).sort((a,b)=>(b.id>519)-(a.id>519)||(a.id>519&&b.id>519?b.id-a.id:0)).slice(0,Math.max(0,20-fresh))]}
  queue=pool.map(w=>w.id).filter(id=>!seen.has(id));current=first&&queue.includes(first)?queue.indexOf(first):0;revealed=false;chosen=null;choiceCard=null;render();
@@ -71,11 +113,21 @@ function renderExamples(value){
  const box=make('div',undefined,'detail examples');box.append(make('b','Beispielsätze · Örnek cümleler'));
  const pairs=examplePairs(value);
  if(!pairs.length)box.append(make('p','—'));
- for(const [i,[de,tr]] of pairs.entries()){const p=make('p',undefined,'example-pair');p.append(make('span',de,'example-de'));if(tr)p.append(make('span',tr,'example-tr'));box.append(p)}
+ for(const [i,[de,tr]] of pairs.entries()){const p=make('p',undefined,'example-pair');p.append(make('span',de,'example-de'));if(tr)p.append(make('span',tr,'example-tr'));const audio=make('button','Dinle','example-audio quiet');audio.type='button';audio.setAttribute('aria-label','Örnek cümleyi dinle');audio.onclick=()=>speakGerman(de);p.append(audio);box.append(p)}
  return box;
 }
 function render(){
  let id=queue[current],w=actual(id),p=progress[id],empty=!id;
+ const immersive=studyMethod!=='quick'&&!empty&&tab==='study';
+ $('study-stage').hidden=immersive;$('study-actions').hidden=immersive;$('gesture-guide').hidden=immersive;
+ $('test-toggle').hidden=studyMethod!=='quick';
+ for(const name of ['quick','deep','c1']){const b=$('method-'+name);b.classList.toggle('selected',studyMethod===name);b.setAttribute('aria-pressed',String(studyMethod===name))}
+ if(immersive){
+  $('study').classList.remove('testing');$('test-panel').hidden=true;$('prev').hidden=false;$('next').hidden=false;$('prev').disabled=current<=0||working||!!pending;$('next').disabled=current>=queue.length-1||working||!!pending;
+  text($('position'),(current+1)+' / '+queue.length);$('position-bar').style.width=(current+1)/queue.length*100+'%';imm.show(w,studyMethod);return;
+ }
+ if(!$('immersive').hidden)imm.hide();
+
  $('study').classList.toggle('testing',test);$('study-stage').classList.toggle('quiz-stage',test);
  if(renderedId!==id||renderedRevealed!==revealed||renderedTest!==test){$('study-stage').scrollTop=0;$('details').scrollTop=0;renderedId=id;renderedRevealed=revealed;renderedTest=test;}
  for(const node of ['card','reveal','prev','next','edit','reverse'])$(node).hidden=empty;
@@ -95,21 +147,38 @@ function render(){
   $('test-next').hidden=chosen===null;text($('test-next'),chosen===id?'Doğru · Sonraki soru':'Yanlış · Sonraki soru');
  } else {for(const b of document.querySelectorAll('[data-rate]')){let n=rate(p,b.dataset.rate).due_at-Date.now();b.querySelector('small').textContent=n<3600000?'10 dk':Math.round(n/864e5)+' gün'}}
  $('word').classList.toggle('long-word',$('word').textContent.length>45);$('word').classList.toggle('very-long-word',$('word').textContent.length>90);
- if(revealed){let d=$('details');let oldScroll=d.scrollTop;d.replaceChildren(make('p',w.meaning,'meaning'));for(const [k,l] of [['explanation','Einfach erklärt · Basit Almanca'],['syn','Synonyme · Eş / yakın anlamlılar'],['coll','Kollokationen · Kelime birliktelikleri']]){let box=make('div',undefined,'detail');box.append(make('b',l),make('p',w[k]||'—'));d.append(box)}d.append(renderExamples(w.example));d.scrollTop=oldScroll}
+ if(revealed){let d=$('details');let oldScroll=d.scrollTop;d.replaceChildren(make('p',w.meaning,'meaning'));for(const [k,l] of [['explanation','Einfach erklärt · Basit Almanca'],['syn','Synonyme · Eş / yakın anlamlılar'],['coll','Kollokationen · Kelime birliktelikleri']]){let box=make('div',undefined,'detail');box.append(make('b',l),make('p',w[k]||'—'));d.append(box)}d.append(renderExamples(w.example));const deep=make('button',p?.lapses>=2?'Bu kelimede zorlandın · Derin çalış':'Görsel ve sesli derin çalış','quiet wide detail-deep');deep.type='button';deep.onclick=()=>switchMethod('deep',true);const prof=make('button','Beceri profili','quiet wide detail-deep');prof.type='button';prof.onclick=()=>{text($('card-profile-title'),w.word);const box=$('card-profile-body');box.replaceChildren();renderMetrics(box,metrics(skillEvents,id));$('card-profile-dialog').showModal()};const actions=make('div',undefined,'detail-actions');actions.append(deep,prof);d.append(actions);d.scrollTop=oldScroll}
 }
-function move(delta){if(working||pending)return;let i=current+delta;if(i>=0&&i<queue.length){current=i;revealed=false;chosen=null;choiceCard=null;render();window.scrollTo({top:0,behavior:'instant'})}}
-function reveal(open=!revealed){if(!queue.length||working||test)return;revealed=open;render()}
+function move(delta){if(working||pending)return;let i=current+delta;if(i>=0&&i<queue.length){if(returnToQuick){returnToQuick=false;studyMethod='quick';imm.reset()}current=i;revealed=false;chosen=null;choiceCard=null;render();window.scrollTo({top:0,behavior:'instant'})}}
+const imm=createImmersive({root:$('immersive'),body:$('imm-body'),footer:$('imm-footer'),label:$('imm-label'),track:$('imm-track'),setMessage:report,getBank:()=>words,getMetadata:()=>enrichment,getEvents:()=>skillEvents,getProgress:id=>progress[id],record:recordSkill,saveNote:saveMnemonic,finish:r=>{revealed=true;return grade(r)},adaptiveEnabled:()=>$('adaptive-toggle').checked,speak:speakGerman});
+function switchMethod(m,keep=true){
+ if(working||pending||!['quick','deep','c1'].includes(m))return;
+ const prev=keep?queue[current]:null;imm.reset();returnToQuick=false;studyMethod=m;test=false;revealed=false;chosen=null;choiceCard=null;$('test-toggle').textContent='Test';$('test-toggle').setAttribute('aria-pressed','false');
+ if(!keep)seen=new Set();rebuild(prev);
+}
+for(const m of ['quick','deep','c1'])$('method-'+m).onclick=()=>switchMethod(m);
+$('imm-restart').onclick=()=>{imm.reset();render()};
+$('adaptive-toggle').onchange=()=>{put(adaptiveKey(),$('adaptive-toggle').checked);imm.reset();render()};
+function reveal(open=!revealed){if(!queue.length||working||test||studyMethod!=='quick')return;revealed=open;render()}
 function setTab(t){tab=t;document.body.classList.toggle('study-active',t==='study');for(const e of document.querySelectorAll('.screen'))e.hidden=e.id!==t;for(const b of document.querySelectorAll('nav button')){b.classList.toggle('selected',b.dataset.tab===t);if(b.dataset.tab===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}if(t==='library')renderLibrary();if(t==='progress')renderProgress();if(t==='coach')renderCoach();render();window.scrollTo(0,0)}
 async function grade(rating){if(!ready||working||syncing||!revealed||!queue.length)return;const id=queue[current];if(pending&&(pending.card!==id||pending.rating!==rating)){report('Önce kaydedilemeyen değerlendirmeyi yeniden dene.',true);return}working=true;document.querySelectorAll('[data-rate]').forEach(x=>x.disabled=true);
  try{const item={p_card:id,p_rating:rating,p_event:pending?.eventId||crypto.randomUUID(),p_client_ms:pending?.time||Date.now()};pending={card:id,rating,eventId:item.p_event,time:item.p_client_ms};
  if(session){try{if(outbox().length)await flushReviews();progress[id]=await api('rpc/deutschakademie_review_v2',{method:'POST',body:item});report('Bulut kaydı aktif · FSRS değerlendirmesi kaydedildi.')}catch(e){if(!e.network&&navigator.onLine)throw e;put(snapshotKey()+'-outbox',[...outbox().filter(x=>x.p_event!==item.p_event),item]);progress[id]=rate({...progress[id],card_id:id},rating,item.p_client_ms);report('Çevrimdışı · '+outbox().length+' değerlendirme bekliyor.')}}else{progress[id]=rate({...progress[id],card_id:id},rating,item.p_client_ms);report('Deneme modu · Kalıcı takip için giriş yap.')}
- events.unshift({review_id:item.p_event,card_id:id,rating,reviewed_at:new Date(item.p_client_ms).toISOString()});snapshot();pending=null;seen.add(id);queue.splice(current,1);if(current>=queue.length)current=Math.max(0,queue.length-1);revealed=false;chosen=null;choiceCard=null;window.scrollTo(0,0)
+ events.unshift({review_id:item.p_event,card_id:id,rating,reviewed_at:new Date(item.p_client_ms).toISOString()});
+ if(studyMethod==='quick'){let skill=test?({choice:reverse?'recall':'reading',write:reverse?'reading':'writing',listen:'listening',article:'writing',cloze:'recall',collocation:'collocation'}[$('test-kind').value]):'recall';recordSkill(id,skill,test?chosen===id:['good','easy'].includes(rating),test?'automatic':'self','quick')}
+ snapshot();pending=null;
+ // Second failed quick recall triggers a guided intervention on the same card.
+ if(studyMethod==='quick'&&!test&&rating==='again'&&$('adaptive-toggle').checked&&Number(progress[id]?.lapses||0)>=2){
+  studyMethod='deep';returnToQuick=true;imm.reset();revealed=false;chosen=null;choiceCard=null;report('Akıllı tekrar · Bu kelime için görsel ve sesli destek açıldı.');return;
+ }
+ if(returnToQuick&&studyMethod==='deep'){returnToQuick=false;studyMethod='quick';imm.reset()}
+ seen.add(id);queue.splice(current,1);if(current>=queue.length)current=Math.max(0,queue.length-1);revealed=false;chosen=null;choiceCard=null;window.scrollTo(0,0)
  }catch(e){report('Kaydedilemedi: '+e.message,true)}finally{working=false;document.querySelectorAll('[data-rate]').forEach(x=>x.disabled=false);render()}
 }
-function renderLibrary(){let query=$('search').value.toLocaleLowerCase('de-DE');let list=words.filter(w=>!$('personal-only').checked||w.owner_id).filter(w=>Object.values(actual(w.id)).join(' ').toLocaleLowerCase('de-DE').includes(query));let pages=Math.max(1,Math.ceil(list.length/25));libPage=Math.min(libPage,pages);let wrap=$('word-list');wrap.replaceChildren();for(const obj of list.slice((libPage-1)*25,libPage*25)){const w=actual(obj.id),row=make('div',undefined,'row'),open=make('button',undefined,'open-word'),edit=make('button','✎','edit-word');open.append(make('b',w.word),make('small',w.meaning));open.onclick=()=>{test=false;$('test-toggle').textContent='Test';$('test-toggle').setAttribute('aria-pressed','false');$('mode').value='all';$('category').value='all';seen=new Set();rebuild(w.id);setTab('study')};edit.setAttribute('aria-label',w.word+' düzenle');edit.onclick=()=>openEdit(w.id);row.append(open,edit);wrap.append(row)}text($('matches'),list.length+' sonuç');text($('lib-page'),libPage+' / '+pages);$('lib-prev').disabled=libPage===1;$('lib-next').disabled=libPage===pages}
-function renderProgress(){const vals=Object.values(progress).filter(p=>map.has(p.card_id)),total=vals.reduce((s,p)=>s+Number(p.attempts),0),correct=vals.reduce((s,p)=>s+Number(p.correct),0),stats=$('stats');stats.replaceChildren();for(const [l,n] of [['Toplam kelime',words.length],['Çalışılan',vals.length],['Öğrenildi',vals.filter(p=>p.stage>=3).length],['Tekrar zamanı',vals.filter(p=>p.due_at<=Date.now()).length],['Doğruluk',total?Math.round(correct/total*100)+'%':'0%'],['Toplam değerlendirme',total]]){let b=make('div',undefined,'stat');b.append(make('small',l),make('strong',n));stats.append(b)}const dates=Array.from({length:7},(_,i)=>new Date(Date.now()-(6-i)*864e5));let counts=dates.map(t=>events.filter(e=>day(e.reviewed_at)===day(t)).length),max=Math.max(1,...counts);$('chart').replaceChildren();dates.forEach((t,i)=>{let b=make('div');let bar=make('i');bar.style.height=Math.round(counts[i]/max*85)+'%';b.append(make('span',counts[i]),bar,make('small',t.toLocaleDateString('tr-TR',{weekday:'short',timeZone:'Europe/Berlin'})));$('chart').append(b)});$('weak-list').replaceChildren();let weak=vals.filter(p=>p.lapses>0||p.last_rating==='hard').sort((a,b)=>b.lapses-a.lapses).slice(0,12);if(!weak.length)$('weak-list').append(make('p','Henüz zor kelime kaydı yok.','muted'));for(const p of weak){let w=actual(p.card_id),b=make('button',undefined,'open-word');b.append(make('b',w.word),make('small',w.meaning));b.onclick=()=>{$('mode').value='all';$('category').value='all';seen=new Set();rebuild(w.id);setTab('study')};let row=make('div',undefined,'row');row.append(b,make('span',p.lapses+' yanlış'));$('weak-list').append(row)}}
+function renderLibrary(){let query=$('search').value.toLocaleLowerCase('de-DE');let list=words.filter(w=>!$('personal-only').checked||w.owner_id).filter(w=>Object.values(actual(w.id)).join(' ').toLocaleLowerCase('de-DE').includes(query));let pages=Math.max(1,Math.ceil(list.length/25));libPage=Math.min(libPage,pages);let wrap=$('word-list');wrap.replaceChildren();for(const obj of list.slice((libPage-1)*25,libPage*25)){const w=actual(obj.id),row=make('div',undefined,'row'),open=make('button',undefined,'open-word'),edit=make('button','✎','edit-word');open.append(make('b',w.word),make('small',w.meaning));open.onclick=()=>{studyMethod='quick';returnToQuick=false;imm.reset();test=false;$('test-toggle').textContent='Test';$('test-toggle').setAttribute('aria-pressed','false');$('mode').value='all';$('category').value='all';seen=new Set();rebuild(w.id);setTab('study')};edit.setAttribute('aria-label',w.word+' düzenle');edit.onclick=()=>openEdit(w.id);row.append(open,edit);wrap.append(row)}text($('matches'),list.length+' sonuç');text($('lib-page'),libPage+' / '+pages);$('lib-prev').disabled=libPage===1;$('lib-next').disabled=libPage===pages}
+function renderProgress(){const profile=$('skill-profile');profile.replaceChildren();renderMetrics(profile,metrics(skillEvents));const vals=Object.values(progress).filter(p=>map.has(p.card_id)),total=vals.reduce((s,p)=>s+Number(p.attempts),0),correct=vals.reduce((s,p)=>s+Number(p.correct),0),stats=$('stats');stats.replaceChildren();for(const [l,n] of [['Toplam kelime',words.length],['Çalışılan',vals.length],['Öğrenildi',vals.filter(p=>p.stage>=3).length],['Tekrar zamanı',vals.filter(p=>p.due_at<=Date.now()).length],['Doğruluk',total?Math.round(correct/total*100)+'%':'0%'],['Toplam değerlendirme',total]]){let b=make('div',undefined,'stat');b.append(make('small',l),make('strong',n));stats.append(b)}const dates=Array.from({length:7},(_,i)=>new Date(Date.now()-(6-i)*864e5));let counts=dates.map(t=>events.filter(e=>day(e.reviewed_at)===day(t)).length),max=Math.max(1,...counts);$('chart').replaceChildren();dates.forEach((t,i)=>{let b=make('div');let bar=make('i');bar.style.height=Math.round(counts[i]/max*85)+'%';b.append(make('span',counts[i]),bar,make('small',t.toLocaleDateString('tr-TR',{weekday:'short',timeZone:'Europe/Berlin'})));$('chart').append(b)});$('weak-list').replaceChildren();let weak=vals.filter(p=>p.lapses>0||p.last_rating==='hard').sort((a,b)=>b.lapses-a.lapses).slice(0,12);if(!weak.length)$('weak-list').append(make('p','Henüz zor kelime kaydı yok.','muted'));for(const p of weak){let w=actual(p.card_id),b=make('button',undefined,'open-word');b.append(make('b',w.word),make('small',w.meaning));b.onclick=()=>{$('mode').value='all';$('category').value='all';seen=new Set();rebuild(w.id);setTab('study')};let row=make('div',undefined,'row');row.append(b,make('span',p.lapses+' yanlış'));$('weak-list').append(row)}}
 function openEdit(id){adding=id===null;editing=id;text($('edit-title'),adding?'Kişisel kelime ekle':'Kelimeyi düzenle');$('original').hidden=adding;let box=$('edit-fields');box.replaceChildren();let w=adding?{}:actual(id);for(const [k,label] of Object.entries(fields)){let l=make('label',label),f=make(k==='word'?'input':'textarea');f.name=k;f.value=w[k]||'';f.required=['word','meaning','explanation','coll'].includes(k);f.maxLength=k==='word'?200:4000;if(k!=='word')f.rows=2;l.append(f);box.append(l)}text($('edit-error'),'');$('edit-dialog').showModal()}
-$('edit-form').onsubmit=async e=>{e.preventDefault();const btn=e.submitter;btn.disabled=true;let data=Object.fromEntries(new FormData(e.target));try{if(adding){if(!session)throw Error('Önce giriş yap');const result=await api('rpc/deutschakademie_add_personal',{method:'POST',body:Object.fromEntries(Object.entries(data).map(([k,v])=>['p_'+k,v]))});await loadCloud();report(result.added?'Kişisel kelime eklendi.':'Bu kelime zaten mevcut.');$('edit-dialog').close();renderLibrary();return;}if(session){await api('deutschakademie_edits?on_conflict=user_id,card_id',{method:'POST',prefer:'resolution=merge-duplicates,return=minimal',body:{user_id:session.user.id,card_id:editing,data}});report('Kelime değişikliği buluta kaydedildi.')}else report('Deneme modu · Değişiklik kalıcı değildir.');edits[editing]=data;snapshot();$('edit-dialog').close();render();if(tab==='library')renderLibrary()}catch(e){text($('edit-error'),'Kaydedilemedi: '+e.message)}finally{btn.disabled=false}};
+$('edit-form').onsubmit=async e=>{e.preventDefault();const btn=e.submitter;btn.disabled=true;let data=Object.fromEntries(new FormData(e.target));if(!adding&&edits[editing]?.mnemonic!==undefined)data.mnemonic=edits[editing].mnemonic;try{if(adding){if(!session)throw Error('Önce giriş yap');const result=await api('rpc/deutschakademie_add_personal',{method:'POST',body:Object.fromEntries(Object.entries(data).map(([k,v])=>['p_'+k,v]))});await loadCloud();report(result.added?'Kişisel kelime eklendi.':'Bu kelime zaten mevcut.');$('edit-dialog').close();renderLibrary();return;}if(session){await api('deutschakademie_edits?on_conflict=user_id,card_id',{method:'POST',prefer:'resolution=merge-duplicates,return=minimal',body:{user_id:session.user.id,card_id:editing,data}});report('Kelime değişikliği buluta kaydedildi.')}else report('Deneme modu · Değişiklik kalıcı değildir.');edits[editing]=data;snapshot();$('edit-dialog').close();render();if(tab==='library')renderLibrary()}catch(e){text($('edit-error'),'Kaydedilemedi: '+e.message)}finally{btn.disabled=false}};
 $('original').onclick=()=>{let w=map.get(editing);for(let k of Object.keys(fields))$('edit-form').elements[k].value=w[k]};
 for(const b of document.querySelectorAll('dialog .close'))b.onclick=()=>b.closest('dialog').close();
 async function checkGoogle(){
@@ -143,15 +212,15 @@ async function finishGoogle(){
 }
 function accountDialog(){let active=!!session;$('login-fields').hidden=active;$('logout').hidden=!active;text($('auth-message'),active?'Giriş yapıldı: '+(session.user?.email||''):'');$('account').showModal();if(!active)checkGoogle()}
 $('account-btn').onclick=accountDialog;
-$('logout').onclick=async()=>{if(working||syncing)return;if(outbox().length){try{await flushReviews()}catch{report('Bekleyen çevrimdışı kayıtlar var. İnternete bağlanıp tekrar dene.',true);$('account').close();return}}const key=snapshotKey();try{await req('/auth/v1/logout',{method:'POST'})}catch{}if(key)localStorage.removeItem(key);saveSession(null);resetPrivate();$('account').close();report('Deneme modu · Kalıcı takip için giriş yap.')};
-$('test-toggle').onclick=()=>{if(working||pending)return;test=!test;revealed=false;chosen=null;choiceCard=null;$('test-toggle').textContent=test?'Kart':'Test';$('test-toggle').setAttribute('aria-pressed',String(test));seen=new Set();rebuild();if(test)$('study-settings-dialog').showModal()};$('test-next').onclick=()=>{if(chosen!==null)grade(chosen===queue[current]?'good':'again')};$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('reveal').onclick=()=>reveal(true);$('reverse').onclick=()=>{reverse=!reverse;seen=new Set();rebuild()};$('edit').onclick=()=>openEdit(queue[current]);$('all').onclick=()=>{$('mode').value='all';$('category').value='all';seen=new Set();rebuild()};$('shuffle').onclick=()=>{if(!working&&!pending&&queue.length){current=Math.floor(Math.random()*queue.length);revealed=false;chosen=null;choiceCard=null;render()}};
-$('mode').onchange=$('category').onchange=()=>{if(!pending){seen=new Set();rebuild()}};$('speak').onclick=e=>{e.stopPropagation();if('speechSynthesis' in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(actual(queue[current]).word);u.lang='de-DE';speechSynthesis.speak(u)}};
+$('logout').onclick=async()=>{if(working||syncing)return;if(outbox().length){try{await flushReviews()}catch{report('Bekleyen çevrimdışı kayıtlar var. İnternete bağlanıp tekrar dene.',true);$('account').close();return}}try{await flushSkills()}catch{}const key=snapshotKey();try{await req('/auth/v1/logout',{method:'POST'})}catch{}if(key)localStorage.removeItem(key);saveSession(null);resetPrivate();$('account').close();report('Deneme modu · Kalıcı takip için giriş yap.')};
+$('test-toggle').onclick=()=>{if(working||pending||studyMethod!=='quick')return;test=!test;revealed=false;chosen=null;choiceCard=null;$('test-toggle').textContent=test?'Kart':'Test';$('test-toggle').setAttribute('aria-pressed',String(test));seen=new Set();rebuild();if(test)$('study-settings-dialog').showModal()};$('test-next').onclick=()=>{if(chosen!==null)grade(chosen===queue[current]?'good':'again')};$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('reveal').onclick=()=>reveal(true);$('reverse').onclick=()=>{reverse=!reverse;seen=new Set();rebuild()};$('edit').onclick=()=>openEdit(queue[current]);$('all').onclick=()=>{$('mode').value='all';$('category').value='all';seen=new Set();rebuild()};$('shuffle').onclick=()=>{if(!working&&!pending&&queue.length){current=Math.floor(Math.random()*queue.length);revealed=false;chosen=null;choiceCard=null;render()}};
+$('mode').onchange=$('category').onchange=()=>{if(!pending){seen=new Set();rebuild()}};$('speak').onclick=e=>{e.stopPropagation();speakGerman(cleanWord(actual(queue[current]).word))};
 let start=null,skip=false;const zone=$('swipe-zone');zone.onpointerdown=e=>{if(e.target.closest('button')||e.button!==0||working)return;start={x:e.clientX,y:e.clientY,id:e.pointerId};skip=false;zone.setPointerCapture(e.pointerId)};zone.onpointermove=e=>{if(!start||e.pointerId!==start.id)return;let x=e.clientX-start.x,y=e.clientY-start.y;if(Math.max(Math.abs(x),Math.abs(y))>12)skip=true;zone.style.transform='translate('+Math.max(-55,Math.min(55,x*.3))+'px,'+Math.max(-28,Math.min(28,y*.2))+'px)'};zone.onpointerup=e=>{if(!start)return;let x=e.clientX-start.x,y=e.clientY-start.y;start=null;zone.style.transform='';if(Math.max(Math.abs(x),Math.abs(y))<42)return;skip=true;if(Math.abs(x)>Math.abs(y))move(x>0?-1:1);else reveal(y<0)};zone.onpointercancel=()=>{start=null;skip=true;zone.style.transform=''};zone.onclick=e=>{if(skip){skip=false;return}if(!e.target.closest('button'))reveal()};zone.onkeydown=e=>{if(e.target!==zone)return;switch(e.key){case 'ArrowLeft':move(-1);break;case 'ArrowRight':move(1);break;case 'ArrowUp':reveal(true);break;case 'ArrowDown':reveal(false);break;case ' ':case 'Enter':reveal();break;default:return}e.preventDefault()};
 let detailStart=null;const detailPane=$('details');
 detailPane.onpointerdown=e=>{if(e.button!==0||working||test)return;detailStart={x:e.clientX,y:e.clientY,id:e.pointerId}};
 detailPane.onpointerup=e=>{if(!detailStart||detailStart.id!==e.pointerId)return;let x=e.clientX-detailStart.x,y=e.clientY-detailStart.y;detailStart=null;if(Math.abs(x)>55&&Math.abs(x)>Math.abs(y)*1.5)move(x>0?-1:1)};
 detailPane.onpointercancel=()=>{detailStart=null};
-document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>grade(b.dataset.rate));document.querySelectorAll('nav [data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));$('search').oninput=()=>{libPage=1;renderLibrary()};$('lib-prev').onclick=()=>{libPage--;renderLibrary()};$('lib-next').onclick=()=>{libPage++;renderLibrary()};$('export').onclick=()=>{let a=make('a');let blob=new Blob([JSON.stringify({progress,edits,events,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='deutschakademie-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>grade(b.dataset.rate));document.querySelectorAll('nav [data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));$('search').oninput=()=>{libPage=1;renderLibrary()};$('lib-prev').onclick=()=>{libPage--;renderLibrary()};$('lib-next').onclick=()=>{libPage++;renderLibrary()};$('export').onclick=()=>{let a=make('a');let blob=new Blob([JSON.stringify({progress,edits,events,skillEvents,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='deutschakademie-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 function readSavedSession(){try{return JSON.parse(localStorage.getItem(sessionKey))}catch{return null}}
 async function restoreGoogleOrSavedSession(){
  let callbackError=null;
@@ -177,8 +246,9 @@ async function restoreGoogleOrSavedSession(){
 }
 async function boot(){
  try{
+  try{const response=await fetch('enrichment.json?v=1');if(response.ok)enrichment=await response.json()}catch{}
   const sets=await Promise.all(Array.from({length:6},(_,i)=>fetch('vocabulary-'+(i+1)+'.json?v=2').then(r=>{if(!r.ok)throw Error('Kelime listesi yüklenemedi');return r.json()})));
-  words=[...sets.flat(),...read('deutschakademie-public-v6',[])];map=new Map(words.map(w=>[w.id,w]));
+  words=[...new Map([...sets.flat(),...read('deutschakademie-public-v6',[])].map(w=>[w.id,w])).values()];map=new Map(words.map(w=>[w.id,w]));
   ensureCategories();await syncCatalog(true);rebuild();await restoreGoogleOrSavedSession();ready=true;
   window.addEventListener('focus',()=>syncCatalog());document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncCatalog()});setInterval(()=>{if(!document.hidden)syncCatalog()},60000);
  }catch(e){report(e.message,true)}
@@ -191,9 +261,11 @@ $('answer-form').onsubmit=e=>{e.preventDefault();if(!test||chosen!==null||!quiz)
 $('add-word').onclick=()=>{if(!session){accountDialog();return}openEdit(null)};
 $('personal-only').onchange=()=>{libPage=1;renderLibrary()};
 function coachData(){const all=Object.values(progress).filter(p=>map.has(p.card_id)),due=all.filter(p=>p.due_at<=Date.now()),weak=all.filter(p=>p.lapses||p.last_rating==='hard').sort((a,b)=>b.lapses-a.lapses).slice(0,8),newCount=words.filter(w=>!progress[w.id]).length;return {all,due,weak,newCount}}
-function renderCoach(){const {all,due,weak,newCount}=coachData(),box=$('coach-plan');box.replaceChildren();box.append(make('h2','Bugünkü çalışma planı'),make('p',session?'Hesabındaki '+all.length+' kartın çalışma verisine göre.':'Deneme modundaki çalışma verilerine göre.'));const list=make('ol');for(const line of [due.length+' zamanı gelen kartı tekrar et.',Math.min(20,newCount)+' yeni kelime çalış.',weak.length?'Zorlandığın kelimeler: '+weak.map(p=>actual(p.card_id).word).join(', ')+'.':'Zorlandığın kelimeler henüz yok.','Test modunda yazma ve boşluk doldurma çalış.','Cümlelerde kelime birlikteliklerini kullan.'])list.append(make('li',line));box.append(list,make('p','FSRS hedefi: %90 hatırlama.','muted'))}
-$('coach-start').onclick=()=>{test=false;$('test-toggle').textContent='Test';$('test-toggle').setAttribute('aria-pressed','false');$('mode').value='today';$('category').value='all';seen=new Set();rebuild();setTab('study')};
-$('coach-copy').onclick=async()=>{const {all,due,weak,newCount}=coachData();const reportText='Almanca B2/C1 TestDaF koçum ol. Çalışılan: '+all.length+', tekrar zamanı: '+due.length+', yeni: '+newCount+'. Zor kelimeler: '+weak.map(p=>actual(p.card_id).word+' ('+p.lapses+' yanlış)').join(', ')+'. Bu verilere göre 20 dakikalık kişisel ders ve alıştırma oluştur.';try{await navigator.clipboard.writeText(reportText);report('Rapor kopyalandı. ChatGPT sohbetine yapıştırabilirsin.')}catch{report('Kopyalanamadı.',true)}};
+function renderCoach(){const {all,due,weak,newCount}=coachData(),box=$('coach-plan');box.replaceChildren();box.append(make('h2','Bugünkü çalışma planı'),make('p',session?'Hesabındaki '+all.length+' kartın çalışma verisine göre.':'Deneme modundaki çalışma verilerine göre.'));const list=make('ol');for(const line of [due.length+' zamanı gelen kartı tekrar et.',Math.min(20,newCount)+' yeni kelime çalış.',weak.length?'Zorlandığın kelimeler: '+weak.map(p=>actual(p.card_id).word).join(', ')+'.':'Zorlandığın kelimeler henüz yok.','Test modunda yazma ve boşluk doldurma çalış.','Cümlelerde kelime birlikteliklerini kullan.'])list.append(make('li',line));const m=metrics(skillEvents),focus=Object.entries(m).filter(([k,v])=>v.total&&v.correct/v.total<.8).sort((a,b)=>a[1].correct/a[1].total-b[1].correct/b[1].total)[0];box.append(list,make('p',focus?'Beceri önceliğin: '+SKILLS[focus[0]]+'.':'Beceri profili çalıştıkça kişiselleşir.','muted'),make('p','FSRS hedefi: %90 hatırlama.','muted'))}
+$('coach-start').onclick=()=>{studyMethod='quick';returnToQuick=false;imm.reset();test=false;$('test-toggle').textContent='Test';$('test-toggle').setAttribute('aria-pressed','false');$('mode').value='today';$('category').value='all';seen=new Set();rebuild();setTab('study')};
+$('coach-deep').onclick=()=>{const hasWeak=skillEvents.some(x=>!x.success)||Object.values(progress).some(p=>p.lapses||p.last_rating==='hard');$('mode').value=hasWeak?'weak':'today';$('category').value='all';switchMethod('deep',false);setTab('study')};
+$('coach-c1').onclick=()=>{$('mode').value='today';$('category').value='all';switchMethod('c1',false);setTab('study')};
+$('coach-copy').onclick=async()=>{const {all,due,weak,newCount}=coachData();const reportText='Almanca B2/C1 TestDaF koçum ol. Çalışılan: '+all.length+', tekrar zamanı: '+due.length+', yeni: '+newCount+'. Zor kelimeler: '+weak.map(p=>actual(p.card_id).word+' ('+p.lapses+' yanlış)').join(', ')+'. Beceriler: '+Object.entries(metrics(skillEvents)).map(([k,v])=>SKILLS[k]+': '+v.correct+'/'+v.total+' ('+v.self+' öz değerlendirme)').join('; ')+'. Bu verilere göre 20 dakikalık kişisel ders ve alıştırma oluştur.';try{await navigator.clipboard.writeText(reportText);report('Rapor kopyalandı. ChatGPT sohbetine yapıştırabilirsin.')}catch{report('Kopyalanamadı.',true)}};
 window.addEventListener('online',async()=>{if(!ready||working||syncing||!session)return;syncing=true;try{await loadCloud();await syncCatalog();if(tab==='progress')renderProgress();if(tab==='coach')renderCoach()}catch(e){report('Eşitleme bekliyor: '+e.message,true)}finally{syncing=false}});
 let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false});$('install').onclick=async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null;$('install').hidden=true}else report('Tarayıcı menüsünden Ana ekrana ekle veya Uygulamayı yükle seçeneğini kullan.')};window.addEventListener('appinstalled',()=>{$('install').hidden=true});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{});if(!matchMedia('(display-mode: standalone)').matches)$('install').hidden=false}
@@ -215,5 +287,6 @@ applyTheme(getTheme()||(themeQuery.matches?'dark':'light'));
 themeButton.onclick=()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem(themeKey,next)}catch{}applyTheme(next)};
 themeQuery.addEventListener('change',e=>{if(!getTheme())applyTheme(e.matches?'dark':'light')});
 
+$('adaptive-toggle').checked=read(adaptiveKey(),true);
 boot();
 
