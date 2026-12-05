@@ -30,3 +30,8 @@ Yetkili ChatGPT Supabase bağlantısıyla `select public.deutschakademie_add_car
 - Personalized local rules-based coach and optional copy of a report for ChatGPT; no external AI secret or paid API.
 - Installable PWA. After first online load, cached shared cards and current-account progress can be studied offline. Evaluations queue on this device for idempotent sync upon reconnect. Login and new/edited personal cards require internet. Logout clears local account snapshot and requires pending evaluations to sync. Browser data deletion before syncing loses the queued evaluations. Speech availability offline depends on installed voices.
 - Database migration: upgrade-v6.sql.
+
+## v7 - Bilge Panter visual identity
+- Official existing Bilge Panter logo from the VakaLab V4 brand asset (resized, not redesigned).
+- Premium study-focused layout, desktop sidebar, mobile bottom navigation, light/dark theme, consistent controls, color-coded recall ratings.
+- Shared and personal card counts displayed separately. No database or authentication changes.
