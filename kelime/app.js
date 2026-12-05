@@ -1,4 +1,4 @@
-import {createPlatform} from './platform.js?v=12.1';
+import {createPlatform} from './platform.js?v=12.2';
 import {tr as translate,LANGS} from './locale.js';
 import {rate,exercise,matches} from './learning.js';
 import {createImmersive,metrics,renderMetrics,SKILLS,cleanWord} from './immersive.js?v=10';
@@ -337,6 +337,6 @@ themeButton.onclick=()=>{const next=document.documentElement.dataset.theme==='da
 themeQuery.addEventListener('change',e=>{if(!getTheme())applyTheme(e.matches?'dark':'light')});
 
 $('adaptive-toggle').checked=read(adaptiveKey(),true);
-const platform=createPlatform({user:()=>session?.user?.id||null,api,onLanguage:setLanguage,goCards:()=>setTab('study'),goToday:()=>{$('mode').value='today';seen=new Set();rebuild();setTab('study')},stats:()=>({shared:words.filter(w=>!w.owner_id).length,personal:words.filter(w=>w.owner_id).length,due:Object.values(progress).filter(p=>map.has(p.card_id)&&p.due_at<=Date.now()).length,translated:language==='tr'?words.filter(w=>!w.owner_id).length:words.filter(w=>!w.owner_id&&displayed(w.id)._language===language).length}),speak:speakGerman});
+const platform=createPlatform({user:()=>session?.user?.id||null,api,onLanguage:setLanguage,goCards:()=>setTab('study'),goToday:()=>{$('mode').value='today';seen=new Set();rebuild();setTab('study')},goWord:id=>{studyMethod='quick';test=false;returnToQuick=false;imm.reset();$('mode').value='all';$('category').value='all';seen=new Set();rebuild(id);setTab('study')},relatedWords:source=>{const str=' '+source.toLocaleLowerCase('de-DE').replace(/[^\p{L}\p{N}]+/gu,' ')+' ';return words.filter(w=>!w.owner_id).filter(w=>{const x=w.word.replace(/^(der|die|das|ein|eine)\s+/i,'').replace(/\([^)]*\)/g,'').trim().toLocaleLowerCase('de-DE');return x.length>=4&&str.includes(' '+x+' ')}).slice(0,6)},stats:()=>({shared:words.filter(w=>!w.owner_id).length,personal:words.filter(w=>w.owner_id).length,due:Object.values(progress).filter(p=>map.has(p.card_id)&&p.due_at<=Date.now()).length,translated:language==='tr'?words.filter(w=>!w.owner_id).length:words.filter(w=>!w.owner_id&&displayed(w.id)._language===language).length}),speak:speakGerman});
 boot();
 
