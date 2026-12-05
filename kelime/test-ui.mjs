@@ -47,3 +47,16 @@ assert.match(ids['imm-label'].textContent,/Beceri profili/);assert(get('skill-me
 ids['method-c1'].onclick();assert.match(ids['imm-label'].textContent,/C1/);assert(get('imm-choices')||get('imm-prompt'));ids['method-quick'].onclick();assert.equal(ids.immersive.hidden,true);
 navs[2].onclick();assert(ids['skill-profile'].textContent.includes('Okuduğunu anlama'));assert(!ids['skill-profile'].textContent.includes('NaN'));
 console.log('PASS: deep flow, scene, mnemonic, family, speech fallback, typing, production, adaptive retry, C1, profile and normal return');
+// Academic track: original exercises and per-guest profile/attempt storage.
+navs[4].onclick();
+const plat=ids['flow-home'];
+let tiles=descend(plat,x=>x.className==='flow-grid').children;
+assert.equal(tiles.length,6);tiles[0].onclick();
+let qpanel=descend(plat,x=>x.className==='flow-panel');let q=descend(qpanel,x=>x.className==='flow-choice');assert(q);q.onclick();
+qpanel.children.at(-1).onclick();assert(descend(plat,x=>x.className==='flow-result'));assert.match(localStorage.getItem('deutschflow-v12-guest-attempts'),/objective/);
+descend(plat,x=>x.className==='flow-result').children.at(-1).onclick();
+tiles=descend(plat,x=>x.className==='flow-grid').children;tiles[2].onclick();qpanel=descend(plat,x=>x.className==='flow-panel');
+const response=descend(qpanel,x=>x.tag==='textarea');response.value='Ich lerne Deutsch.';qpanel.children.at(-2).onclick();
+const rubric=descend(plat,x=>x.className==='flow-rubric');assert(!rubric.hidden);rubric.children.at(-1).onclick();assert.match(localStorage.getItem('deutschflow-v12-guest-attempts'),/self/);
+descend(plat,x=>x.className==='flow-result').children.at(-1).onclick();descend(plat,x=>x.className==='flow-guide-button').onclick();assert.match(plat.textContent,/Üniversite rehberi/);
+console.log('PASS: academic practice, objective + self records, university guide');

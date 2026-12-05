@@ -8,3 +8,6 @@ The installable web app and Android wrapper use the same URL, Supabase Google OA
 5. Play Console account registration ($25 one-time as of 2026-12-05), identity verification, privacy policy and Data safety, account deletion and support contact. Secure in-app and web account deletion must be implemented and verified before store submission. New personal accounts generally require at least 12 continuous closed testers for 14 days. Confirm current rules in Play Console before submission.
 6. Upload signed AAB to internal test, then closed test and production only after review. Do not claim Play publication until accepted.
 This is a release configuration template, not a signed APK/AAB or published listing. No payments, credential generation or Play registration have been performed.
+
+## Included Android project
+The source Gradle project uses Google's official Android Browser Helper 2.8.0 and SDK 36. GitHub Actions builds a debug APK and unsigned release AAB for inspection. This is a browser-based shell using the existing web account, not a fully verified TWA until asset links are configured. Its package ID is provisional. The Android app must not be submitted without signing, origin verification, and the compliance steps above.

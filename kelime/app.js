@@ -1,4 +1,4 @@
-import {createPlatform} from './platform.js?v=12';
+import {createPlatform} from './platform.js?v=12.1';
 import {tr as translate,LANGS} from './locale.js';
 import {rate,exercise,matches} from './learning.js';
 import {createImmersive,metrics,renderMetrics,SKILLS,cleanWord} from './immersive.js?v=10';
@@ -269,7 +269,7 @@ let detailStart=null;const detailPane=$('details');
 detailPane.onpointerdown=e=>{if(e.button!==0||working||test||e.target.closest('button,input,textarea'))return;detailStart={x:e.clientX,y:e.clientY,id:e.pointerId}};
 detailPane.onpointerup=e=>{if(!detailStart||detailStart.id!==e.pointerId)return;let x=e.clientX-detailStart.x,y=e.clientY-detailStart.y;detailStart=null;if(Math.abs(x)>55&&Math.abs(x)>Math.abs(y)*1.5)move(x>0?-1:1)};
 detailPane.onpointercancel=()=>{detailStart=null};
-document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>grade(b.dataset.rate));document.querySelectorAll('nav [data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));$('search').oninput=()=>{libPage=1;renderLibrary()};$('lib-prev').onclick=()=>{libPage--;renderLibrary()};$('lib-next').onclick=()=>{libPage++;renderLibrary()};$('export').onclick=()=>{let a=make('a');let blob=new Blob([JSON.stringify({progress,edits,events,skillEvents,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='deutschakademie-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>grade(b.dataset.rate));document.querySelectorAll('nav [data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));$('search').oninput=()=>{libPage=1;renderLibrary()};$('lib-prev').onclick=()=>{libPage--;renderLibrary()};$('lib-next').onclick=()=>{libPage++;renderLibrary()};$('export').onclick=()=>{let a=make('a');let blob=new Blob([JSON.stringify({progress,edits,events,skillEvents,academic:platform.exportData(),exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='deutschakademie-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 function readSavedSession(){try{return JSON.parse(localStorage.getItem(sessionKey))}catch{return null}}
 async function restoreGoogleOrSavedSession(){
  let callbackError=null;
@@ -337,6 +337,6 @@ themeButton.onclick=()=>{const next=document.documentElement.dataset.theme==='da
 themeQuery.addEventListener('change',e=>{if(!getTheme())applyTheme(e.matches?'dark':'light')});
 
 $('adaptive-toggle').checked=read(adaptiveKey(),true);
-const platform=createPlatform({user:()=>session?.user?.id||null,api,onLanguage:setLanguage,goCards:()=>setTab('study'),stats:()=>({shared:words.filter(w=>!w.owner_id).length,personal:words.filter(w=>w.owner_id).length}),speak:speakGerman});
+const platform=createPlatform({user:()=>session?.user?.id||null,api,onLanguage:setLanguage,goCards:()=>setTab('study'),goToday:()=>{$('mode').value='today';seen=new Set();rebuild();setTab('study')},stats:()=>({shared:words.filter(w=>!w.owner_id).length,personal:words.filter(w=>w.owner_id).length,due:Object.values(progress).filter(p=>map.has(p.card_id)&&p.due_at<=Date.now()).length,translated:language==='tr'?words.filter(w=>!w.owner_id).length:words.filter(w=>!w.owner_id&&displayed(w.id)._language===language).length}),speak:speakGerman});
 boot();
 
