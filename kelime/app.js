@@ -1,7 +1,7 @@
 import {rate,exercise,matches} from './learning.js';
 import {URL as SB,KEY} from './config.js';
 const $=id=>document.getElementById(id);
-const fields={word:'Almanca kelime',meaning:'Türkçe anlamı',explanation:'Basit Almanca açıklama',syn:'Eş / yakın anlamlılar',coll:'Kolokasyonlar',example:'Örnek cümle'};
+const fields={word:'Almanca kelime',meaning:'Türkçe anlamı',explanation:'Basit Almanca açıklama',syn:'Eş / yakın anlamlılar',coll:'Kolokasyonlar',example:'2 örnek cümle (Almanca = Türkçe; araya boş satır)'};
 const sessionKey='deutschakademie-supabase-session-v1';
 const oauthVerifierKey='deutschakademie-google-verifier-v1';
 const redirectUrl=location.origin+location.pathname;
@@ -62,6 +62,18 @@ function rebuild(first){let mode=$('mode').value,cat=$('category').value,now=Dat
  queue=pool.map(w=>w.id).filter(id=>!seen.has(id));current=first&&queue.includes(first)?queue.indexOf(first):0;revealed=false;chosen=null;choiceCard=null;render();
 }
 let renderedId=null,renderedRevealed=false,renderedTest=false;
+function examplePairs(value){
+ return String(value||'').trim().split(/\n\s*\n|\s+\/\s+/).filter(Boolean).map(block=>{
+  const parts=block.split(/\s+=\s+|\s+-\s+|\n/);return [parts.shift().trim(),parts.join(' ').trim()];
+ });
+}
+function renderExamples(value){
+ const box=make('div',undefined,'detail examples');box.append(make('b','Beispielsätze · Örnek cümleler'));
+ const pairs=examplePairs(value);
+ if(!pairs.length)box.append(make('p','—'));
+ for(const [i,[de,tr]] of pairs.entries()){const p=make('p',undefined,'example-pair');p.append(make('span',de,'example-de'));if(tr)p.append(make('span',tr,'example-tr'));box.append(p)}
+ return box;
+}
 function render(){
  let id=queue[current],w=actual(id),p=progress[id],empty=!id;
  $('study').classList.toggle('testing',test);$('study-stage').classList.toggle('quiz-stage',test);
@@ -83,7 +95,7 @@ function render(){
   $('test-next').hidden=chosen===null;text($('test-next'),chosen===id?'Doğru · Sonraki soru':'Yanlış · Sonraki soru');
  } else {for(const b of document.querySelectorAll('[data-rate]')){let n=rate(p,b.dataset.rate).due_at-Date.now();b.querySelector('small').textContent=n<3600000?'10 dk':Math.round(n/864e5)+' gün'}}
  $('word').classList.toggle('long-word',$('word').textContent.length>45);$('word').classList.toggle('very-long-word',$('word').textContent.length>90);
- if(revealed){let d=$('details');let oldScroll=d.scrollTop;d.replaceChildren(make('p',w.meaning,'meaning'));for(const [k,l] of [['explanation','Einfach erklärt · Basit Almanca'],['syn','Synonyme · Eş / yakın anlamlılar'],['coll','Kollokationen · Kelime birliktelikleri'],['example','Beispielsatz · Örnek cümle']]){let box=make('div',undefined,'detail');box.append(make('b',l),make('p',w[k]||'—'));d.append(box)}d.scrollTop=oldScroll}
+ if(revealed){let d=$('details');let oldScroll=d.scrollTop;d.replaceChildren(make('p',w.meaning,'meaning'));for(const [k,l] of [['explanation','Einfach erklärt · Basit Almanca'],['syn','Synonyme · Eş / yakın anlamlılar'],['coll','Kollokationen · Kelime birliktelikleri']]){let box=make('div',undefined,'detail');box.append(make('b',l),make('p',w[k]||'—'));d.append(box)}d.append(renderExamples(w.example));d.scrollTop=oldScroll}
 }
 function move(delta){if(working||pending)return;let i=current+delta;if(i>=0&&i<queue.length){current=i;revealed=false;chosen=null;choiceCard=null;render();window.scrollTo({top:0,behavior:'instant'})}}
 function reveal(open=!revealed){if(!queue.length||working||test)return;revealed=open;render()}
@@ -165,7 +177,7 @@ async function restoreGoogleOrSavedSession(){
 }
 async function boot(){
  try{
-  const sets=await Promise.all(Array.from({length:6},(_,i)=>fetch('vocabulary-'+(i+1)+'.json?v=1').then(r=>{if(!r.ok)throw Error('Kelime listesi yüklenemedi');return r.json()})));
+  const sets=await Promise.all(Array.from({length:6},(_,i)=>fetch('vocabulary-'+(i+1)+'.json?v=2').then(r=>{if(!r.ok)throw Error('Kelime listesi yüklenemedi');return r.json()})));
   words=[...sets.flat(),...read('deutschakademie-public-v6',[])];map=new Map(words.map(w=>[w.id,w]));
   ensureCategories();await syncCatalog(true);rebuild();await restoreGoogleOrSavedSession();ready=true;
   window.addEventListener('focus',()=>syncCatalog());document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncCatalog()});setInterval(()=>{if(!document.hidden)syncCatalog()},60000);

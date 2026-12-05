@@ -40,3 +40,6 @@ Yetkili ChatGPT Supabase bağlantısıyla `select public.deutschakademie_add_car
 - Filters, language direction, shuffle and install controls moved to a separate settings sheet.
 - Fixed-height viewport study surface; answer replaces the front in place with a compact word header and independent scrolling details. Rating controls use a separate one-row footer and never overlay content.
 - Quiz content scrolls within the study surface; navigation and scoring remain available. No database or authentication changes.
+
+## v9 - Bilingual examples
+All 556 shared cards have two distinct German examples with Turkish translations. Format the example field as two `German = Turkish` lines separated by an empty line; use the same format for future ChatGPT catalogue additions and personal cards. Translations are italic and exactly 1pt smaller than the German examples. Existing account progress and card IDs are unchanged.

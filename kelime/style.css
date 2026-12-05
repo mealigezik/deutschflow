@@ -357,3 +357,9 @@ body.study-active .workspace:has(#grades:not([hidden])){padding-bottom:12px}
 #card.open #word.very-long-word{font-size:1rem}
 #details::-webkit-scrollbar{width:5px}
 #details::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+
+/* v9: paired examples, translations exactly 1pt smaller than German text. */
+#details .example-pair{white-space:normal}
+#details .example-pair + .example-pair{margin-top:9px}
+#details .example-de,#details .example-tr{display:block}
+#details .example-tr{font-size:calc(1em - 1pt);font-style:italic;line-height:1.45;color:var(--read);margin-top:2px}
