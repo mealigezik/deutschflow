@@ -1,4 +1,4 @@
-import {createPlatform} from './platform.js?v=12.2';
+import {createPlatform} from './platform.js?v=12.3';
 import {tr as translate,LANGS} from './locale.js';
 import {rate,exercise,matches} from './learning.js';
 import {createImmersive,metrics,renderMetrics,SKILLS,cleanWord} from './immersive.js?v=10';
