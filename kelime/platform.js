@@ -57,7 +57,8 @@ export function createPlatform({user,api,onLanguage,goCards,goToday,goWord,relat
  function settings(first=false){
   $('flow-profile-title').textContent=t('profile');const fields=$('flow-profile-fields');fields.replaceChildren();
   const makeSelect=(title,options,value)=>{const label=el('label',title);const select=el('select');for(const [v,txt] of options)select.append(new Option(txt,v));select.value=value;label.append(select);fields.append(label);return select};
-  const language=makeSelect(t('language'),Object.entries(LANGS),profile.language);
+  const flags={"tr":"🇹🇷","zh":"🇨🇳","ru":"🇷🇺","uk":"🇺🇦","ko":"🇰🇷","fa":"🇮🇷","ar":"🇸🇦","bg":"🇧🇬","pl":"🇵🇱","en":"🇬🇧","es":"🇪🇸","fr":"🇫🇷","pt":"🇵🇹","ro":"🇷🇴","hi":"🇮🇳"};
+  const language=makeSelect(t('language'),Object.entries(LANGS).map(([code,name])=>[code,flags[code]+' '+name]),profile.language);
   const level=makeSelect(t('level'),LEVELS.map(x=>[x,x+' · '+(profile.language==='tr'?({B1:'Temel hazırlık',B2:'Orta ileri',C1:'Akademik Almanca',C2:'İleri uzmanlık'})[x]:({B1:'Foundation',B2:'Upper intermediate',C1:'Academic',C2:'Advanced'})[x])]),profile.level);
   const goal=makeSelect(t('goal'),Object.keys(GOALS).map(k=>[k,goalName(k)]),profile.goal);
   language.onchange=()=>{const l=language.value;for(const [i,key] of ['language','level','goal'].entries()){const label=fields.children[i];if(label.firstChild?.nodeType===3)label.firstChild.nodeValue=tr(l,key)}
