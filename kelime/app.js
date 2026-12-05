@@ -72,7 +72,7 @@ $('google-login').onclick=async()=>{
   sessionStorage.setItem(oauthVerifierKey,verifier);
   const u=new URL(SB+'/auth/v1/authorize');
   u.search=new URLSearchParams({provider:'google',redirect_to:redirectUrl,code_challenge:challenge,code_challenge_method:'s256',scopes:'openid email profile'}).toString();
-  location.assign(u.toString());
+  location.replace(u.toString());
  }catch(e){b.disabled=false;text($('google-status'),'Google girişi başlatılamadı: '+e.message)}
 };
 async function finishGoogle(){
@@ -95,4 +95,36 @@ $('test-toggle').onclick=()=>{if(working||pending)return;test=!test;revealed=fal
 $('mode').onchange=$('category').onchange=()=>{if(!pending){seen=new Set();rebuild()}};$('speak').onclick=e=>{e.stopPropagation();if('speechSynthesis' in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(actual(queue[current]).word);u.lang='de-DE';speechSynthesis.speak(u)}};
 let start=null,skip=false;const zone=$('swipe-zone');zone.onpointerdown=e=>{if(e.target.closest('button')||e.button!==0||working)return;start={x:e.clientX,y:e.clientY,id:e.pointerId};skip=false;zone.setPointerCapture(e.pointerId)};zone.onpointermove=e=>{if(!start||e.pointerId!==start.id)return;let x=e.clientX-start.x,y=e.clientY-start.y;if(Math.max(Math.abs(x),Math.abs(y))>12)skip=true;zone.style.transform='translate('+Math.max(-55,Math.min(55,x*.3))+'px,'+Math.max(-28,Math.min(28,y*.2))+'px)'};zone.onpointerup=e=>{if(!start)return;let x=e.clientX-start.x,y=e.clientY-start.y;start=null;zone.style.transform='';if(Math.max(Math.abs(x),Math.abs(y))<42)return;skip=true;if(Math.abs(x)>Math.abs(y))move(x>0?-1:1);else reveal(y<0)};zone.onpointercancel=()=>{start=null;skip=true;zone.style.transform=''};zone.onclick=e=>{if(skip){skip=false;return}if(!e.target.closest('button'))reveal()};zone.onkeydown=e=>{if(e.target!==zone)return;switch(e.key){case 'ArrowLeft':move(-1);break;case 'ArrowRight':move(1);break;case 'ArrowUp':reveal(true);break;case 'ArrowDown':reveal(false);break;case ' ':case 'Enter':reveal();break;default:return}e.preventDefault()};
 document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>grade(b.dataset.rate));document.querySelectorAll('nav [data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));$('search').oninput=()=>{libPage=1;renderLibrary()};$('lib-prev').onclick=()=>{libPage--;renderLibrary()};$('lib-next').onclick=()=>{libPage++;renderLibrary()};$('export').onclick=()=>{let a=make('a');let blob=new Blob([JSON.stringify({progress,edits,events,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='deutschakademie-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-async function boot(){try{const sets=await Promise.all(Array.from({length:6},(_,i)=>fetch('vocabulary-'+(i+1)+'.json?v=1').then(r=>{if(!r.ok)throw Error('Kelime listesi yüklenemedi');return r.json()})));words=sets.flat();map=new Map(words.map(w=>[w.id,w]));let select=$('category');select.append(new Option('Tüm konular','all'));for(const cat of [...new Set(words.map(w=>w.category))].sort())select.append(new Option(cat,cat));rebuild();try{if(await finishGoogle()){await loadCloud();return}}catch(e){saveSession(null);resetPrivate();report(e.message,true);return}let saved;try{saved=JSON.parse(localStorage.getItem(sessionKey))}catch{}if(saved?.refresh_token){saveSession(saved);try{await refresh();await loadCloud();return}catch(e){saveSession(null);resetPrivate();report('Bulut bağlantısı kurulamadı, tekrar giriş yap: '+e.message,true);return}}report('Deneme modu · Kalıcı ilerleme için giriş yap.')}catch(e){report(e.message,true)}}boot();
+function readSavedSession(){try{return JSON.parse(localStorage.getItem(sessionKey))}catch{return null}}
+async function restoreGoogleOrSavedSession(){
+ let callbackError=null;
+ try{await finishGoogle()}catch(e){callbackError=e}
+ // OAuth callbacks are single-use: a duplicate callback must not discard an existing session.
+ const saved=session||readSavedSession();
+ if(saved?.refresh_token){
+  saveSession(saved);
+  try{await loadCloud();return}catch(firstError){
+   try{await refresh();await loadCloud();return}catch(e){
+    // If a concurrent tab refreshed the session, keep the newer credentials.
+    const latest=readSavedSession();
+    if(latest?.refresh_token&&latest.refresh_token!==saved.refresh_token&&latest.refresh_token!==session?.refresh_token){
+     saveSession(latest);
+     try{await loadCloud();return}catch{}
+    }
+    saveSession(null);resetPrivate();report('Bulut bağlantısı kurulamadı. Tekrar giriş yap.',true);return;
+   }
+  }
+ }
+ if(callbackError){report('Google giriş bağlantısı kullanılmış veya süresi dolmuş. Giriş yap > Google ile giriş yap seçeneğine tekrar bas.',true);return}
+ report('Deneme modu · Kalıcı ilerleme için giriş yap.')
+}
+async function boot(){
+ try{
+  const sets=await Promise.all(Array.from({length:6},(_,i)=>fetch('vocabulary-'+(i+1)+'.json?v=1').then(r=>{if(!r.ok)throw Error('Kelime listesi yüklenemedi');return r.json()})));
+  words=sets.flat();map=new Map(words.map(w=>[w.id,w]));
+  let select=$('category');select.append(new Option('Tüm konular','all'));
+  for(const cat of [...new Set(words.map(w=>w.category))].sort())select.append(new Option(cat,cat));
+  rebuild();await restoreGoogleOrSavedSession();
+ }catch(e){report(e.message,true)}
+}
+boot();
