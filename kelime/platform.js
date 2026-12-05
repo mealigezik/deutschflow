@@ -66,7 +66,7 @@ export function createPlatform({user,api,onLanguage,goCards,goToday,goWord,relat
    $('flow-profile-title').textContent=tr(l,'profile');$('flow-profile-save').textContent=tr(l,first?'start':'save');$('flow-profile-close').textContent=tr(l,'back');for(const opt of goal.options)opt.textContent=goalName(opt.value,l);for(const opt of level.options)opt.textContent=opt.value+' · '+U(({B1:'Temel hazırlık',B2:'Orta ileri',C1:'Akademik Almanca',C2:'İleri uzmanlık'})[opt.value],l);
   };
   $('flow-profile-save').textContent=first?t('start'):t('save');$('flow-profile-close').textContent=t('back');
-  $('flow-profile-close').onclick=()=>dialog.close();$('flow-profile-save').onclick=async()=>{stop();persist({...profile,language:language.value,level:level.value,goal:goal.value});dialog.close();await onLanguage(profile.language);home()};
+  $('flow-profile-close').onclick=()=>dialog.close();$('flow-profile-save').onclick=async()=>{const b=$('flow-profile-save');b.disabled=true;try{stop();persist({...profile,language:language.value,level:level.value,goal:goal.value});await onLanguage(profile.language);dialog.close();home()}finally{b.disabled=false}};
   if(!dialog.open)dialog.showModal();
  }
  function heading(title,sub){const head=el('div',undefined,'flow-section-heading');head.append(el('h2',title));if(sub)head.append(el('p',sub,'muted'));return head}

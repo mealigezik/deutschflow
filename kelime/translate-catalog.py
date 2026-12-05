@@ -45,6 +45,11 @@ def valid(s,source='',limit=400):
     if language!='ro' and re.search(r'[ğıİşĞŞ]',s):return False
     if source and source.casefold().strip()==s.casefold().strip() and len(source.split())>3:return False
     return True
+# Guard against the machine confusing German with English in study examples.
+english_terms={'ru':'английск','uk':'англійськ','bg':'английск','zh':'英语|英文','ko':'영어','fa':'انگلیسی','ar':'الإنجليزي','en':'English','es':'inglés|inglesa','fr':'anglais','pt':'inglês|inglesa','ro':'englez','hi':'अंग्रेज़ी|अंग्रेजी','pl':'angielsk'}
+def example_valid(de,txt,source=''):
+    wrong_language=(re.search(r'\bDeutsch(?:e[nrsm]?)?\b',de,re.I) and not re.search('Englisch',de,re.I) and re.search(english_terms[language],txt,re.I))
+    return not wrong_language and valid(txt,source,500)
 model=tokenizer=None
 def translate(values,src):
     global model,tokenizer
@@ -95,7 +100,7 @@ for i,c in cards.items():
         v['example']='\n\n'.join(de+' = '+t for (de,tr),t in zip(original_pairs,manual['examples'][str(i)]))
         existing_pairs=pairs(v['example'])
     ok_meaning=valid(v.get('meaning',''),c.get('meaning',''),220)
-    ok_examples=len(original_pairs)==len(existing_pairs) and all(de==de2 and valid(t,tr,500) for (de,tr),(de2,t) in zip(original_pairs,existing_pairs))
+    ok_examples=len(original_pairs)==len(existing_pairs) and all(de==de2 and example_valid(de,t,tr) for (de,tr),(de2,t) in zip(original_pairs,existing_pairs))
     if ok_meaning and ok_examples:
         out[str(i)]={**v,'word':c['word'],'source':c.get('meaning'),'originalExample':c.get('example')}
     else:pending.append((c,v,ok_meaning,ok_examples,original_pairs))
@@ -115,8 +120,8 @@ for c,v,meaning_ok,examples_ok,original_pairs in pending:
         translated=[]
         for de,tr in original_pairs:
             txt=translate([tr or de],'tr' if tr else 'de')[0]
-            if not valid(txt,tr or de,500):txt=translate([de],'de')[0]
-            if valid(txt,de,500):translated.append(de+' = '+txt)
+            if not example_valid(de,txt,tr or de):txt=translate([de],'de')[0]
+            if example_valid(de,txt,de):translated.append(de+' = '+txt)
             else:translated.append(de)
         v['example']='\n\n'.join(translated)
     if v.get('meaning'):
