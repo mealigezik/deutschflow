@@ -60,3 +60,25 @@ const response=descend(qpanel,x=>x.tag==='textarea');response.value='Ich lerne D
 const rubric=descend(plat,x=>x.className==='flow-rubric');assert(!rubric.hidden);rubric.children.at(-1).onclick();assert.match(localStorage.getItem('deutschflow-v12-guest-attempts'),/self/);
 descend(plat,x=>x.className==='flow-result').children.at(-1).onclick();descend(plat,x=>x.className==='flow-guide-button').onclick();assert.match(plat.textContent,/Üniversite rehberi/);
 console.log('PASS: academic practice, objective + self records, university guide');
+
+// Isolated cloud profile and exercise records across two synthetic accounts.
+const {createPlatform}=await import('./platform.js');
+let account='test-account-a';const cloudProfiles={},cloudAttempts={};
+const mockApi=async(path,opt={})=>{
+ if(path.startsWith('deutschflow_profiles')){
+  if(opt.method==='POST'){assert.equal(opt.body.user_id,account);cloudProfiles[account]={...opt.body};return null}
+  return cloudProfiles[account]?[cloudProfiles[account]]:[];
+ }
+ if(path.startsWith('deutschflow_practice_attempts')){
+  if(opt.method==='POST'){for(const row of opt.body){assert.equal(row.user_id,account);(cloudAttempts[account]??=[]).push(row)}return null}
+  return cloudAttempts[account]||[];
+ }
+ throw Error(path);
+};
+const academy=createPlatform({user:()=>account,api:mockApi,onLanguage:async()=>{},goCards:()=>{},goToday:()=>{},goWord:()=>{},relatedWords:()=>[],stats:()=>({shared:556,personal:0,translated:556,due:0}),speak:()=>true});
+await academy.load();academy.enter();
+const selects=ids['flow-profile-fields'].children.map(l=>l.children[0]);selects[1].value='C1';selects[2].value='testdaf';await ids['flow-profile-save'].onclick();await new Promise(r=>setTimeout(r,5));assert.equal(cloudProfiles[account].level,'C1');assert.equal(cloudProfiles[account].goal,'testdaf');
+descend(plat,x=>x.className==='flow-grid').children[0].onclick();qpanel=descend(plat,x=>x.className==='flow-panel');descend(qpanel,x=>x.className==='flow-choice').onclick();qpanel.children.at(-1).onclick();await new Promise(r=>setTimeout(r,5));assert.equal(cloudAttempts[account].length,1);
+account='test-account-b';await academy.load(true);assert.equal(academy.exportData().attempts.length,0);assert.equal(academy.exportData().profile.level,'B2');
+account='test-account-a';await academy.load(true);assert.equal(academy.exportData().attempts.length,1);assert.equal(academy.exportData().profile.level,'C1');
+console.log('PASS: synthetic two-account cloud isolation, profile and exercise synchronization');
