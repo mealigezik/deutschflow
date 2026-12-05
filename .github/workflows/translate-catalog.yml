@@ -8,6 +8,9 @@ on:
       - ".github/workflows/translate-catalog.yml"
       - "kelime/translate-catalog.py"
       - "kelime/vocabulary-*.json"
+      - "kelime/ui-source.json"
+      - "kelime/ui-core.json"
+      - "kelime/translation-overrides.json"
 permissions:
   contents: read
 concurrency:
@@ -63,3 +66,4 @@ jobs:
           gh api --method POST repos/"$GITHUB_REPOSITORY"/pages/builds || echo "Pages build not triggered; see deployment status"
         env:
           GH_TOKEN: ${{ github.token }}
+

@@ -1,3 +1,4 @@
+import {uiText as U, currentUiLanguage, localizedFamily} from './localization.js';
 import {normalize, exercise} from './learning.js';
 export const SKILLS={reading:'Okuduğunu anlama',listening:'Duyduğunu anlama',writing:'Kelimeleri yazma',speaking:'Sesle söyleme',usage:'Cümlede kullanma',recall:'Aktif hatırlama',collocation:'Kelime birliktelikleri'};
 export const MODES={quick:'Hızlı',deep:'Derin',c1:'C1 / TestDaF'};
@@ -76,87 +77,87 @@ export function createImmersive(opts){
   }
   draw()
  }
- function displayExample(container,example){for(const [de,tr] of pairs(example)){const item=el('div',undefined,'imm-example');item.append(p(de,'example-de'));if(tr)item.append(p(tr,'example-tr'));item.append(speakButton('Dinle',de));container.append(item)}}
+ function displayExample(container,example){for(const [de,tr] of pairs(example)){const item=el('div',undefined,'imm-example');item.append(p(de,'example-de'));if(tr)item.append(p(tr,'example-tr'));item.append(speakButton(U('Dinle'),de));container.append(item)}}
  function support(){
   const data=enrichmentFor(w,getMetadata(),getBank()),box=el('div',undefined,'memory-support');
   const pic=el('div',undefined,'memory-scene');pic.setAttribute('role','img');pic.setAttribute('aria-label',w.meaning||w.word);for(const [i,s] of data.scene.entries())pic.append(el('span',s,i===1?'scene-link':'scene-object'));box.append(pic,el('div',w.word,'memory-word'),p(w.meaning,'imm-meaning'));
-  const de=pairs(w.example)[0];if(de){const cue=el('div',undefined,'memory-cue');cue.append(el('strong','Zihninde canlandır'),p(de[1]||w.meaning));box.append(cue)}
-  const gesture=el('div',undefined,'memory-cue');gesture.append(el('strong','Hareketle bağla'),p(GESTURES[w.id]||(data.scene[1].includes('➡')||data.scene[1].includes('↗')||data.scene[1].includes('⬆')?'Görseldeki geçişi ellerinle gösterirken Almanca kelimeyi sesli söyle.':'Görselin anlamına uygun bir jest yap, aynı anda kelimeyi sesli söyle.')));box.append(gesture);
+  const de=pairs(w.example)[0];if(de){const cue=el('div',undefined,'memory-cue');cue.append(el('strong',U('Zihninde canlandır')),p(de[1]||w.meaning));box.append(cue)}
+  const gesture=el('div',undefined,'memory-cue');gesture.append(el('strong',U('Hareketle bağla')),p((currentUiLanguage()==='tr'?GESTURES[w.id]:null)||(data.scene[1].includes('➡')||data.scene[1].includes('↗')||data.scene[1].includes('⬆')?U('Görseldeki geçişi ellerinle gösterirken Almanca kelimeyi sesli söyle.'):U('Görselin anlamına uygun bir jest yap, aynı anda kelimeyi sesli söyle.'))));box.append(gesture);
   if(w.explanation)box.append(p(w.explanation,'imm-explanation'));
-  const family=el('div',undefined,'imm-family');family.append(el('strong',data.family.length?'Kelime ailesi ve bağlantılı ifadeler':'Yakın anlamlı ifadeler'));
-  if(data.family.length){for(const [de,tr] of data.family){const item=el('div',undefined,'family-item');item.append(el('span',de),el('small',tr));family.append(item)}}else family.append(p(w.syn||'Bu kart için henüz bağlantılı ifade eklenmedi.','muted'));
+  const family=el('div',undefined,'imm-family');family.append(el('strong',data.family.length?U('Kelime ailesi ve bağlantılı ifadeler'):U('Yakın anlamlı ifadeler')));
+  if(data.family.length){for(const [de,tr] of data.family){const item=el('div',undefined,'family-item');item.append(el('span',de));const gloss=localizedFamily(de,tr);if(gloss)item.append(el('small',gloss));family.append(item)}}else family.append(p(w.syn||U('Bu kart için henüz bağlantılı ifade eklenmedi.'),'muted'));
   box.append(family);
-  const note=el('div',undefined,'memory-note'),input=el('textarea');input.rows=2;input.maxLength=400;input.placeholder='Kendi hayatından bir çağrışım yaz...';input.value=w.mnemonic||'';input.setAttribute('aria-label','Kişisel hafıza ipucun');const status=p('','imm-note-status');let save=btn('İpucumu kaydet',async()=>{save.disabled=true;const id=w.id;try{const message=await saveNote(id,input.value.trim());if(w?.id===id)w={...w,mnemonic:input.value.trim()};status.textContent=message}catch(e){status.textContent='Kaydedilemedi: '+e.message}finally{save.disabled=false}});
-  note.append(el('strong','Kendi hafıza ipucun'),input,save,status);box.append(note);
+  const note=el('div',undefined,'memory-note'),input=el('textarea');input.rows=2;input.maxLength=400;input.placeholder=U('Kendi hayatından bir çağrışım yaz...');input.value=w.mnemonic||'';input.setAttribute('aria-label',U('Kişisel hafıza ipucun'));const status=p('','imm-note-status');let save=btn(U('İpucumu kaydet'),async()=>{save.disabled=true;const id=w.id;try{const message=await saveNote(id,input.value.trim());if(w?.id===id)w={...w,mnemonic:input.value.trim()};status.textContent=message}catch(e){status.textContent=U('Kaydedilemedi: ')+e.message}finally{save.disabled=false}});
+  note.append(el('strong',U('Kendi hafıza ipucun')),input,save,status);box.append(note);
   body.append(box)
  }
  function optionsQuestion(skill,prompt,sub,field,correct,after,pre){
   title(prompt,sub);if(pre)pre();const list=el('div',undefined,'imm-choices');let locked=false;
-  for(const value of choicesFor(w,getBank(),field,correct)){const b=btn(value,()=>{if(locked)return;locked=true;const ok=key(value)===key(correct);recordResult(skill,ok);for(const ch of list.children){ch.disabled=true;if(key(ch.textContent)===key(correct))ch.classList.add('correct');else if(ch===b)ch.classList.add('wrong')}if(skill==='reading'){body.replaceChildren();body.scrollTop=0;}showStatus(ok?'Doğru.':'Doğru cevap: '+correct,ok?'ok':'wrong');after?.();bottom('Devam',advance)},'imm-choice');list.append(b)}
-  body.append(list);bottom('Bu adımı atla',advance)
+  for(const value of choicesFor(w,getBank(),field,correct)){const b=btn(value,()=>{if(locked)return;locked=true;const ok=key(value)===key(correct);recordResult(skill,ok);for(const ch of list.children){ch.disabled=true;if(key(ch.textContent)===key(correct))ch.classList.add('correct');else if(ch===b)ch.classList.add('wrong')}if(skill==='reading'){body.replaceChildren();body.scrollTop=0;}showStatus(ok?U('Doğru.'):U('Doğru cevap: ')+correct,ok?'ok':'wrong');after?.();bottom(U('Devam'),advance)},'imm-choice');list.append(b)}
+  body.append(list);bottom(U('Bu adımı atla'),advance)
  }
  function reading(){
-  optionsQuestion('reading',w.word,'Türkçe anlamını seç. Cevaptan sonra görsel ipucu açılır.','meaning',w.meaning,()=>support(),()=>body.append(speakButton('Kelimeyi dinle',cleanWord(w.word))));
+  optionsQuestion('reading',w.word,U('Türkçe anlamını seç. Cevaptan sonra görsel ipucu açılır.'),'meaning',w.meaning,()=>support(),()=>body.append(speakButton(U('Kelimeyi dinle'),cleanWord(w.word))));
   // Listening is optional in reading; no score is claimed for simply viewing.
  }
  function listening(){
-  title('Dinle ve anla','Almanca kelimeyi dinle, Türkçe anlamını seç.');
-  let heard=false;const voice=btn('▶ Kelimeyi dinle',()=>{heard=speak(cleanWord(w.word));if(heard){voice.textContent='↻ Tekrar dinle';for(const b of list.children)b.disabled=false}else showStatus('Bu cihazda Almanca seslendirme kullanılamıyor. Adımı atlayabilirsin.','wrong')},'audio-hero');
+  title(U('Dinle ve anla'),U('Almanca kelimeyi dinle, Türkçe anlamını seç.'));
+  let heard=false;const voice=btn(U('▶ Kelimeyi dinle'),()=>{heard=speak(cleanWord(w.word));if(heard){voice.textContent=U('↻ Tekrar dinle');for(const b of list.children)b.disabled=false}else showStatus(U('Bu cihazda Almanca seslendirme kullanılamıyor. Adımı atlayabilirsin.'),'wrong')},'audio-hero');
   body.append(voice);const list=el('div',undefined,'imm-choices');
-  let done=false;for(const value of choicesFor(w,getBank(),'meaning',w.meaning)){const b=btn(value,()=>{if(!heard||done)return;done=true;const ok=key(value)===key(w.meaning);recordResult('listening',ok);for(const ch of list.children){ch.disabled=true;if(key(ch.textContent)===key(w.meaning))ch.classList.add('correct');else if(ch===b)ch.classList.add('wrong')}showStatus((ok?'Doğru: ':'Doğru kelime: ')+w.word,ok?'ok':'wrong');const pair=pairs(w.example)[0];if(pair)body.append(speakButton('Örnek cümleyi dinle',pair[0]));bottom('Devam',advance)},'imm-choice');b.disabled=true;list.append(b)}body.append(list);bottom('Bu adımı atla',advance)
+  let done=false;for(const value of choicesFor(w,getBank(),'meaning',w.meaning)){const b=btn(value,()=>{if(!heard||done)return;done=true;const ok=key(value)===key(w.meaning);recordResult('listening',ok);for(const ch of list.children){ch.disabled=true;if(key(ch.textContent)===key(w.meaning))ch.classList.add('correct');else if(ch===b)ch.classList.add('wrong')}showStatus((ok?U('Doğru: '):U('Doğru kelime: '))+w.word,ok?'ok':'wrong');const pair=pairs(w.example)[0];if(pair)body.append(speakButton(U('Örnek cümleyi dinle'),pair[0]));bottom(U('Devam'),advance)},'imm-choice');b.disabled=true;list.append(b)}body.append(list);bottom(U('Bu adımı atla'),advance)
  }
  function typing(skill){
-  title(w.meaning,skill==='recall'?'Almanca karşılığını hafızandan getir.':'Almanca kelimeyi doğru yaz. İsimlerde artikeli de kullan.');
-  const input=el('input');input.autocomplete='off';input.autocapitalize='off';input.spellcheck=false;input.placeholder='Almanca cevap';input.setAttribute('aria-label','Almanca cevabın');body.append(input);
-  let done=false;const check=()=>{if(done||!input.value.trim()){input.focus?.();return}done=true;const ok=wordMatches(input.value,w.word);input.disabled=true;recordResult(skill,ok);showStatus(ok?'Doğru!':'Doğru cevap: '+w.word,ok?'ok':'wrong');body.append(speakButton('Doğru cevabı dinle',cleanWord(w.word)));if(!ok)support();bottom('Devam',advance)};
+  title(w.meaning,skill==='recall'?U('Almanca karşılığını hafızandan getir.'):U('Almanca kelimeyi doğru yaz. İsimlerde artikeli de kullan.'));
+  const input=el('input');input.autocomplete='off';input.autocapitalize='off';input.spellcheck=false;input.placeholder=U('Almanca cevap');input.setAttribute('aria-label',U('Almanca cevabın'));body.append(input);
+  let done=false;const check=()=>{if(done||!input.value.trim()){input.focus?.();return}done=true;const ok=wordMatches(input.value,w.word);input.disabled=true;recordResult(skill,ok);showStatus(ok?U('Doğru!'):U('Doğru cevap: ')+w.word,ok?'ok':'wrong');body.append(speakButton(U('Doğru cevabı dinle'),cleanWord(w.word)));if(!ok)support();bottom(U('Devam'),advance)};
   input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check()}};
-  bottom('Kontrol et',check);body.append(btn('Atla',advance,'quiet skip-control'))
+  bottom(U('Kontrol et'),check);body.append(btn(U('Atla'),advance,'quiet skip-control'))
  }
  function speaking(){
-  title(w.word,'Önce dinle, sonra kelimeyi veya kısa ifadeyi sesli söyle.');
-  body.append(speakButton('▶ Almanca sesi dinle',cleanWord(w.word)));const info=p('Mikrofon yalnızca sen başlattığında açılır. Tarayıcı ses tanıma hizmeti kullanabilir; uygulama ham ses veya konuşma metnini saklamaz.','muted');body.append(info);
+  title(w.word,U('Önce dinle, sonra kelimeyi veya kısa ifadeyi sesli söyle.'));
+  body.append(speakButton(U('▶ Almanca sesi dinle'),cleanWord(w.word)));const info=p(U('Mikrofon yalnızca sen başlattığında açılır. Tarayıcı ses tanıma hizmeti kullanabilir; uygulama ham ses veya konuşma metnini saklamaz.'),'muted');body.append(info);
   const status=p('','imm-feedback');status.setAttribute('role','status');const rec=window.SpeechRecognition||window.webkitSpeechRecognition;
   let transcript=null,done=false;const selfBox=el('div',undefined,'imm-self');
-  function complete(ok,evidence){if(done)return;done=true;recordResult('speaking',ok,evidence);abort();selfBox.replaceChildren(p(ok?'Değerlendirme kaydedildi.':'Tekrar edilmesi gereken beceri olarak kaydedildi.','imm-feedback'));bottom('Devam',advance)}
-  const mic=btn(rec?'🎙 Mikrofonu aç':'Mikrofon desteği yok',()=>{if(!rec||done)return;abort();const token=stepToken;try{recognition=new rec();recognition.lang='de-DE';recognition.interimResults=false;recognition.maxAlternatives=3;recognition.continuous=false;
-   recognition.onstart=()=>{if(token===stepToken){status.textContent='Dinliyorum...';mic.disabled=true}};
-   recognition.onresult=e=>{if(token!==stepToken)return;const alt=Array.from(e.results[e.resultIndex||0]);transcript=alt[0]?.transcript||'';const matched=alt.some(x=>wordMatches(x.transcript,w.word,{article:false}));status.textContent='Tanındı: '+transcript+(matched?' · Kelime eşleşti.':' · Beklenen: '+w.word);selfBox.replaceChildren(btn(matched?'Eşleşmeyi kaydet':'Eşleşmedi olarak kaydet',()=>complete(matched,'speech_match'),matched?'primary wide':'quiet wide'),p('Bu sonuç ses tanıma eşleşmesidir; telaffuz kalitesi puanı değildir.','muted'))};
-   recognition.onerror=e=>{if(token===stepToken){status.textContent='Ses tanıma kullanılamadı: '+(e.error==='not-allowed'?'mikrofon izni verilmedi.':'bağlantı veya destek sorunu.');mic.disabled=false;manual()}};
+  function complete(ok,evidence){if(done)return;done=true;recordResult('speaking',ok,evidence);abort();selfBox.replaceChildren(p(ok?U('Değerlendirme kaydedildi.'):U('Tekrar edilmesi gereken beceri olarak kaydedildi.'),'imm-feedback'));bottom(U('Devam'),advance)}
+  const mic=btn(rec?U('🎙 Mikrofonu aç'):U('Mikrofon desteği yok'),()=>{if(!rec||done)return;abort();const token=stepToken;try{recognition=new rec();recognition.lang='de-DE';recognition.interimResults=false;recognition.maxAlternatives=3;recognition.continuous=false;
+   recognition.onstart=()=>{if(token===stepToken){status.textContent=U('Dinliyorum...');mic.disabled=true}};
+   recognition.onresult=e=>{if(token!==stepToken)return;const alt=Array.from(e.results[e.resultIndex||0]);transcript=alt[0]?.transcript||'';const matched=alt.some(x=>wordMatches(x.transcript,w.word,{article:false}));status.textContent=U('Tanındı: ')+transcript+(matched?U(' · Kelime eşleşti.'):U(' · Beklenen: ')+w.word);selfBox.replaceChildren(btn(matched?U('Eşleşmeyi kaydet'):U('Eşleşmedi olarak kaydet'),()=>complete(matched,'speech_match'),matched?'primary wide':'quiet wide'),p(U('Bu sonuç ses tanıma eşleşmesidir; telaffuz kalitesi puanı değildir.'),'muted'))};
+   recognition.onerror=e=>{if(token===stepToken){status.textContent=U('Ses tanıma kullanılamadı: ')+(e.error==='not-allowed'?U('mikrofon izni verilmedi.'):U('bağlantı veya destek sorunu.'));mic.disabled=false;manual()}};
    recognition.onend=()=>{if(token===stepToken)mic.disabled=false};recognition.start()
-  }catch{status.textContent='Ses tanıma başlatılamadı.';mic.disabled=false;manual()}},'audio-hero');mic.disabled=!rec;
-  function manual(){if(done)return;selfBox.replaceChildren(p('Kendi sesini dinlediğin örnekle karşılaştır ve dürüstçe değerlendir.','muted'),btn('Söyleyebildim',()=>complete(true,'self'),'quiet'),btn('Tekrar etmem lazım',()=>complete(false,'self'),'quiet'))}
-  body.append(mic,status,selfBox,btn('Kendi kendime değerlendireceğim',manual,'quiet skip-control'));if(!rec)manual();bottom('Bu adımı atla',advance)
+  }catch{status.textContent=U('Ses tanıma başlatılamadı.');mic.disabled=false;manual()}},'audio-hero');mic.disabled=!rec;
+  function manual(){if(done)return;selfBox.replaceChildren(p(U('Kendi sesini dinlediğin örnekle karşılaştır ve dürüstçe değerlendir.'),'muted'),btn(U('Söyleyebildim'),()=>complete(true,'self'),'quiet'),btn(U('Tekrar etmem lazım'),()=>complete(false,'self'),'quiet'))}
+  body.append(mic,status,selfBox,btn(U('Kendi kendime değerlendireceğim'),manual,'quiet skip-control'));if(!rec)manual();bottom(U('Bu adımı atla'),advance)
  }
  function usage(){
   const connectors=[['weil','çünkü'],['obwohl','-mesine rağmen'],['deshalb','bu nedenle'],['außerdem','ayrıca'],['dennoch','yine de'],['während','iken'],['einerseits ... andererseits','bir yandan ... diğer yandan']];
-  const [con,tr]=connectors[w.id%connectors.length];title(w.word,mode==='c1'?'Sınav tarzı: kelimeyi kullanarak gerekçeli bir Almanca cümle yaz. Mümkünse “'+con+'” ('+tr+') bağlacını kullan.':'Bu kelimeyi kendi hayatınla ilgili bir Almanca cümlede kullan.');
-  const input=el('textarea');input.placeholder='Kendi Almanca cümlen...';input.rows=4;input.maxLength=1000;input.setAttribute('aria-label','Almanca örnek cümlen');body.append(input);let compared=false;
-  bottom('Örneklerle karşılaştır',()=>{if(!input.value.trim()){input.focus?.();return}if(compared)return;compared=true;input.disabled=true;const box=el('div',undefined,'compare-box');box.append(el('strong','Model cümleler (Türkçeleriyle)'));displayExample(box,w.example);box.append(p('Kendi cümlenin anlamını, fiilin konumunu, hâl eklerini ve kelimenin bağlama uygunluğunu kontrol et. Bu adım öz değerlendirmedir; otomatik gramer puanı verilmez.','muted'));body.append(box);footer.replaceChildren(btn('Tekrar gerekli',()=>{recordResult('usage',false,'self');advance()},'quiet'),btn('Doğru kullanabildim',()=>{recordResult('usage',true,'self');advance()},'primary'))});body.append(btn('Atla',advance,'quiet skip-control'))
+  const [con,tr]=connectors[w.id%connectors.length];title(w.word,mode==='c1'?U('Sınav tarzı: kelimeyi kullanarak gerekçeli bir Almanca cümle yaz. Mümkünse “')+con+(currentUiLanguage()==='tr'?('” ('+tr+') bağlacını kullan.'):('”')):U('Bu kelimeyi kendi hayatınla ilgili bir Almanca cümlede kullan.'));
+  const input=el('textarea');input.placeholder=U('Kendi Almanca cümlen...');input.rows=4;input.maxLength=1000;input.setAttribute('aria-label',U('Almanca örnek cümlen'));body.append(input);let compared=false;
+  bottom(U('Örneklerle karşılaştır'),()=>{if(!input.value.trim()){input.focus?.();return}if(compared)return;compared=true;input.disabled=true;const box=el('div',undefined,'compare-box');box.append(el('strong',U('Model cümleler (Türkçeleriyle)')));displayExample(box,w.example);box.append(p(U('Kendi cümlenin anlamını, fiilin konumunu, hâl eklerini ve kelimenin bağlama uygunluğunu kontrol et. Bu adım öz değerlendirmedir; otomatik gramer puanı verilmez.'),'muted'));body.append(box);footer.replaceChildren(btn(U('Tekrar gerekli'),()=>{recordResult('usage',false,'self');advance()},'quiet'),btn(U('Doğru kullanabildim'),()=>{recordResult('usage',true,'self');advance()},'primary'))});body.append(btn(U('Atla'),advance,'quiet skip-control'))
  }
  function gap(){
   const q=pairs(w.example).map(([de])=>exercise({...w,example:de},'cloze')).find(Boolean);
-  if(!q){title('Cümle içinde hatırla','Türkçesinden Almanca kelimeyi hatırla. Bu kelimede otomatik boşluk oluşturulamıyor.');body.append(p(w.meaning,'imm-prompt'));const input=el('input');input.placeholder='Almanca kelime';input.setAttribute('aria-label','Almanca kelime');body.append(input);let done=false;const check=()=>{if(done||!input.value.trim())return;done=true;input.disabled=true;const ok=wordMatches(input.value,w.word);recordResult('recall',ok);showStatus(ok?'Doğru!':'Doğru cevap: '+w.word,ok?'ok':'wrong');displayExample(body,w.example);bottom('Devam',advance)};bottom('Kontrol et',check);body.append(btn('Atla',advance,'quiet skip-control'));return}
-  title('Boşluğu tamamla','Akademik bağlamda eksik kelimeyi yaz.');body.append(p(q.prompt,'imm-prompt'));const input=el('input');input.placeholder='Eksik kelime';input.setAttribute('aria-label','Eksik Almanca kelime');input.autocomplete='off';body.append(input);let done=false;const check=()=>{if(done||!input.value.trim())return;done=true;input.disabled=true;const ok=wordMatches(input.value,q.answer);recordResult('recall',ok);showStatus(ok?'Doğru!':'Doğru cevap: '+q.answer,ok?'ok':'wrong');displayExample(body,w.example);bottom('Devam',advance)};input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check()}};bottom('Kontrol et',check);body.append(btn('Atla',advance,'quiet skip-control'))
+  if(!q){title(U('Cümle içinde hatırla'),U('Türkçesinden Almanca kelimeyi hatırla. Bu kelimede otomatik boşluk oluşturulamıyor.'));body.append(p(w.meaning,'imm-prompt'));const input=el('input');input.placeholder=U('Almanca kelime');input.setAttribute('aria-label',U('Almanca kelime'));body.append(input);let done=false;const check=()=>{if(done||!input.value.trim())return;done=true;input.disabled=true;const ok=wordMatches(input.value,w.word);recordResult('recall',ok);showStatus(ok?U('Doğru!'):U('Doğru cevap: ')+w.word,ok?'ok':'wrong');displayExample(body,w.example);bottom(U('Devam'),advance)};bottom(U('Kontrol et'),check);body.append(btn(U('Atla'),advance,'quiet skip-control'));return}
+  title(U('Boşluğu tamamla'),U('Akademik bağlamda eksik kelimeyi yaz.'));body.append(p(q.prompt,'imm-prompt'));const input=el('input');input.placeholder=U('Eksik kelime');input.setAttribute('aria-label',U('Eksik Almanca kelime'));input.autocomplete='off';body.append(input);let done=false;const check=()=>{if(done||!input.value.trim())return;done=true;input.disabled=true;const ok=wordMatches(input.value,q.answer);recordResult('recall',ok);showStatus(ok?U('Doğru!'):U('Doğru cevap: ')+q.answer,ok?'ok':'wrong');displayExample(body,w.example);bottom(U('Devam'),advance)};input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check()}};bottom(U('Kontrol et'),check);body.append(btn(U('Atla'),advance,'quiet skip-control'))
  }
  function collocation(){
   const coll=(w.coll||'').split(';').map(s=>s.trim()).find(Boolean);
-  if(coll){optionsQuestion('collocation',w.word,'Kelimeyle kullanılan uygun ifadeyi seç.','coll',coll,()=>displayExample(body,w.example));return}
-  title(w.word,'Bu kelimede henüz kolokasyon yok. Örnek cümleleri inceleyebilirsin.');displayExample(body,w.example);bottom('Devam',advance)
+  if(coll){optionsQuestion('collocation',w.word,U('Kelimeyle kullanılan uygun ifadeyi seç.'),'coll',coll,()=>displayExample(body,w.example));return}
+  title(w.word,U('Bu kelimede henüz kolokasyon yok. Örnek cümleleri inceleyebilirsin.'));displayExample(body,w.example);bottom(U('Devam'),advance)
  }
  function done(){
-  title('Çalışma tamamlandı',w.word);const m=metrics(getEvents(),w.id);renderMetrics(body,m);
-  const attempted=stats.length,correct=stats.filter(s=>s.success).length;body.append(p(attempted?correct+' / '+attempted+' başarılı etkinlik.':'Bu turda değerlendirilen etkinlik yok.','imm-feedback'));
-  if(firstRepeat)body.append(p('Zorlandığın bir beceri tekrar çalışıldı.','muted'));
-  body.append(p('Şimdi kendini değerlendir. Bu seçim bir sonraki FSRS tekrar tarihini belirler.','imm-instruction'));
-  footer.replaceChildren(...[['again','Tekrar'],['hard','Zor'],['good','İyi'],['easy','Kolay']].map(([r,t])=>btn(t,()=>finish(r),'deep-grade '+r)))
+  title(U('Çalışma tamamlandı'),w.word);const m=metrics(getEvents(),w.id);renderMetrics(body,m);
+  const attempted=stats.length,correct=stats.filter(s=>s.success).length;body.append(p(attempted?correct+' / '+attempted+U(' başarılı etkinlik.'):U('Bu turda değerlendirilen etkinlik yok.'),'imm-feedback'));
+  if(firstRepeat)body.append(p(U('Zorlandığın bir beceri tekrar çalışıldı.'),'muted'));
+  body.append(p(U('Şimdi kendini değerlendir. Bu seçim bir sonraki FSRS tekrar tarihini belirler.'),'imm-instruction'));
+  footer.replaceChildren(...[['again',U('Tekrar')],['hard',U('Zor')],['good',U('İyi')],['easy',U('Kolay')]].map(([r,t])=>btn(t,()=>finish(r),'deep-grade '+r)))
  }
  function draw(){
   if(!w)return;body.replaceChildren();body.scrollTop=0;footer.replaceChildren();
-  const skill=steps[idx];label.textContent=skill?(mode==='c1'?'C1 / TestDaF':'Derin öğrenme')+' · '+(idx+1)+' / '+steps.length:'Beceri profili';
+  const skill=steps[idx];label.textContent=skill?(mode==='c1'?'C1 / TestDaF':U('Derin öğrenme'))+' · '+(idx+1)+' / '+steps.length:U('Beceri profili');
   track.replaceChildren();for(let i=0;i<steps.length;i++){const bar=el('span',undefined,i<idx?'done':i===idx?'active':'');track.append(bar)}
   root.classList.toggle('finished',!skill);
-  if(skill&&idx===0&&planInfo.failures>=2){const n=p('Akıllı çalışma: '+(planInfo.focus?SKILLS[planInfo.focus]+' öncelikli.':'Görsel ve sesli destek öncelikli.'),'adaptive-note');body.append(n)}
-  if(skill&&firstRepeat&&idx===steps.length-1)body.append(p('Ek tekrar · zorlandığın beceri','adaptive-note'));
+  if(skill&&idx===0&&planInfo.failures>=2){const n=p(U('Akıllı çalışma: ')+(planInfo.focus?U(SKILLS[planInfo.focus])+U(' öncelikli.'):U('Görsel ve sesli destek öncelikli.')),'adaptive-note');body.append(n)}
+  if(skill&&firstRepeat&&idx===steps.length-1)body.append(p(U('Ek tekrar · zorlandığın beceri'),'adaptive-note'));
   if(!skill){done();return}
   ({reading,listening,speaking,writing:()=>typing('writing'),recall:()=>typing('recall'),usage,collocation,gap})[skill]()
  }
@@ -166,9 +167,10 @@ export function renderMetrics(root,m){
  const wrap=document.createElement('div');wrap.className='skill-metrics';
  for(const [skill,label] of Object.entries(SKILLS)){
   const s=m[skill];const item=document.createElement('div');item.className='skill-metric';
-  const row=document.createElement('div'),name=document.createElement('span'),count=document.createElement('strong');name.textContent=label;count.textContent=s.total?Math.round(s.correct/s.total*100)+'% ('+s.total+')':'Henüz ölçülmedi';row.append(name,count);item.append(row);
+  const row=document.createElement('div'),name=document.createElement('span'),count=document.createElement('strong');name.textContent=U(label);count.textContent=s.total?Math.round(s.correct/s.total*100)+'% ('+s.total+')':U('Henüz ölçülmedi');row.append(name,count);item.append(row);
   const meter=document.createElement('div');meter.className='skill-meter';const fill=document.createElement('span');fill.style.width=s.total?(s.correct/s.total*100)+'%':'0%';meter.append(fill);item.append(meter);
-  if(s.self||s.speech){const note=document.createElement('small');note.textContent=[s.self?s.self+' öz değerlendirme':'',s.speech?s.speech+' ses tanıma eşleşmesi':''].filter(Boolean).join(' · ');item.append(note)}wrap.append(item)
+  if(s.self||s.speech){const note=document.createElement('small');note.textContent=[s.self?s.self+U(' öz değerlendirme'):'',s.speech?s.speech+U(' ses tanıma eşleşmesi'):''].filter(Boolean).join(' · ');item.append(note)}wrap.append(item)
  }
  root.append(wrap)
 }
+

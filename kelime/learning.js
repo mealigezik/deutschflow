@@ -1,3 +1,4 @@
+import {uiText as U} from './localization.js';
 const W=[0.212,1.2931,2.3065,8.2956,6.4133,0.8334,3.0194,0.001,1.8722,0.1666,0.796,1.4835,0.0614,0.2629,1.6483,0.6014,1.8729,0.5425,0.0912,0.0658,0.1542], DAY=86400000;
 export function rate(old,rating,now=Date.now()){
  const g=['again','hard','good','easy'].indexOf(rating)+1;if(!g)throw Error('Invalid rating');
@@ -16,7 +17,7 @@ export function rate(old,rating,now=Date.now()){
 export const normalize=s=>String(s??'').normalize('NFC').trim().toLocaleLowerCase('de-DE').replace(/[.!?,;:]+$/,'').replace(/\s+/g,' ');
 export function exercise(w,mode,reverse=false){
  if(mode==='article'){let m=w.word.match(/^(der|die|das)\s+(.+)$/i);return m?{prompt:m[2],answer:m[1],options:['der','die','das']}:null}
- if(mode==='listen')return {prompt:'Duyduğun Almanca kelimeyi yaz',answer:w.word};
+ if(mode==='listen')return {prompt:U('Duyduğun Almanca kelimeyi yaz'),answer:w.word};
  if(mode==='write')return {prompt:reverse?w.word:w.meaning,answer:reverse?w.meaning:w.word,alternatives:reverse?w.meaning.split(/[;,]/):[]};
  if(mode==='cloze'||mode==='collocation'){
  let target=w.word.replace(/^(der|die|das|ein|eine)\s+/i,'').trim(),source=mode==='cloze'?(w.example||'').split(' = ')[0]:(w.coll||'').split(';').find(x=>x.toLocaleLowerCase('de-DE').includes(target.toLocaleLowerCase('de-DE')));
@@ -27,3 +28,4 @@ export function exercise(w,mode,reverse=false){
  return {prompt:reverse?w.meaning:w.word,answer:reverse?w.word:w.meaning};
 }
 export function matches(input,q){return [q.answer,...(q.alternatives||[])].some(a=>normalize(a)===normalize(input))}
+

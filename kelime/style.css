@@ -449,3 +449,9 @@ dialog input:not([type=checkbox]),dialog textarea{display:block;font-weight:400;
 .flow-daily{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:15px;border:1px solid var(--line);border-radius:16px;background:var(--subtle)}.flow-daily>div{display:grid;gap:4px;min-width:0}.flow-daily strong{font-size:.98rem}.flow-daily small{font-size:.72rem}.flow-daily button{font-size:.78rem;padding-inline:12px}
 @media(max-width:450px){.flow-daily{grid-template-columns:1fr 1fr}.flow-daily>div{grid-column:1/-1}.flow-daily button{width:100%}}
 .flow-related{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--paper)}.flow-related strong{flex-basis:100%;font-size:.85rem}.flow-related button{font-size:.8rem;min-height:40px}.flow-arrow{display:inline-flex;font-weight:600;transform:rotate(-30deg)}
+
+
+/* Locale isolation: German text and notation stay LTR in RTL interfaces. */
+[lang="de"], #word[lang="de"], .example-de, .imm-prompt, .memory-word, .flow-panel[lang="de"] { direction:ltr; unicode-bidi:isolate; }
+#reverse, .position, .flow-clock, #imm-track { direction:ltr; unicode-bidi:isolate; }
+[dir="rtl"] .example-tr { direction:rtl; unicode-bidi:isolate; }

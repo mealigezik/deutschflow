@@ -1,3 +1,4 @@
+import {uiText as U} from './localization.js';
 import {LANGS,tr,moduleKey,languageDirection} from './locale.js';
 import {GOALS,LEVELS,MODULES,UNIVERSITIES,makeExercise,trainingLevel,trainingSummary} from './curriculum.js';
 const $=id=>document.getElementById(id);
@@ -12,8 +13,8 @@ export function createPlatform({user,api,onLanguage,goCards,goToday,goWord,relat
  let uid=null,profile={...initial},attempts=[],loaded=false,epoch=0,active=null,timeHandle=null,recorder=null,stream=null,recordedURL=null,recordGeneration=0,syncing=null,cloudState='local',visible=false,view='home';
  const key=s=>'deutschflow-v12-'+(uid||'guest')+'-'+s;
  const local=(k,f)=>read(key(k),f),save=(k,v)=>put(key(k),v);
- const goalName=(k,lang=profile.language)=>k==='university'?(lang==='tr'?'Almanya’da üniversite okumak':tr(lang,'university')+' / University admission'):k==='general'?(lang==='tr'?'Genel Almancamı geliştirmek':'General German'):GOALS[k].name;
- const t=k=>tr(profile.language,k),msg=(trText,enText)=>profile.language==='tr'?trText:enText;
+ const goalName=(k,lang=profile.language)=>k==='university'?(U('Almanya’da üniversite okumak',lang)):k==='general'?(U('Genel Almancamı geliştirmek',lang)):GOALS[k].name;
+ const t=k=>tr(profile.language,k),msg=(trText,enText)=>U(trText,profile.language,enText);
  const root=$('flow-home'),dialog=$('flow-profile');
  function stop(){
   if(timeHandle)clearInterval(timeHandle);timeHandle=null;
@@ -59,10 +60,10 @@ export function createPlatform({user,api,onLanguage,goCards,goToday,goWord,relat
   const makeSelect=(title,options,value)=>{const label=el('label',title);const select=el('select');for(const [v,txt] of options)select.append(new Option(txt,v));select.value=value;label.append(select);fields.append(label);return select};
   const flags={"tr":"🇹🇷","zh":"🇨🇳","ru":"🇷🇺","uk":"🇺🇦","ko":"🇰🇷","fa":"🇮🇷","ar":"🇸🇦","bg":"🇧🇬","pl":"🇵🇱","en":"🇬🇧","es":"🇪🇸","fr":"🇫🇷","pt":"🇵🇹","ro":"🇷🇴","hi":"🇮🇳"};
   const language=makeSelect(t('language'),Object.entries(LANGS).map(([code,name])=>[code,flags[code]+' '+name]),profile.language);
-  const level=makeSelect(t('level'),LEVELS.map(x=>[x,x+' · '+(profile.language==='tr'?({B1:'Temel hazırlık',B2:'Orta ileri',C1:'Akademik Almanca',C2:'İleri uzmanlık'})[x]:({B1:'Foundation',B2:'Upper intermediate',C1:'Academic',C2:'Advanced'})[x])]),profile.level);
+  const level=makeSelect(t('level'),LEVELS.map(x=>[x,x+' · '+U(({B1:'Temel hazırlık',B2:'Orta ileri',C1:'Akademik Almanca',C2:'İleri uzmanlık'})[x],profile.language)]),profile.level);
   const goal=makeSelect(t('goal'),Object.keys(GOALS).map(k=>[k,goalName(k)]),profile.goal);
   language.onchange=()=>{const l=language.value;for(const [i,key] of ['language','level','goal'].entries()){const label=fields.children[i];if(label.firstChild?.nodeType===3)label.firstChild.nodeValue=tr(l,key)}
-   $('flow-profile-title').textContent=tr(l,'profile');$('flow-profile-save').textContent=tr(l,first?'start':'save');$('flow-profile-close').textContent=tr(l,'back');for(const opt of goal.options)opt.textContent=goalName(opt.value,l);for(const opt of level.options)opt.textContent=opt.value;
+   $('flow-profile-title').textContent=tr(l,'profile');$('flow-profile-save').textContent=tr(l,first?'start':'save');$('flow-profile-close').textContent=tr(l,'back');for(const opt of goal.options)opt.textContent=goalName(opt.value,l);for(const opt of level.options)opt.textContent=opt.value+' · '+U(({B1:'Temel hazırlık',B2:'Orta ileri',C1:'Akademik Almanca',C2:'İleri uzmanlık'})[opt.value],l);
   };
   $('flow-profile-save').textContent=first?t('start'):t('save');$('flow-profile-close').textContent=t('back');
   $('flow-profile-close').onclick=()=>dialog.close();$('flow-profile-save').onclick=async()=>{stop();persist({...profile,language:language.value,level:level.value,goal:goal.value});dialog.close();await onLanguage(profile.language);home()};
@@ -119,3 +120,4 @@ export function createPlatform({user,api,onLanguage,goCards,goToday,goWord,relat
  }
  return {async load(force){return load(force)},enter(){visible=true;home();if(loaded&&!local('profile',null))settings(true)},leave(){visible=false;stop();if(dialog.open)dialog.close()},refresh(){if(visible&&!active&&view==='home')home()},settings,language:()=>profile.language,exportData:()=>({profile:{...profile},attempts:[...attempts]})};
 }
+
