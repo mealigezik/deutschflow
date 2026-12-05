@@ -259,8 +259,26 @@ async function finishGoogle(){
  saveSession({...data,expires_at:Math.floor(Date.now()/1000)+(data.expires_in||3600)});
  return true;
 }
-function accountDialog(){let active=!!session;$('login-fields').hidden=active;$('logout').hidden=!active;text($('auth-message'),active?'Giriş yapıldı: '+(session.user?.email||''):'');$('account').showModal();if(!active)checkGoogle()}
+function accountDialog(){let active=!!session;$('login-fields').hidden=active;$('logout').hidden=!active;$('delete-account').hidden=!active;text($('auth-message'),active?'Giriş yapıldı: '+(session.user?.email||''):'');$('account').showModal();if(!active)checkGoogle()}
 $('account-btn').onclick=accountDialog;
+$('delete-account').onclick=async()=>{
+ if(!session?.user?.email||working||syncing)return;
+ const user=session.user.id,email=session.user.email;
+ const typed=prompt('Hesabını, kişisel kelimelerini ve tüm ilerlemeni kalıcı olarak silmek için hesap e-postanı yaz. Bu işlem geri alınamaz. / Permanently delete your account: enter your account email.');
+ if(typed===null)return;
+ if(typed.trim().toLowerCase()!==email.toLowerCase()){text($('auth-message'),'E-posta eşleşmedi. / Email does not match.');return}
+ if(!confirm('Hesabın ve kişisel öğrenme verilerin kalıcı olarak silinsin mi? Ortak kelime bankası silinmez. / Permanently delete your account and personal data?'))return;
+ const deletion=$('delete-account');deletion.disabled=true;$('logout').disabled=true;working=true;
+ try{
+  if(session.expires_at<Date.now()/1000+60)await refresh();
+  if(session?.user?.id!==user)throw Error('Hesap değişti');
+  const result=await req('/functions/v1/deutschflow-delete-account',{method:'POST',body:{confirm:'DELETE_MY_DEUTSCHFLOW_ACCOUNT',email:typed.trim()}});
+  if(!result?.deleted)throw Error('Silme doğrulanamadı');
+  for(const key of Object.keys(localStorage))if(key==='deutschakademie-v6-'+user||key==='deutschakademie-v6-'+user+'-outbox'||key==='deutschakademie-adaptive-'+user||key==='deutschakademie-skills-'+user||key==='deutschakademie-skills-'+user+'-outbox'||key.startsWith('deutschflow-v12-'+user+'-'))localStorage.removeItem(key);
+  saveSession(null);resetPrivate();await platform.load(true);$('account').close();report('Hesabın ve kişisel verilerin silindi. / Your account and personal data were deleted.');
+ }catch(e){text($('auth-message'),String(e.message).includes('Sign out and sign in')?'Güvenlik için çıkış yapıp yeniden giriş yap, sonra silme işlemini tekrarla. / Sign out and sign in again before deleting.':'Silme tamamlanamadı. / Account deletion failed. '+e.message)}
+ finally{working=false;deletion.disabled=false;$('logout').disabled=false}
+};
 $('logout').onclick=async()=>{if(working||syncing)return;if(outbox().length){try{await flushReviews()}catch{report('Bekleyen çevrimdışı kayıtlar var. İnternete bağlanıp tekrar dene.',true);$('account').close();return}}try{await flushSkills()}catch{}const key=snapshotKey();try{await req('/auth/v1/logout',{method:'POST'})}catch{}if(key)localStorage.removeItem(key);saveSession(null);resetPrivate();await platform.load(true);$('account').close();report('Deneme modu · Kalıcı takip için giriş yap.')};
 $('test-toggle').onclick=()=>{if(working||pending||studyMethod!=='quick')return;test=!test;revealed=false;chosen=null;choiceCard=null;$('test-toggle').textContent=test?'Kart':'Test';$('test-toggle').setAttribute('aria-pressed',String(test));seen=new Set();rebuild();if(test)$('study-settings-dialog').showModal()};$('test-next').onclick=()=>{if(chosen!==null)grade(chosen===queue[current]?'good':'again')};$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('reveal').onclick=()=>reveal(true);$('hide-answer').onclick=()=>reveal(false);$('reverse').onclick=()=>{reverse=!reverse;seen=new Set();rebuild()};$('edit').onclick=()=>openEdit(queue[current]);$('all').onclick=()=>{$('mode').value='all';$('category').value='all';seen=new Set();rebuild()};$('shuffle').onclick=()=>{if(!working&&!pending&&queue.length){current=Math.floor(Math.random()*queue.length);revealed=false;chosen=null;choiceCard=null;render()}};
 $('mode').onchange=$('category').onchange=()=>{if(!pending){seen=new Set();rebuild()}};$('speak').onclick=e=>{e.stopPropagation();speakGerman(cleanWord(actual(queue[current]).word))};
