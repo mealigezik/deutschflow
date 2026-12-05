@@ -1,7 +1,11 @@
+import {createPlatform} from './platform.js?v=12';
+import {tr as translate,LANGS} from './locale.js';
 import {rate,exercise,matches} from './learning.js';
 import {createImmersive,metrics,renderMetrics,SKILLS,cleanWord} from './immersive.js?v=10';
 import {URL as SB,KEY} from './config.js';
 const $=id=>document.getElementById(id);
+let language='tr', translations={},languageEpoch=0;
+const L=k=>translate(language,k);
 const fields={word:'Almanca kelime',meaning:'Türkçe anlamı',explanation:'Basit Almanca açıklama',syn:'Eş / yakın anlamlılar',coll:'Kolokasyonlar',example:'2 örnek cümle (Almanca = Türkçe; araya boş satır)'};
 const sessionKey='deutschakademie-supabase-session-v1';
 const oauthVerifierKey='deutschakademie-google-verifier-v1';
@@ -61,7 +65,7 @@ const day=t=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin',year:'num
 const text=(el,t)=>el.textContent=t;
 const make=(tag,t,cl)=>{const e=document.createElement(tag);if(t!==undefined)e.textContent=t;if(cl)e.className=cl;return e};
 function report(t,err=false){text($('status'),t);$('status').classList.toggle('err',err);text($('study-notice'),err?t:'');$('study-notice').hidden=!err}
-function saveSession(s){session=s;if(s){localStorage.setItem(sessionKey,JSON.stringify(s));text($('account-btn'),'Hesabım')}else{localStorage.removeItem(sessionKey);text($('account-btn'),'Giriş yap')}}
+function saveSession(s){session=s;if(s){localStorage.setItem(sessionKey,JSON.stringify(s));text($('account-btn'),translate(language,'account'))}else{localStorage.removeItem(sessionKey);text($('account-btn'),translate(language,'signIn'))}}
 async function req(path,{method='GET',body,auth=true,prefer}={}){
  const h={'apikey':KEY,'Content-Type':'application/json'};if(auth&&session?.access_token)h.Authorization='Bearer '+session.access_token;else if(KEY.startsWith('eyJ'))h.Authorization='Bearer '+KEY;if(prefer)h.Prefer=prefer;
  let res;try{res=await fetch(SB+path,{method,headers:h,body:body===undefined?undefined:JSON.stringify(body)})}catch(e){const err=Error('İnternet bağlantısı yok');err.network=true;throw err}
@@ -74,7 +78,7 @@ async function loadCloud(){
  await api('rpc/deutschakademie_claim_migration',{method:'POST',body:{}});await flushReviews();
  const own=await api('deutschakademie_cards?owner_id=eq.'+session.user.id+'&select=id,word,meaning,explanation,syn,coll,example,category,priority,owner_id&order=id.asc&limit=1000');ownCards(own);
  const [p,e,r]=await Promise.all([api('deutschakademie_progress?select=*'),api('deutschakademie_edits?select=card_id,data'),api('deutschakademie_reviews?select=review_id,card_id,rating,reviewed_at&order=reviewed_at.desc&limit=1000')]);
- progress=Object.fromEntries(p.map(x=>[x.card_id,x]));edits=Object.fromEntries(e.map(x=>[x.card_id,x.data]));events=r;seen=new Set();pending=null;snapshot();report('Bulut kaydı aktif · Öğrenme verilerin gizli');await loadSkills();imm.reset();rebuild();
+ progress=Object.fromEntries(p.map(x=>[x.card_id,x]));edits=Object.fromEntries(e.map(x=>[x.card_id,x.data]));events=r;seen=new Set();pending=null;snapshot();report('Bulut kaydı aktif · Öğrenme verilerin gizli');await loadSkills();imm.reset();rebuild();if(ready)await platform.load(true);
 }
 function ensureCategories(){const select=$('category'),previous=select.value;select.replaceChildren(new Option('Tüm konular','all'));for(const cat of [...new Set(words.map(w=>w.category))].sort())select.append(new Option(cat,cat));if([...select.options].some(o=>o.value===previous))select.value=previous;}
 async function syncCatalog(initial=false){
@@ -86,7 +90,7 @@ async function syncCatalog(initial=false){
   if(!initial&&(working||pending||revealed||test||$('edit-dialog').open))return;
   put('deutschakademie-public-v6',additions);const existing=new Set(words.map(w=>w.id));const fresh=additions.filter(w=>!existing.has(w.id));
   if(fresh.length||additions.some(w=>JSON.stringify(map.get(w.id))!==JSON.stringify(w))){const previous=queue[current],wasOpen=revealed,oldChoice=chosen;const latest=new Map(additions.map(w=>[w.id,w]));words=[...words.map(w=>latest.get(w.id)||w),...fresh];map=new Map(words.map(w=>[w.id,w]));ensureCategories();
-   if(!initial){rebuild(previous);if(queue[current]===previous){revealed=wasOpen;chosen=oldChoice;render()}if(tab==='library')renderLibrary();if(tab==='progress')renderProgress();}
+   if(!initial){rebuild(previous);if(queue[current]===previous){revealed=wasOpen;chosen=oldChoice;render()}if(tab==='library')renderLibrary();if(tab==='progress')renderProgress();if(tab==='path')platform.refresh();}
   }
   text($('catalog-status'),words.filter(w=>!w.owner_id).length+' ortak kelime'+(words.some(w=>w.owner_id)?' + '+words.filter(w=>w.owner_id).length+' kişisel':''));catalogReady=true;
  }catch(e){text($('catalog-status'),words.length+' kelime · Yeni kartlar henüz eşitlenemedi');catalogReady=true;}
@@ -94,9 +98,24 @@ async function syncCatalog(initial=false){
 }
 function resetPrivate(){restoreSkills(null);returnToQuick=false;imm.reset();ownCards([]);progress={};edits={};events=[];seen=new Set();pending=null;rebuild()}
 function actual(id){return {...map.get(id),...edits[id]}}
+function displayed(id){
+ const w=actual(id);if(language==='tr'||!w.id)return w;
+ const row=translations[id];const match=row&&!w.owner_id&&!edits[id]&&row.word===w.word&&row.source===w.meaning&&row.originalExample===w.example;
+ if(match)return {...w,meaning:row.meaning,example:row.example,_language:language};
+ return {...w,meaning:'DE · '+(w.explanation||w.word),example:examplePairs(w.example).map(([de])=>de).join('\n\n'),_language:'de'};
+}
+async function setLanguage(lang){
+ const seq=++languageEpoch;language=LANGS[lang]?lang:'tr';translations={};
+ if(language!=='tr'){try{const r=await fetch('translations/'+language+'.json');if(r.ok){const v=await r.json();if(seq===languageEpoch&&v&&v.cards)translations=v.cards}}catch{}}
+ if(seq!==languageEpoch)return;
+ document.documentElement.lang=language;for(const e of document.querySelectorAll('[data-flow-i]'))text(e,L(e.dataset.flowI));
+ text($('account-btn'),L(session?'account':'signIn'));text($('reveal'),L('answer'));text($('speak').querySelector('span'),L('listen'));
+ for(const b of document.querySelectorAll('[data-rate]')){const sub=b.querySelector('small');b.textContent=L(b.dataset.rate);b.append(sub)}
+ imm.reset();rebuild(queue[current]);if(tab==='library')renderLibrary();
+}
 function rebuild(first){let mode=$('mode').value,cat=$('category').value,now=Date.now();let pool=words.filter(w=>cat==='all'||w.category===cat);
  if(mode==='personal')pool=pool.filter(w=>w.owner_id);
- if(test)pool=pool.filter(w=>exercise(actual(w.id),$('test-kind').value,reverse));
+ if(test)pool=pool.filter(w=>exercise(displayed(w.id),$('test-kind').value,reverse));
  if(mode==='new')pool=pool.filter(w=>w.id>519&&!progress[w.id]).sort((a,b)=>b.id-a.id);
  if(mode==='weak'){const missed=new Map();for(const e of skillEvents)if(!e.success)missed.set(e.card_id,(missed.get(e.card_id)||0)+1);pool=pool.filter(w=>(progress[w.id]&&(progress[w.id].lapses>0||progress[w.id].last_rating==='hard'))||missed.has(w.id)).sort((a,b)=>(Number(progress[b.id]?.lapses||0)+(missed.get(b.id)||0))-(Number(progress[a.id]?.lapses||0)+(missed.get(a.id)||0)))}
  if(mode==='due')pool=pool.filter(w=>progress[w.id]&&Number(progress[w.id].due_at)<=now).sort((a,b)=>Number(progress[a.id].due_at)-Number(progress[b.id].due_at));
@@ -112,14 +131,14 @@ function examplePairs(value){
  });
 }
 function renderExamples(value){
- const box=make('div',undefined,'detail examples');box.append(make('b','Beispielsätze · Örnek cümleler'));
+ const box=make('div',undefined,'detail examples');box.append(make('b','Beispielsätze · '+L('examples')));
  const pairs=examplePairs(value);
  if(!pairs.length)box.append(make('p','—'));
- for(const [i,[de,tr]] of pairs.entries()){const p=make('p',undefined,'example-pair');const deText=make('span',de,'example-de');deText.lang='de';p.append(deText);if(tr)p.append(make('span',tr,'example-tr'));const audio=make('button','Dinle','example-audio quiet');audio.type='button';audio.setAttribute('aria-label','Örnek cümleyi dinle');audio.onclick=()=>speakGerman(de);p.append(audio);box.append(p)}
+ for(const [i,[de,tr]] of pairs.entries()){const p=make('p',undefined,'example-pair');const deText=make('span',de,'example-de');deText.lang='de';p.append(deText);if(tr)p.append(make('span',tr,'example-tr'));const audio=make('button',L('listen'),'example-audio quiet');audio.type='button';audio.setAttribute('aria-label','Örnek cümleyi dinle');audio.onclick=()=>speakGerman(de);p.append(audio);box.append(p)}
  return box;
 }
 function render(){
- let id=queue[current],w=actual(id),p=progress[id],empty=!id;
+ let id=queue[current],w=displayed(id),p=progress[id],empty=!id;
  const immersive=studyMethod!=='quick'&&!empty&&tab==='study';
  $('study-stage').hidden=immersive;$('study-actions').hidden=immersive;$('gesture-guide').hidden=immersive;
  $('test-toggle').hidden=studyMethod!=='quick';
@@ -138,14 +157,14 @@ function render(){
  $('prev').disabled=current<=0||working||!!pending;$('next').disabled=current>=queue.length-1||working||!!pending;
  if(empty){$('test-next').hidden=true;text($('position'),'0 / 0');$('position-bar').style.width='0%';return}
  text($('position'),(current+1)+' / '+queue.length);$('position-bar').style.width=(current+1)/queue.length*100+'%';text($('tag'),w.category);
- text($('word'),reverse&&!revealed?w.meaning:w.word);text($('side-label'),revealed?'Cevap':reverse?'Türkçe':'Deutsch / Almanca');text($('card-number'),w.owner_id?'Kişisel':'#'+id);text($('level'),p?p.stage>=3?'Öğrenildi':p.last_rating==='again'?'Tekrar gerekli':'Öğreniliyor':'Yeni');$('level').dataset.state=p?(p.stage>=3?'learned':p.last_rating==='again'?'again':'learning'):'new';
- $('word').lang=reverse&&!revealed?'tr':'de';$('hide-answer').hidden=!revealed||test;$('card').classList.toggle('open',revealed);$('details').hidden=!revealed;$('reveal').hidden=revealed||test;text($('reverse'),reverse?'TR → DE':'DE → TR');text($('gesture-hint'),revealed?'':'Dokun veya yukarı kaydır');
+ text($('word'),reverse&&!revealed?w.meaning:w.word);text($('side-label'),revealed?'Cevap':reverse?(w._language==='de'?'Deutsch':LANGS[language]):'Deutsch');text($('card-number'),w.owner_id?'Kişisel':'#'+id);text($('level'),p?p.stage>=3?'Öğrenildi':p.last_rating==='again'?'Tekrar gerekli':'Öğreniliyor':'Yeni');$('level').dataset.state=p?(p.stage>=3?'learned':p.last_rating==='again'?'again':'learning'):'new';
+ $('word').lang=reverse&&!revealed?(w._language||'tr'):'de';$('hide-answer').hidden=!revealed||test;$('card').classList.toggle('open',revealed);$('details').hidden=!revealed;$('reveal').hidden=revealed||test;text($('reverse'),reverse?language.toUpperCase()+' → DE':'DE → '+language.toUpperCase());text($('gesture-hint'),revealed?'':'Dokun veya yukarı kaydır');
  $('card').classList.toggle('quiz',test);$('speak').hidden=false;
  if(test){const kind=$('test-kind').value;quiz=exercise(w,kind,reverse);if(!quiz)return;
   if(choiceCard!==id){choiceCard=id;chosen=null;selectedOption=null;$('answer-input').value='';text($('answer-feedback'),'');$('answer-input').disabled=false;$('answer-form').querySelector('button').disabled=false;
-   if(kind==='choice'){const pool=words.filter(x=>x.id!==id&&actual(x.id).meaning!==w.meaning&&actual(x.id).word!==w.word);choices=[id];while(choices.length<4&&pool.length)choices.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0].id);choices.sort(()=>Math.random()-.5)}}
+   if(kind==='choice'){const pool=words.filter(x=>x.id!==id&&displayed(x.id).meaning!==w.meaning&&actual(x.id).word!==w.word);choices=[id];while(choices.length<4&&pool.length)choices.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0].id);choices.sort(()=>Math.random()-.5)}}
   text($('word'),revealed?w.word:quiz.prompt);text($('side-label'),$('test-kind').selectedOptions[0].textContent);text($('gesture-hint'),kind==='listen'?'Dinle ve duyduğunu yaz.':'Cevabını ver.');$('speak').hidden=!revealed&&kind!=='listen';
-  if(kind==='choice'||quiz.options){$('choices').hidden=false;$('choices').replaceChildren();for(const cid of (quiz.options||choices)){let label=quiz.options?cid:reverse?actual(cid).word:actual(cid).meaning,correct=quiz.options?cid===quiz.answer:cid===id,b=make('button',label,'choice');b.disabled=chosen!==null;if(chosen!==null){if(correct)b.classList.add('correct');else if(cid===selectedOption)b.classList.add('wrong')}b.onclick=()=>{selectedOption=cid;chosen=correct?id:-1;revealed=true;render()};$('choices').append(b)}}
+  if(kind==='choice'||quiz.options){$('choices').hidden=false;$('choices').replaceChildren();for(const cid of (quiz.options||choices)){let label=quiz.options?cid:reverse?displayed(cid).word:displayed(cid).meaning,correct=quiz.options?cid===quiz.answer:cid===id,b=make('button',label,'choice');b.disabled=chosen!==null;if(chosen!==null){if(correct)b.classList.add('correct');else if(cid===selectedOption)b.classList.add('wrong')}b.onclick=()=>{selectedOption=cid;chosen=correct?id:-1;revealed=true;render()};$('choices').append(b)}}
   else{$('answer-form').hidden=false;if(chosen!==null){$('answer-input').disabled=true;$('answer-form').querySelector('button').disabled=true;text($('answer-feedback'),chosen===id?'Doğru!':'Doğru cevap: '+quiz.answer)}}
   $('test-next').hidden=chosen===null;text($('test-next'),chosen===id?'Doğru · Sonraki soru':'Yanlış · Sonraki soru');
  } else {for(const b of document.querySelectorAll('[data-rate]')){let n=rate(p,b.dataset.rate).due_at-Date.now();b.querySelector('small').textContent=n<3600000?'10 dk':Math.round(n/864e5)+' gün'}}
@@ -155,11 +174,11 @@ function render(){
 }
 // A compact answer with persistent meaning and three independently scrollable reading panels.
 function renderAnswer(w,p,id,fresh){
- const d=$('details'),head=make('div',undefined,'answer-meaning'),label=make('span','Türkçe anlam','answer-label'),meaning=make('p',w.meaning,'meaning');
+ const d=$('details'),head=make('div',undefined,'answer-meaning'),label=make('span',w._language==='de'?'Deutsch · Erklärung':L('meaning')+(language!=='tr'?' · MT':''),'answer-label'),meaning=make('p',w.meaning,'meaning');
  head.append(label,meaning);
  const controls=make('div',undefined,'answer-tabs');controls.setAttribute('role','group');controls.setAttribute('aria-label','Kart bilgileri');
  const scroller=make('div',undefined,'answer-content');scroller.id='answer-content';scroller.tabIndex=0;scroller.setAttribute('aria-label','Seçili kart bilgisi');
- const slots=[['explain','Açıklama'],['usage','Kullanım'],['examples','Örnekler']];
+ const slots=[['explain',L('explanation')],['usage',L('usage')],['examples',L('examples')]];
  const groups={},buttons={};
  for(const [key,name] of slots){const panel=make('div',undefined,'answer-panel');panel.id='answer-'+key;panel.setAttribute('role','region');panel.setAttribute('aria-label',name);groups[key]=panel;scroller.append(panel);const btn=make('button',name,'answer-tab');btn.type='button';btn.setAttribute('aria-controls',panel.id);buttons[key]=btn;controls.append(btn)}
  function detail(k,l){const box=make('div',undefined,'detail');box.append(make('b',l),make('p',w[k]||'Henüz eklenmedi.'));return box}
@@ -180,7 +199,7 @@ function renderAnswer(w,p,id,fresh){
  select(detailTab,false);scroller.scrollTop=detailScroll;
 }
 function move(delta){if(working||pending)return;let i=current+delta;if(i>=0&&i<queue.length){if(returnToQuick){returnToQuick=false;studyMethod='quick';imm.reset()}current=i;revealed=false;chosen=null;choiceCard=null;render();window.scrollTo({top:0,behavior:'instant'})}}
-const imm=createImmersive({root:$('immersive'),body:$('imm-body'),footer:$('imm-footer'),label:$('imm-label'),track:$('imm-track'),setMessage:report,getBank:()=>words,getMetadata:()=>enrichment,getEvents:()=>skillEvents,getProgress:id=>progress[id],record:recordSkill,saveNote:saveMnemonic,finish:r=>{revealed=true;return grade(r)},adaptiveEnabled:()=>$('adaptive-toggle').checked,speak:speakGerman});
+const imm=createImmersive({root:$('immersive'),body:$('imm-body'),footer:$('imm-footer'),label:$('imm-label'),track:$('imm-track'),setMessage:report,getBank:()=>words.map(w=>displayed(w.id)),getMetadata:()=>enrichment,getEvents:()=>skillEvents,getProgress:id=>progress[id],record:recordSkill,saveNote:saveMnemonic,finish:r=>{revealed=true;return grade(r)},adaptiveEnabled:()=>$('adaptive-toggle').checked,speak:speakGerman});
 function switchMethod(m,keep=true){
  if(working||pending||!['quick','deep','c1'].includes(m))return;
  const prev=keep?queue[current]:null;imm.reset();returnToQuick=false;studyMethod=m;test=false;revealed=false;chosen=null;choiceCard=null;$('test-toggle').textContent='Test';$('test-toggle').setAttribute('aria-pressed','false');
@@ -190,7 +209,7 @@ for(const m of ['quick','deep','c1'])$('method-'+m).onclick=()=>switchMethod(m);
 $('imm-restart').onclick=()=>{imm.reset();render()};
 $('adaptive-toggle').onchange=()=>{put(adaptiveKey(),$('adaptive-toggle').checked);imm.reset();render()};
 function reveal(open=!revealed){if(!queue.length||working||test||studyMethod!=='quick')return;revealed=open;render()}
-function setTab(t){tab=t;document.body.classList.toggle('study-active',t==='study');for(const e of document.querySelectorAll('.screen'))e.hidden=e.id!==t;for(const b of document.querySelectorAll('nav button')){b.classList.toggle('selected',b.dataset.tab===t);if(b.dataset.tab===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}if(t==='library')renderLibrary();if(t==='progress')renderProgress();if(t==='coach')renderCoach();render();window.scrollTo(0,0)}
+function setTab(t){if(tab==='path'&&t!=='path')platform.leave();tab=t;document.body.classList.toggle('study-active',t==='study');for(const e of document.querySelectorAll('.screen'))e.hidden=e.id!==t;for(const b of document.querySelectorAll('nav button')){b.classList.toggle('selected',b.dataset.tab===t);if(b.dataset.tab===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}if(t==='library')renderLibrary();if(t==='progress')renderProgress();if(t==='coach')renderCoach();if(t==='path')platform.enter();render();window.scrollTo(0,0)}
 async function grade(rating){if(!ready||working||syncing||!revealed||!queue.length)return;const id=queue[current];if(pending&&(pending.card!==id||pending.rating!==rating)){report('Önce kaydedilemeyen değerlendirmeyi yeniden dene.',true);return}working=true;document.querySelectorAll('[data-rate]').forEach(x=>x.disabled=true);
  try{const item={p_card:id,p_rating:rating,p_event:pending?.eventId||crypto.randomUUID(),p_client_ms:pending?.time||Date.now()};pending={card:id,rating,eventId:item.p_event,time:item.p_client_ms};
  if(session){try{if(outbox().length)await flushReviews();progress[id]=await api('rpc/deutschakademie_review_v2',{method:'POST',body:item});report('Bulut kaydı aktif · FSRS değerlendirmesi kaydedildi.')}catch(e){if(!e.network&&navigator.onLine)throw e;put(snapshotKey()+'-outbox',[...outbox().filter(x=>x.p_event!==item.p_event),item]);progress[id]=rate({...progress[id],card_id:id},rating,item.p_client_ms);report('Çevrimdışı · '+outbox().length+' değerlendirme bekliyor.')}}else{progress[id]=rate({...progress[id],card_id:id},rating,item.p_client_ms);report('Deneme modu · Kalıcı takip için giriş yap.')}
@@ -205,7 +224,7 @@ async function grade(rating){if(!ready||working||syncing||!revealed||!queue.leng
  seen.add(id);queue.splice(current,1);if(current>=queue.length)current=Math.max(0,queue.length-1);revealed=false;chosen=null;choiceCard=null;window.scrollTo(0,0)
  }catch(e){report('Kaydedilemedi: '+e.message,true)}finally{working=false;document.querySelectorAll('[data-rate]').forEach(x=>x.disabled=false);render()}
 }
-function renderLibrary(){let query=$('search').value.toLocaleLowerCase('de-DE');let list=words.filter(w=>!$('personal-only').checked||w.owner_id).filter(w=>Object.values(actual(w.id)).join(' ').toLocaleLowerCase('de-DE').includes(query));let pages=Math.max(1,Math.ceil(list.length/25));libPage=Math.min(libPage,pages);let wrap=$('word-list');wrap.replaceChildren();for(const obj of list.slice((libPage-1)*25,libPage*25)){const w=actual(obj.id),row=make('div',undefined,'row'),open=make('button',undefined,'open-word'),edit=make('button','✎','edit-word');open.append(make('b',w.word),make('small',w.meaning));open.onclick=()=>{studyMethod='quick';returnToQuick=false;imm.reset();test=false;$('test-toggle').textContent='Test';$('test-toggle').setAttribute('aria-pressed','false');$('mode').value='all';$('category').value='all';seen=new Set();rebuild(w.id);setTab('study')};edit.setAttribute('aria-label',w.word+' düzenle');edit.onclick=()=>openEdit(w.id);row.append(open,edit);wrap.append(row)}text($('matches'),list.length+' sonuç');text($('lib-page'),libPage+' / '+pages);$('lib-prev').disabled=libPage===1;$('lib-next').disabled=libPage===pages}
+function renderLibrary(){let query=$('search').value.toLocaleLowerCase('de-DE');let list=words.filter(w=>!$('personal-only').checked||w.owner_id).filter(w=>[...Object.values(actual(w.id)),...Object.values(displayed(w.id))].join(' ').toLocaleLowerCase('de-DE').includes(query));let pages=Math.max(1,Math.ceil(list.length/25));libPage=Math.min(libPage,pages);let wrap=$('word-list');wrap.replaceChildren();for(const obj of list.slice((libPage-1)*25,libPage*25)){const w=displayed(obj.id),row=make('div',undefined,'row'),open=make('button',undefined,'open-word'),edit=make('button','✎','edit-word');open.append(make('b',w.word),make('small',w.meaning));open.onclick=()=>{studyMethod='quick';returnToQuick=false;imm.reset();test=false;$('test-toggle').textContent='Test';$('test-toggle').setAttribute('aria-pressed','false');$('mode').value='all';$('category').value='all';seen=new Set();rebuild(w.id);setTab('study')};edit.setAttribute('aria-label',w.word+' düzenle');edit.onclick=()=>openEdit(w.id);row.append(open,edit);wrap.append(row)}text($('matches'),list.length+' sonuç');text($('lib-page'),libPage+' / '+pages);$('lib-prev').disabled=libPage===1;$('lib-next').disabled=libPage===pages}
 function renderProgress(){const profile=$('skill-profile');profile.replaceChildren();renderMetrics(profile,metrics(skillEvents));const vals=Object.values(progress).filter(p=>map.has(p.card_id)),total=vals.reduce((s,p)=>s+Number(p.attempts),0),correct=vals.reduce((s,p)=>s+Number(p.correct),0),stats=$('stats');stats.replaceChildren();for(const [l,n] of [['Toplam kelime',words.length],['Çalışılan',vals.length],['Öğrenildi',vals.filter(p=>p.stage>=3).length],['Tekrar zamanı',vals.filter(p=>p.due_at<=Date.now()).length],['Doğruluk',total?Math.round(correct/total*100)+'%':'0%'],['Toplam değerlendirme',total]]){let b=make('div',undefined,'stat');b.append(make('small',l),make('strong',n));stats.append(b)}const dates=Array.from({length:7},(_,i)=>new Date(Date.now()-(6-i)*864e5));let counts=dates.map(t=>events.filter(e=>day(e.reviewed_at)===day(t)).length),max=Math.max(1,...counts);$('chart').replaceChildren();dates.forEach((t,i)=>{let b=make('div');let bar=make('i');bar.style.height=Math.round(counts[i]/max*85)+'%';b.append(make('span',counts[i]),bar,make('small',t.toLocaleDateString('tr-TR',{weekday:'short',timeZone:'Europe/Berlin'})));$('chart').append(b)});$('weak-list').replaceChildren();let weak=vals.filter(p=>p.lapses>0||p.last_rating==='hard').sort((a,b)=>b.lapses-a.lapses).slice(0,12);if(!weak.length)$('weak-list').append(make('p','Henüz zor kelime kaydı yok.','muted'));for(const p of weak){let w=actual(p.card_id),b=make('button',undefined,'open-word');b.append(make('b',w.word),make('small',w.meaning));b.onclick=()=>{$('mode').value='all';$('category').value='all';seen=new Set();rebuild(w.id);setTab('study')};let row=make('div',undefined,'row');row.append(b,make('span',p.lapses+' yanlış'));$('weak-list').append(row)}}
 function openEdit(id){adding=id===null;editing=id;text($('edit-title'),adding?'Kişisel kelime ekle':'Kelimeyi düzenle');$('original').hidden=adding;let box=$('edit-fields');box.replaceChildren();let w=adding?{}:actual(id);for(const [k,label] of Object.entries(fields)){let l=make('label',label),f=make(k==='word'?'input':'textarea');f.name=k;f.value=w[k]||'';f.required=['word','meaning','explanation','coll'].includes(k);f.maxLength=k==='word'?200:4000;if(k!=='word')f.rows=2;l.append(f);box.append(l)}text($('edit-error'),'');$('edit-dialog').showModal()}
 $('edit-form').onsubmit=async e=>{e.preventDefault();const btn=e.submitter;btn.disabled=true;let data=Object.fromEntries(new FormData(e.target));if(!adding&&edits[editing]?.mnemonic!==undefined)data.mnemonic=edits[editing].mnemonic;try{if(adding){if(!session)throw Error('Önce giriş yap');const result=await api('rpc/deutschakademie_add_personal',{method:'POST',body:Object.fromEntries(Object.entries(data).map(([k,v])=>['p_'+k,v]))});await loadCloud();report(result.added?'Kişisel kelime eklendi.':'Bu kelime zaten mevcut.');$('edit-dialog').close();renderLibrary();return;}if(session){await api('deutschakademie_edits?on_conflict=user_id,card_id',{method:'POST',prefer:'resolution=merge-duplicates,return=minimal',body:{user_id:session.user.id,card_id:editing,data}});report('Kelime değişikliği buluta kaydedildi.')}else report('Deneme modu · Değişiklik kalıcı değildir.');edits[editing]=data;snapshot();$('edit-dialog').close();render();if(tab==='library')renderLibrary()}catch(e){text($('edit-error'),'Kaydedilemedi: '+e.message)}finally{btn.disabled=false}};
@@ -242,7 +261,7 @@ async function finishGoogle(){
 }
 function accountDialog(){let active=!!session;$('login-fields').hidden=active;$('logout').hidden=!active;text($('auth-message'),active?'Giriş yapıldı: '+(session.user?.email||''):'');$('account').showModal();if(!active)checkGoogle()}
 $('account-btn').onclick=accountDialog;
-$('logout').onclick=async()=>{if(working||syncing)return;if(outbox().length){try{await flushReviews()}catch{report('Bekleyen çevrimdışı kayıtlar var. İnternete bağlanıp tekrar dene.',true);$('account').close();return}}try{await flushSkills()}catch{}const key=snapshotKey();try{await req('/auth/v1/logout',{method:'POST'})}catch{}if(key)localStorage.removeItem(key);saveSession(null);resetPrivate();$('account').close();report('Deneme modu · Kalıcı takip için giriş yap.')};
+$('logout').onclick=async()=>{if(working||syncing)return;if(outbox().length){try{await flushReviews()}catch{report('Bekleyen çevrimdışı kayıtlar var. İnternete bağlanıp tekrar dene.',true);$('account').close();return}}try{await flushSkills()}catch{}const key=snapshotKey();try{await req('/auth/v1/logout',{method:'POST'})}catch{}if(key)localStorage.removeItem(key);saveSession(null);resetPrivate();await platform.load(true);$('account').close();report('Deneme modu · Kalıcı takip için giriş yap.')};
 $('test-toggle').onclick=()=>{if(working||pending||studyMethod!=='quick')return;test=!test;revealed=false;chosen=null;choiceCard=null;$('test-toggle').textContent=test?'Kart':'Test';$('test-toggle').setAttribute('aria-pressed',String(test));seen=new Set();rebuild();if(test)$('study-settings-dialog').showModal()};$('test-next').onclick=()=>{if(chosen!==null)grade(chosen===queue[current]?'good':'again')};$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('reveal').onclick=()=>reveal(true);$('hide-answer').onclick=()=>reveal(false);$('reverse').onclick=()=>{reverse=!reverse;seen=new Set();rebuild()};$('edit').onclick=()=>openEdit(queue[current]);$('all').onclick=()=>{$('mode').value='all';$('category').value='all';seen=new Set();rebuild()};$('shuffle').onclick=()=>{if(!working&&!pending&&queue.length){current=Math.floor(Math.random()*queue.length);revealed=false;chosen=null;choiceCard=null;render()}};
 $('mode').onchange=$('category').onchange=()=>{if(!pending){seen=new Set();rebuild()}};$('speak').onclick=e=>{e.stopPropagation();speakGerman(cleanWord(actual(queue[current]).word))};
 let start=null,skip=false;const zone=$('swipe-zone');zone.onpointerdown=e=>{if(e.target.closest('button')||e.button!==0||working)return;start={x:e.clientX,y:e.clientY,id:e.pointerId};skip=false;zone.setPointerCapture(e.pointerId)};zone.onpointermove=e=>{if(!start||e.pointerId!==start.id)return;let x=e.clientX-start.x,y=e.clientY-start.y;if(Math.max(Math.abs(x),Math.abs(y))>12)skip=true;zone.style.transform='translate('+Math.max(-55,Math.min(55,x*.3))+'px,'+Math.max(-28,Math.min(28,y*.2))+'px)'};zone.onpointerup=e=>{if(!start)return;let x=e.clientX-start.x,y=e.clientY-start.y;start=null;zone.style.transform='';if(Math.max(Math.abs(x),Math.abs(y))<42)return;skip=true;if(Math.abs(x)>Math.abs(y))move(x>0?-1:1);else reveal(y<0)};zone.onpointercancel=()=>{start=null;skip=true;zone.style.transform=''};zone.onclick=e=>{if(skip){skip=false;return}if(!e.target.closest('button'))reveal()};zone.onkeydown=e=>{if(e.target!==zone)return;switch(e.key){case 'ArrowLeft':move(-1);break;case 'ArrowRight':move(1);break;case 'ArrowUp':reveal(true);break;case 'ArrowDown':reveal(false);break;case ' ':case 'Enter':reveal();break;default:return}e.preventDefault()};
@@ -279,7 +298,7 @@ async function boot(){
   try{const response=await fetch('enrichment.json?v=1');if(response.ok)enrichment=await response.json()}catch{}
   const sets=await Promise.all(Array.from({length:6},(_,i)=>fetch('vocabulary-'+(i+1)+'.json?v=2').then(r=>{if(!r.ok)throw Error('Kelime listesi yüklenemedi');return r.json()})));
   words=[...new Map([...sets.flat(),...read('deutschakademie-public-v6',[])].map(w=>[w.id,w])).values()];map=new Map(words.map(w=>[w.id,w]));
-  ensureCategories();await syncCatalog(true);rebuild();await restoreGoogleOrSavedSession();ready=true;
+  ensureCategories();await syncCatalog(true);rebuild();await restoreGoogleOrSavedSession();ready=true;await platform.load();setTab('path');
   window.addEventListener('focus',()=>syncCatalog());document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncCatalog()});setInterval(()=>{if(!document.hidden)syncCatalog()},60000);
  }catch(e){report(e.message,true)}
 }
@@ -318,5 +337,6 @@ themeButton.onclick=()=>{const next=document.documentElement.dataset.theme==='da
 themeQuery.addEventListener('change',e=>{if(!getTheme())applyTheme(e.matches?'dark':'light')});
 
 $('adaptive-toggle').checked=read(adaptiveKey(),true);
+const platform=createPlatform({user:()=>session?.user?.id||null,api,onLanguage:setLanguage,goCards:()=>setTab('study'),stats:()=>({shared:words.filter(w=>!w.owner_id).length,personal:words.filter(w=>w.owner_id).length}),speak:speakGerman});
 boot();
 

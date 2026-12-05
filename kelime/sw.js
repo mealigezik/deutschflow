@@ -1,5 +1,5 @@
-const CACHE='deutschakademie-v11-2';
-const ASSETS=['./','./index.html','./style.css?v=11.1','./app.js?v=11.1','./config.js','./learning.js','./immersive.js?v=10','./enrichment.json?v=1','./manifest.webmanifest','./bilge-panter-logo.png','./icon-192.png','./icon-512.png',...Array.from({length:6},(_,i)=>'./vocabulary-'+(i+1)+'.json?v=2')];
+const CACHE='deutschakademie-v12-1';
+const ASSETS=['./','./index.html','./style.css?v=12','./app.js?v=12','./config.js','./platform.js?v=12','./curriculum.js','./locale.js','./learning.js','./immersive.js?v=10','./enrichment.json?v=1','./manifest.webmanifest','./bilge-panter-logo.png','./icon-192.png','./icon-512.png',...Array.from({length:6},(_,i)=>'./vocabulary-'+(i+1)+'.json?v=2')];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('deutschakademie-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

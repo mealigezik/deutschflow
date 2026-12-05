@@ -1,0 +1,21 @@
+{
+  "packageId": "com.bilgepanter.deutschflow",
+  "host": "mealigezik.github.io",
+  "name": "DeutschFlow",
+  "launcherName": "DeutschFlow",
+  "startUrl": "/deutschflow/kelime/",
+  "display": "standalone",
+  "themeColor": "#232a24",
+  "themeColorDark": "#161714",
+  "navigationColor": "#161714",
+  "backgroundColor": "#f3f2ee",
+  "iconUrl": "https://mealigezik.github.io/deutschflow/kelime/icon-512.png",
+  "maskableIconUrl": "https://mealigezik.github.io/deutschflow/kelime/icon-512.png",
+  "orientation": "default",
+  "webManifestUrl": "https://mealigezik.github.io/deutschflow/kelime/manifest.webmanifest",
+  "enableNotifications": false,
+  "minSdkVersion": 23,
+  "targetSdkVersion": 36,
+  "versionCode": 1,
+  "appVersion": "1.0.0"
+}

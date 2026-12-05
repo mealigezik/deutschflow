@@ -1,0 +1,30 @@
+const { chromium }=require('playwright');
+const fs=require('fs');const assert=require('node:assert/strict');const http=require('node:http');const path=require('node:path');
+const ext={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png'};
+const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://localhost');const p=path.join(process.cwd(),u.pathname==='/'?'index.html':u.pathname);try{const data=fs.readFileSync(p);res.writeHead(200,{'Content-Type':ext[path.extname(p)]||'text/plain'});res.end(data)}catch{res.writeHead(404);res.end('Not found')}});
+const extra=JSON.parse(fs.readFileSync('extra.json')),upd=JSON.parse(fs.readFileSync('updates.json'));extra.forEach(w=>{w.example=upd.find(x=>x.id===w.id).example;w.category='HAWK kelime defteri';w.priority=w.id});
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+const errors=[];
+for(const [width,height] of [[360,640],[390,844],[1280,800]]){
+ const ctx=await browser.newContext({viewport:{width,height},isMobile:width<500,hasTouch:width<500,serviceWorkers:'block'});const page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));await page.route('https://cciwxluamfmywgqlsqbw.supabase.co/**',route=>route.fulfill({status:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:JSON.stringify(route.request().url().includes('deutschakademie_cards')?extra:[])}));
+ await page.goto('http://127.0.0.1:'+server.address().port);await page.waitForFunction(()=>document.querySelector('#position').textContent==='1 / 556');
+ await page.locator('#flow-profile-save').click();
+ await page.locator('nav [data-tab="study"]').click();
+ assert.equal(await page.locator('#word').textContent(),'dennoch');await page.locator('#reveal').click();
+ assert.equal(await page.locator('#details .example-pair').count(),2);assert.equal(await page.locator('#details .example-tr').first().evaluate(n=>getComputedStyle(n).fontStyle),'italic');
+ await page.screenshot({path:'test-quick-'+width+'.png'});
+ await page.locator('#method-deep').click();await page.locator('.imm-choice').filter({hasText:'yine de, buna rağmen'}).click();await page.locator('.memory-scene').waitFor();
+ await page.screenshot({path:'test-deep-'+width+'.png'});
+ let footer=await page.locator('#imm-footer').boundingBox(),nav=await page.locator('nav').boundingBox();assert(footer.y+footer.height<=height,'footer outside viewport '+width);if(width<500)assert(footer.y+footer.height<=nav.y+1,'footer overlaps nav '+width);
+ await page.locator('#imm-footer button').click();await page.getByText('Bu adımı atla',{exact:true}).click();
+ await page.getByText('Kendi kendime değerlendireceğim',{exact:true}).click();await page.getByText('Söyleyebildim',{exact:true}).click();await page.locator('#imm-footer button').click();
+ await page.locator('#imm-body input').fill('dennoch');await page.locator('#imm-footer button').click();await page.locator('#imm-footer button').click();
+ await page.locator('#imm-body textarea').fill('Ich lerne dennoch weiter.');await page.locator('#imm-footer button').click();await page.getByText('Doğru kullanabildim',{exact:true}).click();
+ await page.locator('#imm-body input').fill('dennoch');await page.locator('#imm-footer button').click();await page.locator('#imm-footer button').click();
+ assert.equal(await page.locator('#imm-label').textContent(),'Beceri profili');await page.screenshot({path:'test-profile-'+width+'.png'});
+ await page.locator('#imm-footer button').filter({hasText:'İyi'}).click();await page.locator('#method-c1').click();assert.match(await page.locator('#imm-label').textContent(),/C1/);
+ await page.screenshot({path:'test-c1-'+width+'.png'});
+ await page.locator('#method-quick').click();assert.equal(await page.locator('#study-stage').isVisible(),true);await page.locator('nav button[data-tab="progress"]').click();assert.match(await page.locator('#skill-profile').textContent(),/Okuduğunu anlama/);await ctx.close();
+ console.log('PASS viewport '+width+'x'+height+' quick/deep/academic, footer bounds, both example translations');
+}
+assert.deepEqual(errors,[]);await browser.close();server.close();})().catch(e=>{console.error(e);server.close();process.exit(1)});

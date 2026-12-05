@@ -1,0 +1,2 @@
+Translations are machine-generated (MIT M2M100 model), not professionally reviewed.
+The public shared catalog only is translated; personal cards and private edits never leave the device or Supabase account. When a translation does not yet match the current public record, the app clearly falls back to the original German explanation. German synonyms, collocations and examples remain in German. Daily refresh adds new shared cards automatically when the workflow is enabled.
