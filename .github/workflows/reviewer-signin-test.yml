@@ -1,0 +1,82 @@
+name: Verify isolated reviewer sign-in
+on:
+  push:
+    branches:
+      - release/reviewer-signin
+    paths:
+      - 'kelime/**'
+      - '.github/workflows/reviewer-signin-test.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reviewer-auth:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Static syntax checks
+        run: |
+          node --check kelime/app.js
+          node --check kelime/sw.js
+      - name: Test reviewer sign-in against mock Supabase only
+        run: |
+          npm install --no-save playwright@1.57.0
+          npx playwright install --with-deps chromium
+          python -m http.server 8765 --directory kelime > /tmp/review-http.log 2>&1 &
+          cat > reviewer-test.cjs <<'EOF'
+          const { chromium } = require('playwright');
+          const assert = require('node:assert/strict');
+          (async()=>{
+            const browser = await chromium.launch({headless:true});
+            const ctx=await browser.newContext({viewport:{width:432,height:960},serviceWorkers:'block',isMobile:true,hasTouch:true});
+            const page=await ctx.newPage(),errors=[];
+            page.on('pageerror',e=>errors.push(e.message));
+            const cors={'access-control-allow-origin':'*','access-control-allow-headers':'apikey,authorization,content-type,prefer','access-control-allow-methods':'GET,POST,OPTIONS'};
+            const reply=(route,status,data)=>route.fulfill({status,contentType:'application/json',headers:cors,body:JSON.stringify(data)});
+            await page.route('https://cciwxluamfmywgqlsqbw.supabase.co/**',async route=>{
+              const request=route.request(),u=new URL(request.url());
+              if(request.method()==='OPTIONS')return reply(route,200,{});
+              if(u.pathname==='/auth/v1/settings')return reply(route,200,{external:{google:true,email:true}});
+              if(u.pathname==='/auth/v1/token'&&u.searchParams.get('grant_type')==='password'){
+                const data=request.postDataJSON();
+                if(data.email!=='qa-review@example.invalid'||data.password!=='mock-only-password')return reply(route,400,{msg:'Invalid login credentials'});
+                return reply(route,200,{access_token:'mock-access',refresh_token:'mock-refresh',expires_in:3600,user:{id:'00000000-0000-4000-8000-000000000001',email:'qa-review@example.invalid'}});
+              }
+              if(u.pathname==='/rest/v1/rpc/deutschakademie_claim_migration')return reply(route,200,false);
+              if(u.pathname==='/auth/v1/logout')return reply(route,200,{});
+              if(u.pathname.startsWith('/rest/v1/'))return reply(route,200,[]);
+              return reply(route,404,{});
+            });
+            await page.addInitScript(()=>localStorage.setItem('deutschflow-v12-guest-profile',JSON.stringify({language:'en',level:'B2',goal:'university'})));
+            await page.goto('http://127.0.0.1:8765');
+            await page.locator('#flow-home .flow-hero').waitFor();
+            await page.locator('#account-btn').click();
+            await page.locator('#review-login-panel').waitFor();
+            assert.equal(await page.locator('#google-login').isEnabled(),true);
+            await page.locator('#review-login-panel summary').click();
+            await page.locator('#review-email').fill('qa-review@example.invalid');
+            await page.locator('#review-password').fill('wrong-password');
+            await page.locator('#review-signin').click();
+            await page.waitForFunction(()=>document.querySelector('#review-status').textContent.includes('failed'));
+            assert.equal(await page.locator('#review-password').inputValue(),'');
+            assert.equal(await page.evaluate(()=>localStorage.getItem('deutschakademie-supabase-session-v1')),null);
+            await page.locator('#review-password').fill('mock-only-password');
+            await page.locator('#review-signin').click();
+            await page.locator('#account').waitFor({state:'hidden'});
+            await page.locator('#account-btn').click();
+            assert.match(await page.locator('#auth-message').textContent(),/qa-review@example\.invalid/);
+            assert.equal(await page.locator('#login-fields').isVisible(),false);
+            assert.equal(await page.evaluate(()=>JSON.stringify(localStorage).includes('mock-only-password')),false);
+            await page.locator('#logout').click();
+            await page.locator('#account').waitFor({state:'hidden'});
+            assert.equal(await page.evaluate(()=>localStorage.getItem('deutschakademie-supabase-session-v1')),null);
+            assert.deepEqual(errors,[]);
+            await browser.close();
+            console.log('Mock reviewer authentication, failure handling, Google coexistence and logout passed. No live users were touched.');
+          })().catch(e=>{console.error(e);process.exit(1)});
+          EOF
+          node reviewer-test.cjs
