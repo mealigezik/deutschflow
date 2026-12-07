@@ -38,7 +38,11 @@ jobs:
           adb start-server
           for i in $(seq 1 60); do
             if ! kill -0 "$EMULATOR_PID" 2>/dev/null; then cat "${RUNNER_TEMP}/emulator.log"; exit 1; fi
-            if adb devices | grep -Eq '^emulator-[0-9]+[[:space:]]+device
+            if adb devices | grep -Eq '^emulator-[0-9]+[[:space:]]+device$'; then break; fi
+            sleep 5
+          done
+          adb devices
+          adb devices | grep -Eq '^emulator-[0-9]+[[:space:]]+device$' || { cat "${RUNNER_TEMP}/emulator.log"; exit 1; }
           timeout 420 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 5; done'
           adb shell input keyevent 82
           APK='kelime/android/app/build/outputs/apk/debug/app-debug.apk'
@@ -49,66 +53,6 @@ jobs:
             adb logcat -c
             adb shell am start -W -n com.bilgepanter.deutschnivo/com.google.androidbrowserhelper.trusted.LauncherActivity | tee "${RUNNER_TEMP}/start-$launch.txt"
             grep -q "Status: ok" "${RUNNER_TEMP}/start-$launch.txt"
-            sleep 15
-            adb logcat -b crash -d > "${RUNNER_TEMP}/crash-$launch.txt"
-            if grep -Fq 'com.bilgepanter.deutschnivo' "${RUNNER_TEMP}/crash-$launch.txt"; then
-              cat "${RUNNER_TEMP}/crash-$launch.txt"
-              echo "::error::DeutschNivo crashed during Android 13 cold launch"
-              exit 1
-            fi
-          done
-          echo "Two Android 13 cold launches completed without native app crash."
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: android-13-smoke-logs
-          path: |
-            ${{ runner.temp }}/crash-*.txt
-            ${{ runner.temp }}/emulator.log
-          if-no-files-found: warn
-          retention-days: 7
-; then break; fi
-            sleep 5
-          done
-          adb devices
-          adb devices | grep -Eq '^emulator-[0-9]+[[:space:]]+device
-          timeout 420 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 5; done'
-          adb shell input keyevent 82
-          APK='kelime/android/app/build/outputs/apk/debug/app-debug.apk'
-          adb install "$APK"
-          adb shell dumpsys package com.bilgepanter.deutschnivo | grep -q 'com.google.androidbrowserhelper.trusted.ManageDataLauncherActivity' || { echo "Checking via installed manifest instead"; "$ANDROID_HOME/build-tools/36.0.0/aapt" dump xmltree "$APK" AndroidManifest.xml > "${RUNNER_TEMP}/manifest.txt"; grep -q 'ManageDataLauncherActivity' "${RUNNER_TEMP}/manifest.txt"; }
-          for launch in 1 2; do
-            adb shell am force-stop com.bilgepanter.deutschnivo
-            adb logcat -c
-            adb shell am start -W -n com.bilgepanter.deutschnivo/com.google.androidbrowserhelper.trusted.LauncherActivity
-            sleep 15
-            adb logcat -b crash -d > "${RUNNER_TEMP}/crash-$launch.txt"
-            if grep -Fq 'com.bilgepanter.deutschnivo' "${RUNNER_TEMP}/crash-$launch.txt"; then
-              cat "${RUNNER_TEMP}/crash-$launch.txt"
-              echo "::error::DeutschNivo crashed during Android 13 cold launch"
-              exit 1
-            fi
-          done
-          echo "Two Android 13 cold launches completed without native app crash."
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: android-13-smoke-logs
-          path: |
-            ${{ runner.temp }}/crash-*.txt
-            ${{ runner.temp }}/emulator.log
-          if-no-files-found: warn
-          retention-days: 7
- || { cat "${RUNNER_TEMP}/emulator.log"; exit 1; }
-          timeout 420 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 5; done'
-          adb shell input keyevent 82
-          APK='kelime/android/app/build/outputs/apk/debug/app-debug.apk'
-          adb install "$APK"
-          adb shell dumpsys package com.bilgepanter.deutschnivo | grep -q 'com.google.androidbrowserhelper.trusted.ManageDataLauncherActivity' || { echo "Checking via installed manifest instead"; "$ANDROID_HOME/build-tools/36.0.0/aapt" dump xmltree "$APK" AndroidManifest.xml > "${RUNNER_TEMP}/manifest.txt"; grep -q 'ManageDataLauncherActivity' "${RUNNER_TEMP}/manifest.txt"; }
-          for launch in 1 2; do
-            adb shell am force-stop com.bilgepanter.deutschnivo
-            adb logcat -c
-            adb shell am start -W -n com.bilgepanter.deutschnivo/com.google.androidbrowserhelper.trusted.LauncherActivity
             sleep 15
             adb logcat -b crash -d > "${RUNNER_TEMP}/crash-$launch.txt"
             if grep -Fq 'com.bilgepanter.deutschnivo' "${RUNNER_TEMP}/crash-$launch.txt"; then
