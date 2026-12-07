@@ -15,7 +15,8 @@ let catalogSyncing=false, catalogReady=false, adding=false, quiz=null, syncing=f
 const snapshotKey=()=>session?.user?.id?'deutschakademie-v6-'+session.user.id:null;
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
 const put=(k,v)=>{if(k)localStorage.setItem(k,JSON.stringify(v))};
-const outbox=()=>read(snapshotKey()+'-outbox',[]);
+const retiredCardIds=new Set([54,541]);
+const outbox=()=>read(snapshotKey()+'-outbox',[]).filter(item=>!retiredCardIds.has(Number(item.p_card)));
 let studyMethod='quick',returnToQuick=false,skillEvents=[],enrichment={},skillSyncs=new Map();
 const adaptiveKey=()=>session?.user?.id?'deutschakademie-adaptive-'+session.user.id:'deutschakademie-adaptive-guest';
 const skillKey=(user)=>'deutschakademie-skills-'+user;
@@ -89,8 +90,8 @@ async function syncCatalog(initial=false){
   let after=519;const additions=[];
   while(true){const rows=await req('/rest/v1/deutschakademie_cards?select=id,word,meaning,explanation,syn,coll,example,category,priority&owner_id=is.null&id=gt.'+after+'&order=id.asc&limit=500',{auth:false});if(!Array.isArray(rows))throw Error(U('Kart kataloğu okunamadı'));additions.push(...rows);if(rows.length<500)break;after=rows[rows.length-1].id;}
   if(!initial&&(working||pending||revealed||test||$('edit-dialog').open))return;
-  put('deutschakademie-public-v6',additions);const existing=new Set(words.map(w=>w.id));const fresh=additions.filter(w=>!existing.has(w.id));
-  if(fresh.length||additions.some(w=>JSON.stringify(map.get(w.id))!==JSON.stringify(w))){const previous=queue[current],wasOpen=revealed,oldChoice=chosen;const latest=new Map(additions.map(w=>[w.id,w]));words=[...words.map(w=>latest.get(w.id)||w),...fresh];map=new Map(words.map(w=>[w.id,w]));ensureCategories();
+  const latestCards=additions.filter(w=>!retiredCardIds.has(w.id));put('deutschakademie-public-v6',latestCards);const existing=new Set(words.map(w=>w.id));const fresh=latestCards.filter(w=>!existing.has(w.id));const latest=new Map(latestCards.map(w=>[w.id,w]));const remaining=words.filter(w=>!retiredCardIds.has(w.id)&&(w.owner_id||w.id<=519||latest.has(w.id)));
+  if(remaining.length!==words.length||fresh.length||latestCards.some(w=>JSON.stringify(map.get(w.id))!==JSON.stringify(w))){const previous=queue[current],wasOpen=revealed,oldChoice=chosen;words=[...remaining.map(w=>latest.get(w.id)||w),...fresh];map=new Map(words.map(w=>[w.id,w]));ensureCategories();
    if(!initial){rebuild(previous);if(queue[current]===previous){revealed=wasOpen;chosen=oldChoice;render()}if(tab==='library')renderLibrary();if(tab==='progress')renderProgress();if(tab==='path')platform.refresh();}
   }
   text($('catalog-status'),words.filter(w=>!w.owner_id).length+U(' ortak kelime')+(words.some(w=>w.owner_id)?' + '+words.filter(w=>w.owner_id).length+U(' kişisel'):''));catalogReady=true;
@@ -108,7 +109,7 @@ function displayed(id){
 function localSynonyms(s){return String(s||'').replace(/\((?:bağlama göre|dolaylı kanıt|kişi anlamında|eşdeğer terim|genel rahatsızlık|iptal edilmek|işlevini yitirmek|gerçekleşmemek|isabet bağlamında)\)/gi,'').replace(/ +;/g,';')}
 async function setLanguage(lang){
  const seq=++languageEpoch;language=LANGS[lang]?lang:'tr';translations={};setUiLanguage(language);setUiBundle(language,{});applyStaticUI();
- if(language!=='tr'){try{const r=await fetch('translations/'+language+'.json?v=13',{cache:'no-cache'});if(r.ok){const v=await r.json();if(seq===languageEpoch&&v&&v.cards){translations=v.cards;setUiBundle(language,v.ui||{},v.family||{})}}}catch{}}
+ if(language!=='tr'){try{const r=await fetch('translations/'+language+'.json?v=14',{cache:'no-cache'});if(r.ok){const v=await r.json();if(seq===languageEpoch&&v&&v.cards){translations=v.cards;setUiBundle(language,v.ui||{},v.family||{})}}}catch{}}
  if(seq!==languageEpoch)return;
  document.documentElement.lang=language;document.documentElement.dir=['ar','fa'].includes(language)?'rtl':'ltr';applyStaticUI(); ensureCategories(); applyTheme(document.documentElement.dataset.theme||'light');for(const e of document.querySelectorAll('[data-flow-i]'))text(e,L(e.dataset.flowI));
  text($('account-btn'),L(session?'account':'signIn'));text($('reveal'),L('answer'));text($('speak').querySelector('span'),L('listen'));
@@ -316,9 +317,10 @@ async function restoreGoogleOrSavedSession(){
 }
 async function boot(){
  try{
-  try{const response=await fetch('enrichment.json?v=1');if(response.ok)enrichment=await response.json()}catch{}
-  const sets=await Promise.all(Array.from({length:6},(_,i)=>fetch('vocabulary-'+(i+1)+'.json?v=2').then(r=>{if(!r.ok)throw Error(U('Kelime listesi yüklenemedi'));return r.json()})));
-  words=[...new Map([...sets.flat(),...read('deutschakademie-public-v6',[])].map(w=>[w.id,w])).values()];map=new Map(words.map(w=>[w.id,w]));
+  try{const response=await fetch('enrichment.json?v=2');if(response.ok)enrichment=await response.json()}catch{}
+  const sets=await Promise.all(Array.from({length:6},(_,i)=>fetch('vocabulary-'+(i+1)+'.json?v=3').then(r=>{if(!r.ok)throw Error(U('Kelime listesi yüklenemedi'));return r.json()})));
+  const cached=read('deutschakademie-public-v6',[]).filter(w=>!retiredCardIds.has(w.id));put('deutschakademie-public-v6',cached);
+  words=[...new Map([...sets.flat(),...cached].filter(w=>!retiredCardIds.has(w.id)).map(w=>[w.id,w])).values()];map=new Map(words.map(w=>[w.id,w]));
   ensureCategories();await syncCatalog(true);rebuild();await restoreGoogleOrSavedSession();ready=true;await platform.load();setTab('path');
   window.addEventListener('focus',()=>syncCatalog());document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncCatalog()});setInterval(()=>{if(!document.hidden)syncCatalog()},60000);
  }catch(e){report(e.message,true)}
