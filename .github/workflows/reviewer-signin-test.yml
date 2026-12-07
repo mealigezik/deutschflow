@@ -67,6 +67,11 @@ jobs:
             await page.locator('#review-password').fill('mock-only-password');
             await page.locator('#review-signin').click();
             await page.locator('#account').waitFor({state:'hidden'});
+            // A new review user legitimately receives the learning-profile onboarding.
+            await page.locator('#flow-profile').waitFor({state:'visible'});
+            await page.locator('#flow-profile-fields select').first().selectOption('en');
+            await page.locator('#flow-profile-save').click();
+            await page.locator('#flow-profile').waitFor({state:'hidden'});
             await page.locator('#account-btn').click();
             assert.match(await page.locator('#auth-message').textContent(),/qa-review@example\.invalid/);
             assert.equal(await page.locator('#login-fields').isVisible(),false);
