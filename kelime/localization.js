@@ -20,5 +20,5 @@ export function applyStaticUI(capture=false){
  }
  for(const [n,s,pre,post] of staticNodes)if(n.isConnected)n.nodeValue=pre+uiText(s)+post;
  for(const [el,k,v] of staticAttrs)if(el.isConnected)el.setAttribute(k,uiText(v));
- document.title='DeutschFlow · '+uiText('Akademik Almanca');
+ document.title='DeutschNivo · '+uiText('Akademik Almanca');
 }

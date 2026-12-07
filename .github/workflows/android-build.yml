@@ -1,4 +1,4 @@
-name: Build DeutschFlow Android test packages
+name: Build DeutschNivo Android test packages
 on:
   workflow_dispatch:
   push:

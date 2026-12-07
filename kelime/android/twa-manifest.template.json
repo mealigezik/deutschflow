@@ -1,8 +1,8 @@
 {
-  "packageId": "com.bilgepanter.deutschflow",
+  "packageId": "com.bilgepanter.deutschnivo",
   "host": "mealigezik.github.io",
-  "name": "DeutschFlow",
-  "launcherName": "DeutschFlow",
+  "name": "DeutschNivo",
+  "launcherName": "DeutschNivo",
   "startUrl": "/deutschflow/kelime/",
   "display": "standalone",
   "themeColor": "#232a24",
