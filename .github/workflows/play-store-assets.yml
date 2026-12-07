@@ -1,4 +1,4 @@
-name: Prepare DeutschFlow Play Store graphics
+name: Prepare DeutschNivo Play Store graphics
 on:
   workflow_dispatch:
   push:
@@ -41,6 +41,8 @@ jobs:
               await page.goto('http://127.0.0.1:8765');
               await page.locator('#flow-home .flow-hero').waitFor({timeout:30000});
               await page.waitForTimeout(1000);
+              if((await page.locator('.brand-name strong').textContent()).trim() !== 'DeutschNivo') throw Error('Wrong app brand');
+              if((await page.locator('body').innerText()).includes('DeutschFlow')) throw Error('Old visible brand detected');
               const save=async(name)=>page.screenshot({path:'play-store-assets/'+lang+'/'+name+'.png',animations:'disabled'});
               await save('01-plan');
               await page.locator('nav [data-tab="study"]').click();
@@ -75,7 +77,7 @@ jobs:
               d.rounded_rectangle((62,55,962,445),radius=36,fill='#232620',outline='#393e33',width=2)
               d.rounded_rectangle((95,110,320,390),radius=30,fill='#171a15')
               im.paste(logo,(207-logo.width//2,250-logo.height//2),logo)
-              d.text((365,145),'DeutschFlow',font=ImageFont.truetype(bold,58),fill='#f3e327')
+              d.text((365,145),'DeutschNivo',font=ImageFont.truetype(bold,58),fill='#f3e327')
               d.text((365,225),sub,font=ImageFont.truetype(bold,34),fill='#f5f5ee')
               d.text((365,290),tag,font=ImageFont.truetype(regular,21),fill='#d9ded0')
               d.text((365,350),'B1 - C2  |  Bilge Panter',font=ImageFont.truetype(regular,20),fill='#d9ded0')
@@ -87,7 +89,7 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: deutschflow-play-store-graphics
+          name: deutschnivo-play-store-graphics
           path: play-store-assets/
           if-no-files-found: error
           retention-days: 30
