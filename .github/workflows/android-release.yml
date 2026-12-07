@@ -1,6 +1,9 @@
 name: Build signed DeutschFlow Play bundle
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/android-release.yml'
 permissions:
   contents: read
 jobs:
@@ -46,4 +49,4 @@ jobs:
           name: deutschflow-play-signed-aab
           path: kelime/android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 30
