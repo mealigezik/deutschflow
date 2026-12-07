@@ -4,13 +4,19 @@ App: DeutschFlow
 Category: Education
 Package ID (proposed): com.bilgepanter.deutschflow
 Pricing: free (proposed; no paid features implemented)
+Support email: bilgepanter@gmail.com
+Website: https://mealigezik.github.io/deutschflow/kelime/
+Privacy notice: https://mealigezik.github.io/deutschflow/kelime/privacy.html
+Account deletion: https://mealigezik.github.io/deutschflow/kelime/delete-account.html
+Package: com.bilgepanter.deutschflow
+Full release gate: [RELEASE-GATE.md](RELEASE-GATE.md)
 ## Turkish
 Short description: Akademik Almanca: kelime kartları, tekrar ve sınav hazırlığı.
 Full description:
 DeutschFlow ile Almanca kelimelerini düzenli çalış, kendi öğrenme planını oluştur ve ilerlemeni takip et.
 
 • B1–C2 hedeflerine göre öğrenme profili
-• Almanca kelime kartları, Türkçe anlamlar, açıklamalar, eş anlamlılar ve kolokasyonlar
+• Almanca kelime kartları, 15 dil seçeneği, açıklamalar, eş anlamlılar ve kolokasyonlar
 • İki örnek cümle, telaffuz ve tekrar planı
 • Kişisel kelime listeleri ve hesap bazında ilerleme
 • Okuma, dinleme, yazma, konuşma ve dilbilgisi alıştırmaları
