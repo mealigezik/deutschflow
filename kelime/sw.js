@@ -1,11 +1,11 @@
-const CACHE='deutschakademie-v13-2';
-const ASSETS=['./','./index.html','./style.css?v=13','./app.js?v=13','./config.js','./platform.js?v=13','./curriculum.js','./locale.js','./localization.js','./ui-seed.js','./learning.js','./immersive.js?v=13','./enrichment.json?v=1','./manifest.webmanifest','./bilge-panter-logo.png','./icon-192.png','./icon-512.png',...Array.from({length:6},(_,i)=>'./vocabulary-'+(i+1)+'.json?v=2')];
+const CACHE='deutschakademie-v13-3';
+const ASSETS=['./','./index.html','./privacy.html','./delete-account.html','./style.css?v=13','./app.js?v=13','./config.js','./platform.js?v=13','./curriculum.js','./locale.js','./localization.js','./ui-seed.js','./learning.js','./immersive.js?v=13','./enrichment.json?v=1','./manifest.webmanifest','./bilge-panter-logo.png','./icon-192.png','./icon-512.png',...Array.from({length:6},(_,i)=>'./vocabulary-'+(i+1)+'.json?v=2')];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('deutschakademie-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
  const u=new URL(e.request.url),scope=new URL(self.registration.scope);
  if(e.request.method!=='GET'||u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname))return;
- if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).catch(()=>caches.open(CACHE).then(c=>c.match('./index.html'))));return}
+ if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).catch(()=>caches.open(CACHE).then(async c=>{const relative=u.pathname.slice(scope.pathname.length);if(relative==='privacy.html'||relative==='delete-account.html')return (await c.match('./'+relative))||Response.error();return c.match('./index.html')})));return}
  if(!ASSETS.some(path=>new URL(path,scope).href===u.href))return;
  e.respondWith(caches.open(CACHE).then(async c=>{let saved=await c.match(e.request);if(saved)return saved;return fetch(e.request)}));
 });
