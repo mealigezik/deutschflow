@@ -235,12 +235,13 @@ $('edit-form').onsubmit=async e=>{e.preventDefault();const btn=e.submitter;btn.d
 $('original').onclick=()=>{let w=language==='tr'?map.get(editing):displayed(editing);for(let k of Object.keys(fields))$('edit-form').elements[k].value=w[k]};
 for(const b of document.querySelectorAll('dialog .close'))b.onclick=()=>b.closest('dialog').close();
 async function checkGoogle(){
- const b=$('google-login');b.disabled=true;text($('google-status'),U('Google bağlantısı kontrol ediliyor…'));
- try{const settings=await req('/auth/v1/settings',{auth:false});b.disabled=!settings?.external?.google;text($('google-status'),b.disabled?U('Google bağlantısı henüz etkinleştirilmedi.'):U('Google hesabınla giriş yap. Şifren bu uygulamaya girilmez.'))}
+ const b=$('google-login'),review=$('review-login-panel');b.disabled=true;review.hidden=true;text($('google-status'),U('Google bağlantısı kontrol ediliyor…'));
+ try{const settings=await req('/auth/v1/settings',{auth:false});b.disabled=!settings?.external?.google;review.hidden=settings?.external?.email!==true;text($('google-status'),b.disabled?U('Google bağlantısı henüz etkinleştirilmedi.'):U('Google hesabınla giriş yap. Şifren bu uygulamaya girilmez.'))}
  catch{ text($('google-status'),U('Google bağlantısı şu anda doğrulanamadı. Bağlantını kontrol edip tekrar dene.'))}
 }
 const base64url=bytes=>btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 $('google-login').onclick=async()=>{
+ if(working||syncing||session)return;
  const b=$('google-login');b.disabled=true;
  try{
   const verifier=base64url(crypto.getRandomValues(new Uint8Array(32)));
@@ -251,6 +252,26 @@ $('google-login').onclick=async()=>{
   location.replace(u.toString());
  }catch(e){b.disabled=false;text($('google-status'),U('Google girişi başlatılamadı: ')+e.message)}
 };
+$('review-login-form').onsubmit=async e=>{
+ e.preventDefault();
+ if(session||working||syncing||!ready||$('review-login-panel').hidden)return;
+ const btn=$('review-signin'),google=$('google-login'),googleWasDisabled=google.disabled;
+ const email=$('review-email').value.trim(),passwordField=$('review-password'),password=passwordField.value;
+ passwordField.value='';
+ text($('review-status'),'');
+ if(!email||!password)return;
+ btn.disabled=true;google.disabled=true;working=true;let signedIn=false;
+ try{
+  const data=await req('/auth/v1/token?grant_type=password',{method:'POST',auth:false,body:{email,password}});
+  if(!data?.access_token||!data?.refresh_token||!data?.user?.id)throw Error('Missing session');
+  saveSession({...data,expires_at:Math.floor(Date.now()/1000)+(data.expires_in||3600)});signedIn=true;
+  await loadCloud();$('review-email').value='';$('account').close();
+ }catch{
+  if(signedIn){try{await req('/auth/v1/logout',{method:'POST'})}catch{}saveSession(null);resetPrivate();try{await platform.load(true)}catch{}}
+  text($('review-status'),'Review sign-in failed. Check the provided account details and connection. / Giriş başarısız.');
+ }finally{working=false;btn.disabled=false;google.disabled=googleWasDisabled}
+};
+$('account').addEventListener('close',()=>{$('review-password').value='';text($('review-status'),'')});
 async function finishGoogle(){
  const p=new URLSearchParams(location.search),code=p.get('code'),error=p.get('error_description')||p.get('error');
  if(!code&&!error)return false;
