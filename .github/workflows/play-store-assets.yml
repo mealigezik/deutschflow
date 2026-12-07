@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - ".github/workflows/play-store-assets.yml"
+      - "kelime/platform.js"
 permissions:
   contents: read
 jobs:
@@ -42,7 +43,7 @@ jobs:
               await page.locator('#flow-home .flow-hero').waitFor({timeout:30000});
               await page.waitForTimeout(1000);
               if((await page.locator('.brand-name strong').textContent()).trim() !== 'DeutschNivo') throw Error('Wrong app brand');
-              if((await page.locator('body').innerText()).includes('DeutschFlow')) throw Error('Old visible brand detected');
+              if((await page.locator('body').innerText()) .toLowerCase().includes('deutschflow')) throw Error('Old visible brand detected');
               const save=async(name)=>page.screenshot({path:'play-store-assets/'+lang+'/'+name+'.png',animations:'disabled'});
               await save('01-plan');
               await page.locator('nav [data-tab="study"]').click();

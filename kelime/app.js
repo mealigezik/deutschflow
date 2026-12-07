@@ -1,5 +1,5 @@
 import {uiText as U, setUiLanguage, applyStaticUI, setUiBundle} from './localization.js';
-import {createPlatform} from './platform.js?v=13';
+import {createPlatform} from './platform.js?v=14';
 import {tr as translate,LANGS} from './locale.js';
 import {rate,exercise,matches} from './learning.js';
 import {createImmersive,metrics,renderMetrics,SKILLS,cleanWord} from './immersive.js?v=13';
