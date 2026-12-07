@@ -10,7 +10,7 @@
   "navigationColor": "#161714",
   "backgroundColor": "#f3f2ee",
   "iconUrl": "https://mealigezik.github.io/deutschflow/kelime/icon-512.png",
-  "maskableIconUrl": "https://mealigezik.github.io/deutschflow/kelime/icon-512.png",
+  "maskableIconUrl": "https://mealigezik.github.io/deutschflow/kelime/icon-maskable-512.png",
   "orientation": "default",
   "webManifestUrl": "https://mealigezik.github.io/deutschflow/kelime/manifest.webmanifest",
   "enableNotifications": false,

@@ -5,6 +5,9 @@ on:
     paths:
       - ".github/workflows/play-store-assets.yml"
       - "kelime/platform.js"
+      - "kelime/index.html"
+      - "kelime/icon-192.png"
+      - "release/brand/google-play/**"
 permissions:
   contents: read
 jobs:
@@ -33,7 +36,7 @@ jobs:
           (async()=>{
             const browser=await chromium.launch({headless:true});
             for(const lang of ['tr','en']){
-              const ctx=await browser.newContext({viewport:{width:432,height:960},deviceScaleFactor:2.5,serviceWorkers:'block',isMobile:true,hasTouch:true});
+              const ctx=await browser.newContext({viewport:{width:432,height:768},deviceScaleFactor:2.5,serviceWorkers:'block',isMobile:true,hasTouch:true});
               const page=await ctx.newPage();
               const errors=[];page.on('pageerror',e=>errors.push(e.message));
               // Guest-only environment; no sign-in, real accounts or private data.
@@ -43,6 +46,7 @@ jobs:
               await page.locator('#flow-home .flow-hero').waitFor({timeout:30000});
               await page.waitForTimeout(1000);
               if((await page.locator('.brand-name strong').textContent()).trim() !== 'DeutschNivo') throw Error('Wrong app brand');
+              if(!(await page.locator('.brand-logo').evaluate(img=>img.getAttribute('src')==='icon-192.png' && img.complete && img.naturalWidth===192))) throw Error('Approved brand image not loaded');
               if((await page.locator('body').innerText()) .toLowerCase().includes('deutschflow')) throw Error('Old visible brand detected');
               const save=async(name)=>page.screenshot({path:'play-store-assets/'+lang+'/'+name+'.png',animations:'disabled'});
               await save('01-plan');
@@ -61,32 +65,22 @@ jobs:
           })().catch(e=>{console.error(e);process.exit(1)});
           EOF
           node capture.cjs
-      - name: Produce store icon and localized feature graphics
+      - name: Use approved DeutschNivo Brand Kit 1.0 graphics
         run: |
+          cp release/brand/google-play/icon-512.png play-store-assets/icon-512.png
+          cp release/brand/google-play/feature-1024x500.png play-store-assets/en/feature-1024x500.png
+          cp release/brand/google-play/feature-1024x500.png play-store-assets/tr/feature-1024x500.png
           python - <<'PY'
-          from PIL import Image,ImageDraw,ImageFont
+          from PIL import Image
           from pathlib import Path
           result=Path('play-store-assets')
-          icon=Image.open('kelime/icon-512.png').convert('RGB').resize((512,512),Image.Resampling.LANCZOS)
-          icon.save(result/'icon-512.png')
-          logo=Image.open('kelime/bilge-panter-logo.png').convert('RGBA')
-          logo.thumbnail((230,230),Image.Resampling.LANCZOS)
-          bold='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
-          regular='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
-          for lang,sub,tag in [('tr','Akademik Almanca','Kelime · Tekrar · Sınav hazırlığı'),('en','Academic German','Vocabulary · Review · Exam preparation')]:
-              im=Image.new('RGB',(1024,500),'#191b17');d=ImageDraw.Draw(im)
-              d.rounded_rectangle((62,55,962,445),radius=36,fill='#232620',outline='#393e33',width=2)
-              d.rounded_rectangle((95,110,320,390),radius=30,fill='#171a15')
-              im.paste(logo,(207-logo.width//2,250-logo.height//2),logo)
-              d.text((365,145),'DeutschNivo',font=ImageFont.truetype(bold,58),fill='#f3e327')
-              d.text((365,225),sub,font=ImageFont.truetype(bold,34),fill='#f5f5ee')
-              d.text((365,290),tag,font=ImageFont.truetype(regular,21),fill='#d9ded0')
-              d.text((365,350),'B1 - C2  |  Bilge Panter',font=ImageFont.truetype(regular,20),fill='#d9ded0')
-              im.save(result/lang/'feature-1024x500.png')
+          expected={'icon-512.png':(512,512),'feature-1024x500.png':(1024,500)}
           for p in result.rglob('*.png'):
-              im=Image.open(p)
-              assert im.width in (512,1024,1080) and im.height in (512,500,2400),p
-              print(p,im.size)
+              with Image.open(p) as im:
+                  assert im.size==expected.get(p.name,(1080,1920)),p
+                  if p.name=='feature-1024x500.png': assert im.mode=='RGB',p
+                  im.verify()
+              print(p)
           PY
       - uses: actions/upload-artifact@v4
         with:

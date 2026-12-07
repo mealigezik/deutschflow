@@ -1,0 +1,77 @@
+[
+  {
+    "name_tr": "Siyah sembol",
+    "hex": "#131312",
+    "rgb": [
+      19,
+      19,
+      18
+    ],
+    "cmyk_approx_percent": [
+      0.0,
+      0.0,
+      5.3,
+      92.5
+    ]
+  },
+  {
+    "name_tr": "Kırmızı",
+    "hex": "#D50202",
+    "rgb": [
+      213,
+      2,
+      2
+    ],
+    "cmyk_approx_percent": [
+      0.0,
+      99.1,
+      99.1,
+      16.5
+    ]
+  },
+  {
+    "name_tr": "Altın sarısı",
+    "hex": "#F9BB19",
+    "rgb": [
+      249,
+      187,
+      25
+    ],
+    "cmyk_approx_percent": [
+      0.0,
+      24.9,
+      90.0,
+      2.4
+    ]
+  },
+  {
+    "name_tr": "Siyah yazı logosu",
+    "hex": "#040404",
+    "rgb": [
+      4,
+      4,
+      4
+    ],
+    "cmyk_approx_percent": [
+      0.0,
+      0.0,
+      0.0,
+      98.4
+    ]
+  },
+  {
+    "name_tr": "Beyaz",
+    "hex": "#FFFFFF",
+    "rgb": [
+      255,
+      255,
+      255
+    ],
+    "cmyk_approx_percent": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+]
