@@ -1,0 +1,64 @@
+name: DeutschNivo Android 13 launch smoke test
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'kelime/android/**'
+      - '.github/workflows/android-launch-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  android-launch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: ""
+          log-accepted-android-sdk-licenses: false
+      - run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools" "emulator" "system-images;android-33;google_apis;x86_64"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - run: gradle -p kelime/android :app:assembleDebug
+      - name: Cold-launch on API 33 and detect native crash
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo chmod a+rw /dev/kvm
+          echo no | avdmanager create avd --force --name DeutschNivoApi33 --package "system-images;android-33;google_apis;x86_64"
+          emulator -avd DeutschNivoApi33 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > "${RUNNER_TEMP}/emulator.log" 2>&1 &
+          trap 'adb emu kill || true' EXIT
+          timeout 300 adb wait-for-device
+          timeout 420 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 5; done'
+          adb shell input keyevent 82
+          APK='kelime/android/app/build/outputs/apk/debug/app-debug.apk'
+          adb install "$APK"
+          adb shell dumpsys package com.bilgepanter.deutschnivo | grep -q 'com.google.androidbrowserhelper.trusted.ManageDataLauncherActivity' || { echo "Checking via installed manifest instead"; "$ANDROID_HOME/build-tools/36.0.0/aapt" dump xmltree "$APK" AndroidManifest.xml > "${RUNNER_TEMP}/manifest.txt"; grep -q 'ManageDataLauncherActivity' "${RUNNER_TEMP}/manifest.txt"; }
+          for launch in 1 2; do
+            adb shell am force-stop com.bilgepanter.deutschnivo
+            adb logcat -c
+            adb shell am start -W -n com.bilgepanter.deutschnivo/com.google.androidbrowserhelper.trusted.LauncherActivity
+            sleep 15
+            adb logcat -b crash -d > "${RUNNER_TEMP}/crash-$launch.txt"
+            if grep -Fq 'com.bilgepanter.deutschnivo' "${RUNNER_TEMP}/crash-$launch.txt"; then
+              cat "${RUNNER_TEMP}/crash-$launch.txt"
+              echo "::error::DeutschNivo crashed during Android 13 cold launch"
+              exit 1
+            fi
+          done
+          echo "Two Android 13 cold launches completed without native app crash."
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-13-smoke-logs
+          path: |
+            ${{ runner.temp }}/crash-*.txt
+            ${{ runner.temp }}/emulator.log
+          if-no-files-found: warn
+          retention-days: 7
