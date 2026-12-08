@@ -46,6 +46,8 @@ if translations.exists():
         bundle=json.loads((translations/f'{lang}.json').read_text())
         assert bundle['language']==lang
         assert isinstance(bundle['cards'],dict) and isinstance(bundle['ui'],dict)
+        missing=set(ui['en'])-(set(ui.get(lang,{}))|set(core.get(lang,{}))|set(bundle['ui']))
+        assert not missing, (lang,missing)
         matched=sum(1 for c in catalog if (b:=bundle['cards'].get(str(c['id']),{})).get('word')==c['word'] and b.get('source')==c['meaning'] and b.get('meaning'))
         assert matched>=int(.95*len(catalog)), (lang,matched)
         print(f'{lang}: {matched}/{len(catalog)} source-matched translations')
