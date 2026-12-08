@@ -1,0 +1,29 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.bilgepanter.deutschnivo.preview'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.bilgepanter.deutschnivo.nativepreview'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '0.1-native-preview'
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    sourceSets.main.assets.srcDir layout.buildDirectory.dir('generated/catalog')
+    sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/brand')
+}
+// Bundle only the already maintained shared catalog and approved icon from the repository.
+// This preview never fetches a live web page or credentials.
+def sourceRoot = rootProject.file('../kelime')
+tasks.register('bundleCatalog', Sync) {
+    from(sourceRoot) { include 'vocabulary-1.json', 'vocabulary-2.json', 'vocabulary-3.json', 'vocabulary-4.json', 'vocabulary-5.json', 'vocabulary-6.json' }
+    into layout.buildDirectory.dir('generated/catalog')
+    doLast { assert destinationDir.listFiles().count { it.name.endsWith('.json') } == 6 }
+}
+tasks.register('bundleBrand', Sync) {
+    from(new File(sourceRoot, 'icon-512.png')) { into 'drawable-nodpi'; rename { 'app_icon.png' } }
+    into layout.buildDirectory.dir('generated/brand')
+    doLast { assert new File(destinationDir, 'drawable-nodpi/app_icon.png').isFile() }
+}
+tasks.named('preBuild').configure { dependsOn 'bundleCatalog', 'bundleBrand' }
