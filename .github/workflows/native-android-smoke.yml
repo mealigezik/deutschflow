@@ -1,0 +1,41 @@
+name: DeutschNivo native preview device smoke
+on:
+  push:
+    branches: [native-android-preview]
+    paths:
+      - '.github/workflows/native-android-smoke.yml'
+      - 'native-android-preview/app/**'
+      - 'native-android-preview/ci/smoke-device.sh'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-device:
+    if: github.ref == 'refs/heads/native-android-preview'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: ''
+          log-accepted-android-sdk-licenses: false
+      - run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0' 'platform-tools' 'emulator' 'system-images;android-33;google_apis;x86_64'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - run: gradle -p native-android-preview :app:assembleDebug
+      - name: Test native screens on Android 13
+        run: bash native-android-preview/ci/smoke-device.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-preview-device-evidence
+          path: |
+            ${{ runner.temp }}/native-smoke/**
+          if-no-files-found: warn
+          retention-days: 7
