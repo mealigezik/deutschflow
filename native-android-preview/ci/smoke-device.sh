@@ -55,12 +55,31 @@ grep -q 'Cevabı göster' "$OUT/02-card.xml"
 tap 02-card 'Cevabı göster'
 dump 03-answer
 grep -q 'Türkçe' "$OUT/03-answer.xml"
-for attempt in $(seq 1 5); do
-  if grep -q 'text="İyi"' "$OUT/03-answer.xml"; then break; fi
-  adb shell input swipe 500 1450 500 550 400
-  sleep 1
-  dump 03-answer
-done
+scroll_to(){
+  local filename="$1" target="$2" coords
+  for attempt in $(seq 1 10); do
+    if python3 - "$OUT/$filename.xml" "$target" <<'PY_CHECK'
+import sys,xml.etree.ElementTree as ET
+raise SystemExit(0 if any(n.get('text')==sys.argv[2] and n.get('clickable')=='true' for n in ET.parse(sys.argv[1]).iter('node')) else 1)
+PY_CHECK
+    then return 0; fi
+    coords=$(python3 - "$OUT/$filename.xml" <<'PY_SCROLL'
+import sys,xml.etree.ElementTree as ET,re
+for n in ET.parse(sys.argv[1]).iter('node'):
+    if n.get('class')=='android.widget.ScrollView':
+        x,y,X,Y=map(int,re.findall(r'\d+',n.get('bounds')))
+        print((x+X)//2,y+int((Y-y)*.82),(x+X)//2,y+int((Y-y)*.25));break
+else: raise SystemExit('Native scroll view not found')
+PY_SCROLL
+)
+    adb shell input swipe $coords 400
+    sleep 1
+    dump "$filename"
+  done
+  echo "Native view not found after scrolling: $target" >&2
+  return 1
+}
+scroll_to 03-answer 'İyi'
 tap 03-answer 'İyi'
 dump 03-rated
 tap 03-rated 'Kelimeler'
@@ -77,7 +96,20 @@ sleep 3
 dump 06-restart
 tap 06-restart 'İlerleme'
 dump 07-persisted
-grep -q '1 / 820' "$OUT/07-persisted.xml" 
+grep -q '1 / 820' "$OUT/07-persisted.xml"
+tap 07-persisted 'Plan'
+dump 08-refresh
+scroll_to 08-refresh 'Ortak kataloğu güncelle'
+tap 08-refresh 'Ortak kataloğu güncelle'
+for attempt in $(seq 1 25); do
+  dump 09-refresh-result
+  if grep -q 'Ortak katalog güncellendi' "$OUT/09-refresh-result.xml"; then break; fi
+  if grep -q 'Bağlantı kurulamadı' "$OUT/09-refresh-result.xml"; then echo 'Live public catalog refresh failed; offline fallback retained'; exit 1; fi
+  sleep 2
+done
+grep -q 'Ortak katalog güncellendi' "$OUT/09-refresh-result.xml"
+grep -q '820 ortak kart' "$OUT/09-refresh-result.xml"
+
 adb logcat -b crash -d > "$OUT/crashes.txt"
 ! grep -Fq "$PKG" "$OUT/crashes.txt"
-echo 'Native dashboard, card, answer, vocabulary, progress and two launches passed; no browser visible.'
+echo 'Native dashboard, card, rating, vocabulary, persisted progress, two launches and public catalog refresh passed; no browser visible.'
