@@ -31,7 +31,12 @@ jobs:
         run: |
           set -euo pipefail
           sudo chmod a+rw /dev/kvm
-          echo no | avdmanager create avd --force --name DeutschNivoApi33 --package "system-images;android-33;google_apis;x86_64"
+          export ANDROID_AVD_HOME="${RUNNER_TEMP}/android-avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          avdmanager create avd --force --name DeutschNivoApi33 --package "system-images;android-33;google_apis;x86_64" --path "$ANDROID_AVD_HOME/DeutschNivoApi33.avd" <<< no
+          avdmanager list avd
+          "$ANDROID_HOME/emulator/emulator" -list-avds
+          test -f "$ANDROID_AVD_HOME/DeutschNivoApi33.ini"
           "$ANDROID_HOME/emulator/emulator" -avd DeutschNivoApi33 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > "${RUNNER_TEMP}/emulator.log" 2>&1 &
           EMULATOR_PID=$!
           trap 'adb emu kill || true; kill "$EMULATOR_PID" 2>/dev/null || true' EXIT
