@@ -1,0 +1,64 @@
+package com.bilgepanter.deutschnivo.preview;
+
+import android.content.Context;
+import org.json.*;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+
+final class NativeLocale {
+    static final String[] CODES={"en","de","tr","ar","bg","es","fa","fr","hi","ko","pl","pt","ro","ru","uk","zh"};
+    static final String[] NAMES={"English","Deutsch","Türkçe","العربية","Български","Español","فارسی","Français","हिन्दी","한국어","Polski","Português","Română","Русский","Українська","简体中文"};
+    static final String[] FLAGS={"🇬🇧","🇩🇪","🇹🇷","🇸🇦","🇧🇬","🇪🇸","🇮🇷","🇫🇷","🇮🇳","🇰🇷","🇵🇱","🇵🇹","🇷🇴","🇷🇺","🇺🇦","🇨🇳"};
+    final Context context; final JSONObject core, nativeStrings, english;
+    private JSONObject pack=new JSONObject();
+    String language="en";
+    NativeLocale(Context c){
+        context=c;
+        core=read("native-core.json");nativeStrings=read("native-ui.json");english=read("translations/en.json").optJSONObject("ui");
+    }
+    static boolean supports(String code){return Arrays.asList(CODES).contains(code);}
+    static String name(String code){int i=Arrays.asList(CODES).indexOf(code);return NAMES[i<0?0:i];}
+    static String deviceLanguage(){String code=Locale.getDefault().getLanguage();return supports(code)?code:"en";}
+    void set(String code){language=supports(code)?code:"en";pack=language.equals("tr")||language.equals("de")?new JSONObject():read("translations/"+language+".json");}
+    boolean rtl(){return language.equals("ar")||language.equals("fa");}
+    JSONObject read(String asset){
+        try(InputStream in=context.getAssets().open(asset);ByteArrayOutputStream bytes=new ByteArrayOutputStream()){
+            byte[] buf=new byte[8192];int count;while((count=in.read(buf))!=-1)bytes.write(buf,0,count);
+            return new JSONObject(new String(bytes.toByteArray(),StandardCharsets.UTF_8));
+        }catch(Exception e){return new JSONObject();}
+    }
+    String lookup(JSONObject dictionary,String k){return dictionary==null?"":dictionary.optString(k,"");}
+    String t(String key){
+        if(language.equals("tr"))return key.equals("ChatGPT · Yeni kelimeler")?"Yeni kelimeler":key;
+        String s=lookup(nativeStrings.optJSONObject(language),key);
+        if(s.isEmpty())s=lookup(core.optJSONObject(language),key);
+        if(s.isEmpty())s=lookup(pack.optJSONObject("ui"),key);
+        if(s.isEmpty())s=lookup(nativeStrings.optJSONObject("en"),key);
+        if(s.isEmpty())s=lookup(english,key);
+        return s.isEmpty()?"—":s.trim();
+    }
+    private JSONObject translation(JSONObject card){
+        JSONObject cards=pack.optJSONObject("cards");if(cards==null)return null;
+        JSONObject row=cards.optJSONObject(card.optString("id"));
+        return row!=null&&row.optString("word").equals(card.optString("word"))&&row.optString("source").equals(card.optString("meaning"))?row:null;
+    }
+    String meaning(JSONObject card){
+        if(language.equals("tr"))return card.optString("meaning");
+        if(language.equals("de"))return card.optString("explanation");
+        JSONObject row=translation(card);
+        String s=row==null?"":row.optString("meaning","");
+        return s.trim().isEmpty()?card.optString("explanation"):s;
+    }
+    boolean translated(JSONObject card){JSONObject row=translation(card);return language.equals("tr")||language.equals("de")||(row!=null&&!row.optString("meaning","").trim().isEmpty());}
+    String synonyms(JSONObject card){String text=card.optString("syn");return language.equals("tr")?text:text.replaceAll("\\([^)]*\\)","").replaceAll(" +"," ").trim();}
+    String example(JSONObject card){
+        String original=card.optString("example","");
+        if(language.equals("tr"))return original;
+        JSONObject row=translation(card);
+        if(row!=null&&original.equals(row.optString("originalExample"))&&!row.optString("example","").isEmpty())return row.optString("example");
+        if(!original.contains(" = "))return original;
+        StringBuilder b=new StringBuilder();for(String line:original.split("\\n")){int split=line.indexOf(" = ");String de=split>=0?line.substring(0,split):line;if(split>=0&&!de.trim().isEmpty()){if(b.length()>0)b.append("\n\n");b.append(de.trim());}}
+        return b.toString();
+    }
+}

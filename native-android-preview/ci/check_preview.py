@@ -33,3 +33,20 @@ cfg=(preview / 'app/src/main/assets/public-endpoint.properties').read_text()
 assert re.fullmatch(r'origin=https://cciwxluamfmywgqlsqbw\.supabase\.co\nkey=sb_publishable_[A-Za-z0-9_-]+\n',cfg)
 assert 'nativepreview' in (preview / 'app/build.gradle').read_text()
 print(f'Validated {len(catalog)} unique public cards, checksums, approved icon, HTTPS read-only catalog, no web renderer, isolated package.')
+assets=preview/'app/src/main/assets'
+core=json.loads((assets/'native-core.json').read_text())
+ui=json.loads((assets/'native-ui.json').read_text())
+languages={'en','de','tr','ar','bg','es','fa','fr','hi','ko','pl','pt','ro','ru','uk','zh'}
+assert set(core)==languages-{'de'}
+assert set(ui)==languages-{'tr'}
+assert all(ui['en'].get(k) and ui['de'].get(k) for k in ('Hoş geldin','Arayüz dili','Hesabım','Google hesabı bağlı değil','Profilini düzenle'))
+translations=root/'kelime'/'translations'
+if translations.exists():
+    for lang in sorted(languages-{'de','tr'}):
+        bundle=json.loads((translations/f'{lang}.json').read_text())
+        assert bundle['language']==lang
+        assert isinstance(bundle['cards'],dict) and isinstance(bundle['ui'],dict)
+        matched=sum(1 for c in catalog if (b:=bundle['cards'].get(str(c['id']),{})).get('word')==c['word'] and b.get('source')==c['meaning'] and b.get('meaning'))
+        assert matched>=int(.95*len(catalog)), (lang,matched)
+        print(f'{lang}: {matched}/{len(catalog)} source-matched translations')
+print('16 selectable languages, native onboarding, English non-Turkish fallback, local profile only.')

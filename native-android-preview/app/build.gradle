@@ -6,11 +6,12 @@ android {
         applicationId 'com.bilgepanter.deutschnivo.nativepreview'
         minSdk 24
         targetSdk 36
-        versionCode 3
-        versionName '0.3-native-preview'
+        versionCode 4
+        versionName '0.4-native-preview'
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     sourceSets.main.assets.srcDir layout.buildDirectory.dir('generated/catalog')
+    sourceSets.main.assets.srcDir layout.buildDirectory.dir('generated/locales')
     sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/brand')
 }
 // Bundle the validated shared snapshot and the approved brand icon.
@@ -25,4 +26,9 @@ tasks.register('bundleBrand', Sync) {
     into layout.buildDirectory.dir('generated/brand')
     doLast { assert new File(destinationDir, 'drawable-nodpi/app_icon.png').isFile() }
 }
-tasks.named('preBuild').configure { dependsOn 'bundleCatalog', 'bundleBrand' }
+tasks.register('bundleLocales', Sync) {
+    from(new File(sourceRoot, 'translations')) { include 'ar.json', 'bg.json', 'en.json', 'es.json', 'fa.json', 'fr.json', 'hi.json', 'ko.json', 'pl.json', 'pt.json', 'ro.json', 'ru.json', 'uk.json', 'zh.json'; into 'translations' }
+    into layout.buildDirectory.dir('generated/locales')
+    doLast { assert new File(destinationDir, 'translations').listFiles().count { it.name.endsWith('.json') } == 14 }
+}
+tasks.named('preBuild').configure { dependsOn 'bundleCatalog', 'bundleBrand', 'bundleLocales' }

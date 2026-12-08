@@ -46,15 +46,6 @@ PY
   adb shell input tap $coords
   sleep 2
 }
-dump 01-plan
-grep -q 'Almanca yolculuğun' "$OUT/01-plan.xml"
-grep -q '820 ortak kart' "$OUT/01-plan.xml"
-tap 01-plan 'Kartlar'
-dump 02-card
-grep -q 'Cevabı göster' "$OUT/02-card.xml"
-tap 02-card 'Cevabı göster'
-dump 03-answer
-grep -q 'Türkçe' "$OUT/03-answer.xml"
 scroll_to(){
   local filename="$1" target="$2" coords
   for attempt in $(seq 1 10); do
@@ -79,37 +70,105 @@ PY_SCROLL
   echo "Native view not found after scrolling: $target" >&2
   return 1
 }
-scroll_to 03-answer 'İyi'
-tap 03-answer 'İyi'
+tap_text(){
+  local coords
+  coords=$(python3 - "$OUT/$1.xml" "$2" <<'PY_TAP'
+import sys,xml.etree.ElementTree as ET,re
+for n in ET.parse(sys.argv[1]).iter('node'):
+    if n.get('text')==sys.argv[2]:
+        x,y,X,Y=map(int,re.findall(r'\d+',n.get('bounds')))
+        if X>x and Y>y: print((x+X)//2,(y+Y)//2); break
+else: raise SystemExit('Text not found: '+sys.argv[2])
+PY_TAP
+)
+  adb shell input tap $coords
+  sleep 2
+}
+dump 00-language
+grep -q 'Language · Sprache' "$OUT/00-language.xml"
+# Standard emulator is English; first launch must show language selection.
+tap 00-language 'English'
+dump 00-language-list
+tap_text 00-language-list '🇬🇧  English'
+dump 00-language-confirm
+tap 00-language-confirm 'Continue'
+dump 00-profile
+grep -q 'Learning profile' "$OUT/00-profile.xml"
+tap 00-profile 'Not sure yet'
+dump 00-level
+tap_text 00-level 'B2'
+dump 00-profile-b2
+tap 00-profile-b2 'Improve my German'
+dump 00-goal
+tap_text 00-goal 'TestDaF'
+dump 00-profile-goal
+scroll_to 00-profile-goal 'Continue'
+tap 00-profile-goal 'Continue'
+dump 00-account-onboarding
+grep -q 'Google account not connected' "$OUT/00-account-onboarding.xml"
+scroll_to 00-account-onboarding 'Continue on this device'
+tap 00-account-onboarding 'Continue on this device'
+dump 01-plan
+grep -q 'Your German journey' "$OUT/01-plan.xml"
+grep -q '820 shared cards' "$OUT/01-plan.xml"
+tap 01-plan 'Cards'
+dump 02-card
+grep -q 'Show answer' "$OUT/02-card.xml"
+tap 02-card 'Show answer'
+dump 03-answer
+grep -q 'Meaning · English' "$OUT/03-answer.xml"
+! grep -q 'bir şeyi ertelemek' "$OUT/03-answer.xml"
+scroll_to 03-answer 'Good'
+tap 03-answer 'Good'
 dump 03-rated
-tap 03-rated 'Kelimeler'
+tap 03-rated 'Words'
 dump 04-vocabulary
-grep -q 'Kelime bankası' "$OUT/04-vocabulary.xml"
-tap 04-vocabulary 'İlerleme'
+grep -q 'Vocabulary bank' "$OUT/04-vocabulary.xml"
+tap 04-vocabulary 'Progress'
 dump 05-progress
-grep -q 'YEREL İLERLEME' "$OUT/05-progress.xml"
+grep -q 'Local progress' "$OUT/05-progress.xml"
 grep -q '1 / 820' "$OUT/05-progress.xml"
 adb shell am force-stop "$PKG"
 adb shell am start -W -n "$PKG/com.bilgepanter.deutschnivo.preview.MainActivity" | tee "$OUT/restart.txt"
 grep -q 'Status: ok' "$OUT/restart.txt"
 sleep 3
 dump 06-restart
-tap 06-restart 'İlerleme'
+tap 06-restart 'Progress'
 dump 07-persisted
 grep -q '1 / 820' "$OUT/07-persisted.xml"
 tap 07-persisted 'Plan'
 dump 08-refresh
-scroll_to 08-refresh 'Ortak kataloğu güncelle'
-tap 08-refresh 'Ortak kataloğu güncelle'
+scroll_to 08-refresh 'Update shared catalog'
+tap 08-refresh 'Update shared catalog'
 for attempt in $(seq 1 25); do
   dump 09-refresh-result
-  if grep -q 'Ortak katalog güncellendi' "$OUT/09-refresh-result.xml"; then break; fi
-  if grep -q 'Bağlantı kurulamadı' "$OUT/09-refresh-result.xml"; then echo 'Live public catalog refresh failed; offline fallback retained'; exit 1; fi
+  if grep -q 'Shared catalog updated' "$OUT/09-refresh-result.xml"; then break; fi
+  if grep -q 'Could not connect' "$OUT/09-refresh-result.xml"; then echo 'Live public catalog refresh failed; offline fallback retained'; exit 1; fi
   sleep 2
 done
-grep -q 'Ortak katalog güncellendi' "$OUT/09-refresh-result.xml"
-grep -q '820 ortak kart' "$OUT/09-refresh-result.xml"
+grep -q 'Shared catalog updated' "$OUT/09-refresh-result.xml"
+grep -q '820 shared cards' "$OUT/09-refresh-result.xml"
 
+tap 09-refresh-result 'Account'
+dump 10-account
+scroll_to 10-account 'Change language'
+tap 10-account 'Change language'
+dump 11-languages
+tap_text 11-languages '🇩🇪  Deutsch'
+dump 12-german-account
+grep -q 'Konto' "$OUT/12-german-account.xml"
+tap 12-german-account 'Karten'
+dump 13-german-card
+tap 13-german-card 'Antwort anzeigen'
+dump 14-german-answer
+grep -q 'Bedeutung · Deutsch' "$OUT/14-german-answer.xml"
+! grep -q 'bir şeyi ertelemek' "$OUT/14-german-answer.xml"
+adb shell am force-stop "$PKG"
+adb shell am start -W -n "$PKG/com.bilgepanter.deutschnivo.preview.MainActivity" > "$OUT/language-restart.txt"
+sleep 3
+dump 15-german-restart
+grep -q 'Dein Deutsch-Lernweg' "$OUT/15-german-restart.xml"
+grep -q 'B2' "$OUT/15-german-restart.xml"
 adb logcat -b crash -d > "$OUT/crashes.txt"
 ! grep -Fq "$PKG" "$OUT/crashes.txt"
 echo 'Native dashboard, card, rating, vocabulary, persisted progress, two launches and public catalog refresh passed; no browser visible.'
