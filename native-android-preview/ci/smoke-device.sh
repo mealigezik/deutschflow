@@ -48,21 +48,36 @@ PY
 }
 dump 01-plan
 grep -q 'Almanca yolculuğun' "$OUT/01-plan.xml"
+grep -q '820 ortak kart' "$OUT/01-plan.xml"
 tap 01-plan 'Kartlar'
 dump 02-card
 grep -q 'Cevabı göster' "$OUT/02-card.xml"
 tap 02-card 'Cevabı göster'
 dump 03-answer
 grep -q 'Türkçe' "$OUT/03-answer.xml"
-tap 03-answer 'Kelimeler'
+for attempt in $(seq 1 5); do
+  if grep -q 'text="İyi"' "$OUT/03-answer.xml"; then break; fi
+  adb shell input swipe 500 1450 500 550 400
+  sleep 1
+  dump 03-answer
+done
+tap 03-answer 'İyi'
+dump 03-rated
+tap 03-rated 'Kelimeler'
 dump 04-vocabulary
 grep -q 'Kelime bankası' "$OUT/04-vocabulary.xml"
 tap 04-vocabulary 'İlerleme'
 dump 05-progress
 grep -q 'YEREL İLERLEME' "$OUT/05-progress.xml"
+grep -q '1 / 820' "$OUT/05-progress.xml"
 adb shell am force-stop "$PKG"
 adb shell am start -W -n "$PKG/com.bilgepanter.deutschnivo.preview.MainActivity" | tee "$OUT/restart.txt"
 grep -q 'Status: ok' "$OUT/restart.txt"
+sleep 3
+dump 06-restart
+tap 06-restart 'İlerleme'
+dump 07-persisted
+grep -q '1 / 820' "$OUT/07-persisted.xml" 
 adb logcat -b crash -d > "$OUT/crashes.txt"
 ! grep -Fq "$PKG" "$OUT/crashes.txt"
 echo 'Native dashboard, card, answer, vocabulary, progress and two launches passed; no browser visible.'

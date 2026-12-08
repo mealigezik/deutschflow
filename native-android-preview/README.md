@@ -1,7 +1,9 @@
-# DeutschNivo native Android preview
+# DeutschNivo native Android preview 0.2
+Isolated Java Android application, platform Activity and native Android widgets. No WebView, TWA or browser wrapper.
 
-Isolated engineering preview. Java Android Activity and platform Views, not a TWA, browser, WebView, or remote web page. No Internet permission, no credentials, no production account or database writes. Original approved icon and existing six shared JSON vocabulary files are bundled at build time. The preview has native dashboard, card reveal, search, German device TTS, and local practice progress. The offline catalog is not the full live Supabase catalog. No production feature parity, no sync, no account deletion or AI coach yet.
-
-The preview package `com.bilgepanter.deutschnivo.nativepreview` is deliberately separate from the Play package. Never submit its APK to Play. Existing closed-track release and user data remain unchanged. After parity and safety, the replacement must use the existing Play package and upload signing configuration, a new version code, and pass native tests, auth/sync/account-deletion/privacy and device checks. Do not copy web tokens or bypass the old origin's Safe Browsing warning. Official Google login must use native Credential Manager or validated system-browser PKCE flow. Keep the old site security review independent.
-
-Build: `gradle -p native-android-preview :app:assembleDebug :app:lintDebug` with JDK 17, Gradle 8.13 and SDK 36. APK is a separate preview only. No signing secrets required.
+- Application ID: com.bilgepanter.deutschnivo.nativepreview (separate from the Play app).
+- Approved logo from the repository. Bundled 820 shared cards from Supabase as of 2026-12-08; no personal cards, accounts or credentials.
+- Five native screens, German TTS, searchable vocabulary, card reveal, four review ratings and durable device-local review schedule.
+- Optional read-only HTTPS refresh of publicly shared vocabulary. Verified strict owner-null filter, publishable key only, paginated results, no redirects, validated atomic cache; failure preserves existing catalog.
+- Local scheduler is not the cloud FSRS implementation. Personal card edits, account authentication, existing account progress sync, AI coach and full exam modules are not implemented here. No live account writes. No change to production web or Play package.
+- Build: Gradle 8.13, Android SDK 36, Java 17. Local Python snapshot verification and isolated GitHub CI compile/lint and Android 13 smoke checks. Debug APK only; not suitable for Play publication.

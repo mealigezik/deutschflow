@@ -6,18 +6,17 @@ android {
         applicationId 'com.bilgepanter.deutschnivo.nativepreview'
         minSdk 24
         targetSdk 36
-        versionCode 1
-        versionName '0.1-native-preview'
+        versionCode 2
+        versionName '0.2-native-preview'
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     sourceSets.main.assets.srcDir layout.buildDirectory.dir('generated/catalog')
     sourceSets.main.res.srcDir layout.buildDirectory.dir('generated/brand')
 }
-// Bundle only the already maintained shared catalog and approved icon from the repository.
-// This preview never fetches a live web page or credentials.
+// Bundle the validated shared snapshot and the approved brand icon.
 def sourceRoot = rootProject.file('../kelime')
 tasks.register('bundleCatalog', Sync) {
-    from(sourceRoot) { include 'vocabulary-1.json', 'vocabulary-2.json', 'vocabulary-3.json', 'vocabulary-4.json', 'vocabulary-5.json', 'vocabulary-6.json' }
+    from(rootProject.file('catalog')) { include 'vocabulary-1.json', 'vocabulary-2.json', 'vocabulary-3.json', 'vocabulary-4.json', 'vocabulary-5.json', 'vocabulary-6.json' }
     into layout.buildDirectory.dir('generated/catalog')
     doLast { assert destinationDir.listFiles().count { it.name.endsWith('.json') } == 6 }
 }

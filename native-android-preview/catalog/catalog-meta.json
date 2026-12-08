@@ -1,0 +1,13 @@
+{
+  "source": "Supabase shared vocabulary, owner_id IS NULL",
+  "date": "2026-12-08",
+  "count": 820,
+  "files": {
+    "vocabulary-1.json": "239d8a047e9c2a972d2f9d0b5e7f5522968d7c20b09d7a2577e65ad9b53d861b",
+    "vocabulary-2.json": "3c6c7c8125d57525271b953d75d1136ad653e98591772f04c00eb49ded4e117a",
+    "vocabulary-3.json": "550cd4c80f8ecbac640e0b905c6638d93ca3a0dac056584cdbda08aee47e30e5",
+    "vocabulary-4.json": "51d34e5d1a687daa06632cd0164a03ebaffb78bbfc13762f2da00470e8e2219c",
+    "vocabulary-5.json": "9432817adf93dd98a5208f2aac4b541c0c9cface10f3c79b5599dcab08629b3a",
+    "vocabulary-6.json": "87444d811c4f98d242cfc5450143f5869e44e0b604813ee7262e62d4ceebfda0"
+  }
+}
