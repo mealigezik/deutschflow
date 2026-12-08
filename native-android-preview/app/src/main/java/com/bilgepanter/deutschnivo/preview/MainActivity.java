@@ -91,7 +91,10 @@ public final class MainActivity extends Activity {
             while(keys.hasNext()){
                 String id=keys.next();JSONObject x=saved.getJSONObject(id);
                 long due=x.getLong("due"),interval=x.getLong("interval");int n=x.getInt("reviews"),correct=x.getInt("correct");
-                if(due>=0&&interval>0&&interval<=180*ReviewScheduler.DAY&&n>0&&correct>=0&&correct<=n)reviews.put(id,new ReviewScheduler.State(due,interval,n,correct));
+                long last=x.optLong("last",Math.max(0,due-interval));
+                double stability=x.optDouble("stability",Math.max(.212,interval/(double)ReviewScheduler.DAY)),difficulty=x.optDouble("difficulty",5.5);
+                if(due>=0&&interval>0&&interval<=ReviewScheduler.MAX_INTERVAL&&n>0&&correct>=0&&correct<=n&&last>=0&&last<=due&&Double.isFinite(stability)&&Double.isFinite(difficulty))
+                    reviews.put(id,new ReviewScheduler.State(due,interval,last,n,correct,ReviewScheduler.clamp(stability,.01,36500),ReviewScheduler.clamp(difficulty,1,10)));
             }
         } catch(JSONException e){android.util.Log.w("DeutschNivoNative","Review data unavailable");}
     }
@@ -124,7 +127,7 @@ public final class MainActivity extends Activity {
         try{
             for(Map.Entry<String,ReviewScheduler.State> e:reviews.entrySet()){
                 ReviewScheduler.State s=e.getValue();
-                all.put(e.getKey(),new JSONObject().put("due",s.due).put("interval",s.interval).put("reviews",s.reviews).put("correct",s.correct));
+                all.put(e.getKey(),new JSONObject().put("due",s.due).put("interval",s.interval).put("last",s.last).put("stability",s.stability).put("difficulty",s.difficulty).put("reviews",s.reviews).put("correct",s.correct));
             }
             return prefs.edit().putString("review_state",all.toString()).putStringSet("learned",new HashSet<>(learned)).commit();
         }catch(JSONException e){return false;}
@@ -157,7 +160,7 @@ public final class MainActivity extends Activity {
         if(revealed){detail(p,"Türkçe",val(card,"meaning"));detail(p,"Almanca açıklama",val(card,"explanation"));detail(p,"Eş anlamlı",val(card,"syn"));detail(p,"Kolokasyon",val(card,"coll"));detail(p,"Örnek",val(card,"example"));}else add(p,label("Önce anlamı hatırlamayı dene.",16,MUTED,false),15);
         add(p,action(revealed?"Cevabı gizle":"Cevabı göster",true,()->{revealed=!revealed;render();}),18);
         if(revealed){
-            detail(p,"Tekrarını değerlendir","Seçimin bir sonraki tekrar zamanını belirler.");
+            detail(p,"Tekrarını değerlendir","FSRS-6, seçimine göre bir sonraki tekrar zamanını hesaplar.");
             LinearLayout first=row(),second=row();
             addChoice(first,action("Tekrar",false,()->rate(card,ReviewScheduler.Rating.AGAIN)),false);
             addChoice(first,action("Zor",false,()->rate(card,ReviewScheduler.Rating.HARD)),true);
