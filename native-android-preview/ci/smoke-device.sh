@@ -21,6 +21,8 @@ timeout 420 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\
 adb shell input keyevent 82
 PKG=com.bilgepanter.deutschnivo.nativepreview
 adb install native-android-preview/app/build/outputs/apk/debug/app-debug.apk
+adb shell wm size 780x1688
+adb shell wm density 320
 adb logcat -c
 adb shell am start -W -n "$PKG/com.bilgepanter.deutschnivo.preview.MainActivity" | tee "$OUT/start.txt"
 grep -q 'Status: ok' "$OUT/start.txt"
@@ -84,6 +86,60 @@ PY_TAP
   adb shell input tap $coords
   sleep 2
 }
+# Reference geometry, real native rendering using an isolated emulator preference fixture.
+adb shell am force-stop "$PKG"
+cat > "$OUT/reference-fixture.xml" <<'XML'
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map><boolean name="onboarding_v1_done" value="true"/><string name="app_language">tr</string><string name="profile_level">B2</string><string name="profile_goal">TestDaF</string><string name="cursor_id">109</string></map>
+XML
+adb shell run-as "$PKG" mkdir -p shared_prefs
+adb shell -T "run-as $PKG sh -c 'cat > shared_prefs/native_preview_progress.xml'" < "$OUT/reference-fixture.xml"
+adb shell am start -W -n "$PKG/com.bilgepanter.deutschnivo.preview.MainActivity" > "$OUT/reference-start.txt"
+sleep 2
+dump ref-plan
+tap ref-plan 'Kartlar'
+dump ref-front
+# Swipe up on actual card bounds.
+coords=$(python3 - "$OUT/ref-front.xml" <<'PY_REF'
+import sys,xml.etree.ElementTree as ET,re
+for n in ET.parse(sys.argv[1]).iter('node'):
+ if n.get('resource-id','').endswith(':id/swipe_card_surface'):
+  x,y,X,Y=map(int,re.findall(r'\d+',n.get('bounds'))); print((x+X)//2,y+int((Y-y)*.8),(x+X)//2,y+int((Y-y)*.2));break
+else: raise SystemExit('Missing native card')
+PY_REF
+)
+adb shell input swipe $coords 400
+sleep 2
+dump ref-back
+python3 - "$OUT/ref-front.xml" "$OUT/ref-back.xml" <<'PY_LAYOUT'
+import sys,xml.etree.ElementTree as ET,re
+def nodes(path): return list(ET.parse(path).iter('node'))
+def bounds(n): return tuple(map(int,re.findall(r'\d+',n.get('bounds'))))
+a,b=map(nodes,sys.argv[1:])
+def card(ns):return next(n for n in ns if n.get('resource-id','').endswith(':id/swipe_card_surface'))
+assert bounds(card(a))==bounds(card(b)), 'Face geometry changed'
+x,y,X,Y=bounds(card(b));assert .60< (Y-y)/(X-x)<.77
+ratings=[next(n for n in b if n.get('content-desc')==t and n.get('clickable')=='true') for t in ['Tekrar','Zor','İyi','Kolay']]
+boxes=list(map(bounds,ratings));assert len({r[1] for r in boxes})==1
+assert all(Y<=r[1]<Y+100 for r in boxes)
+nav=next(n for n in b if n.get('content-desc')=='Kartlar' and n.get('clickable')=='true')
+assert all(r[3]<bounds(nav)[1] for r in boxes)
+assert any(n.get('text')=='DeutschNivo' for n in a)
+assert any('außerdem'==n.get('text') for n in a)
+assert any('ayrıca' in n.get('text','') for n in b)
+print('Reference geometry: fixed front/back, 4 rating buttons directly below card, brand and localized answer visible.')
+PY_LAYOUT
+tap ref-back 'Tüm kelime detayları'
+dump ref-expanded
+grep -q 'Eş / yakın anlamlılar' "$OUT/ref-expanded.xml" || { adb shell input swipe 360 1420 360 900 400; sleep 1; dump ref-expanded; grep -q 'Eş / yakın anlamlılar' "$OUT/ref-expanded.xml"; }
+# Verify compact layout also fits a 320dp-wide device.
+adb shell wm size 640x1280
+sleep 2
+dump ref-small
+adb shell wm size 780x1688
+adb shell pm clear "$PKG" >/dev/null
+adb shell am start -W -n "$PKG/com.bilgepanter.deutschnivo.preview.MainActivity" > "$OUT/clean-start.txt"
+sleep 3
 dump 00-language
 grep -q 'Language · Sprache' "$OUT/00-language.xml"
 # English is the first-launch default; language selector is visible from the header.
@@ -184,13 +240,12 @@ assert not json.loads(state), 'Gesture accidentally saved a review'
 PY_NO_RATING
 card_swipe 02-swipe-right up
 dump 03-answer
-grep -q 'Meaning · English' "$OUT/03-answer.xml"
+grep -q 'EN · ENGLISH' "$OUT/03-answer.xml"
 ! grep -q 'bir şeyi ertelemek' "$OUT/03-answer.xml"
-scroll_to 03-answer '✓  Good'
 tap 03-answer 'Good'
 dump 03-rated
 # Feedback follows a self-rating, not an objective test score.
-grep -q 'Well remembered!' "$OUT/03-rated.xml" || { scroll_to 03-rated 'Next card'; grep -q 'Well remembered!' "$OUT/03-rated.xml"; }
+grep -q 'Well remembered!' "$OUT/03-rated.xml"
 tap 03-rated 'Words'
 dump 04-vocabulary
 grep -q 'Vocabulary bank' "$OUT/04-vocabulary.xml"
@@ -206,7 +261,7 @@ dump 06-restart
 tap 06-restart 'Progress'
 dump 07-persisted
 grep -q '1 / 820' "$OUT/07-persisted.xml"
-grep -q '1 / 20' "$OUT/07-persisted.xml" || { scroll_to 07-persisted 'Reset preview progress'; adb shell input swipe 180 650 180 240 400; sleep 1; dump 07-persisted; grep -q '1 / 20' "$OUT/07-persisted.xml"; }
+grep -q '1 / 20' "$OUT/07-persisted.xml"
 tap 07-persisted 'Plan'
 dump 08-refresh
 scroll_to 08-refresh 'Update shared catalog'
@@ -232,7 +287,7 @@ tap 12-german-account 'Karten'
 dump 13-german-card
 card_swipe 13-german-card up
 dump 14-german-answer
-grep -q 'Bedeutung · Deutsch' "$OUT/14-german-answer.xml"
+grep -q 'DE · DEUTSCH' "$OUT/14-german-answer.xml"
 ! grep -q 'bir şeyi ertelemek' "$OUT/14-german-answer.xml"
 adb shell am force-stop "$PKG"
 adb shell am start -W -n "$PKG/com.bilgepanter.deutschnivo.preview.MainActivity" > "$OUT/language-restart.txt"

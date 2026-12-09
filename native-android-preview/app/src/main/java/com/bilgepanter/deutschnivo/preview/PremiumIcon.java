@@ -1,0 +1,32 @@
+package com.bilgepanter.deutschnivo.preview;
+import android.graphics.*;
+import android.graphics.drawable.Drawable;
+/** Resolution-independent, consistent native outline icons. */
+final class PremiumIcon extends Drawable {
+ private final String key;private final int size;private final Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);
+ PremiumIcon(String key,int color,int size){this.key=key;this.size=size;p.setColor(color);p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(1.65f);p.setStrokeCap(Paint.Cap.ROUND);p.setStrokeJoin(Paint.Join.ROUND);}
+ void line(Canvas c,float... xy){Path path=new Path();path.moveTo(xy[0],xy[1]);for(int i=2;i<xy.length;i+=2)path.lineTo(xy[i],xy[i+1]);c.drawPath(path,p);}
+ void circle(Canvas c,float x,float y,float r){c.drawCircle(x,y,r,p);}
+ @Override public void draw(Canvas c){c.save();c.translate(getBounds().left,getBounds().top);c.scale(getBounds().width()/24f,getBounds().height()/24f);
+ switch(key){
+ case "home":line(c,3,11,12,3,21,11);line(c,5,10,5,21,10,21,10,15,14,15,14,21,19,21,19,10);break;
+ case "cards":c.drawRoundRect(3,6,17,21,2.5f,2.5f,p);line(c,7,3,20,3,21,5,21,17);line(c,6,11,14,11);line(c,6,15,12,15);break;
+ case "book":line(c,12,6,9,4,3,4,3,19,9,19,12,21,15,19,21,19,21,4,15,4,12,6,12,21);break;
+ case "chart":line(c,3,3,3,21,21,21);line(c,8,17,8,11);line(c,13,17,13,6);line(c,18,17,18,9);break;
+ case "spark":line(c,12,2,15,9,22,12,15,15,12,22,9,15,2,12,9,9,12,2);break;
+ case "globe":circle(c,12,12,9);c.drawOval(8,3,16,21,p);line(c,3,12,21,12);break;
+ case "sun":circle(c,12,12,4);for(int i=0;i<8;i++){double a=i*Math.PI/4;line(c,12+(float)Math.cos(a)*7,12+(float)Math.sin(a)*7,12+(float)Math.cos(a)*10,12+(float)Math.sin(a)*10);}break;
+ case "moon":c.drawArc(3,3,21,21,55,265,false,p);c.drawArc(10,1,24,17,70,165,false,p);break;
+ case "account":circle(c,12,7,3.5f);c.drawArc(4,13,20,25,180,180,false,p);break;
+ case "left":line(c,15,6,9,12,15,18);break;case "right":line(c,9,6,15,12,9,18);break;
+ case "up":line(c,6,15,12,9,18,15);break;case "down":line(c,6,9,12,15,18,9);break;
+ case "speaker":line(c,3,9,7,9,12,5,12,19,7,15,3,15,3,9);c.drawArc(10,7,19,17,-65,130,false,p);c.drawArc(10,3,24,21,-62,124,false,p);break;
+ case "again":c.drawArc(4,4,20,20,-140,300,false,p);line(c,3,4,3,11,10,11);break;
+ case "hard":line(c,4,9,8,6,14,10,20,7);line(c,4,16,8,13,14,17,20,14);break;
+ case "check":line(c,4,12,9,17,20,6);break;
+ }c.restore();}
+ @Override public int getIntrinsicWidth(){return size;}@Override public int getIntrinsicHeight(){return size;}
+ @Override public void setAlpha(int a){p.setAlpha(a);invalidateSelf();}
+ @Override public void setColorFilter(ColorFilter f){p.setColorFilter(f);invalidateSelf();}
+ @Override public int getOpacity(){return PixelFormat.TRANSLUCENT;}
+}

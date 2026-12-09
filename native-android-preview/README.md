@@ -11,3 +11,6 @@ Isolated Java Android application, platform Activity and native Android widgets.
 - Build: Gradle 8.13, Android SDK 36, Java 17. Local Python snapshot verification and isolated GitHub CI compile/lint and Android 13 smoke checks. Debug APK only; not suitable for Play publication.
 
 - Aurora native visual design: three stable category palettes, front/back card stack, 470 ms native rotation, compact controls, two-way theme and accessibility switches; localized feedback after explicit FSRS self-rating. Daily unique rated-card count (20-card target), consecutive practice dates and learned-card milestones are device-local. New settings retain existing language/profile and review data. No claim of objective correctness or verified CEFR level.
+
+## 0.5.1 premium layout
+Approved front/back reference geometry: explicit bounded card-stack height; single-row ratings immediately below revealed face; outline navigation and theme icons; segmented daily progress; expandable word details. Test fixture only in isolated emulator; actual catalog content unchanged. Build label is DeutschNivo 0.5.1.

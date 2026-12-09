@@ -107,7 +107,16 @@
     "Bir daha deneyelim.": "Let's try again.",
     "İlerliyorsun!": "Making progress!",
     "İyi hatırladın!": "Well remembered!",
-    "Harika hatırladın!": "Excellent recall!"
+    "Harika hatırladın!": "Excellent recall!",
+    "Sonraki": "Next",
+    "Önceki": "Previous",
+    "Göster": "Reveal",
+    "Gizle": "Hide",
+    "Ön yüze dön": "Flip back",
+    "Ne kadar iyi hatırladın?": "How well did you remember?",
+    "Örnek cümle": "Example sentence",
+    "Tüm kelime detayları": "All word details",
+    "Bağlayıcı zarf": "Conjunctive adverb"
   },
   "de": {
     "Android önizleme": "Android-Vorschau",
@@ -217,7 +226,16 @@
     "Bir daha deneyelim.": "Versuchen wir es noch einmal.",
     "İlerliyorsun!": "Du machst Fortschritte!",
     "İyi hatırladın!": "Gut erinnert!",
-    "Harika hatırladın!": "Sehr gut erinnert!"
+    "Harika hatırladın!": "Sehr gut erinnert!",
+    "Sonraki": "Weiter",
+    "Önceki": "Zurück",
+    "Göster": "Zeigen",
+    "Gizle": "Verbergen",
+    "Ön yüze dön": "Zur Vorderseite",
+    "Ne kadar iyi hatırladın?": "Wie gut hast du dich erinnert?",
+    "Örnek cümle": "Beispielsatz",
+    "Tüm kelime detayları": "Alle Wortdetails",
+    "Bağlayıcı zarf": "Konjunktionaladverb"
   },
   "ar": {
     "Hoş geldin": "مرحبًا",
@@ -277,7 +295,16 @@
     "Bir daha deneyelim.": "لنحاول مرة أخرى.",
     "İlerliyorsun!": "أنت تتقدم!",
     "İyi hatırladın!": "تذكرت جيدًا!",
-    "Harika hatırladın!": "تذكّر ممتاز!"
+    "Harika hatırladın!": "تذكّر ممتاز!",
+    "Sonraki": "التالي",
+    "Önceki": "السابق",
+    "Göster": "إظهار",
+    "Gizle": "إخفاء",
+    "Ön yüze dön": "اقلب للخلف",
+    "Ne kadar iyi hatırladın?": "إلى أي مدى تذكرت؟",
+    "Örnek cümle": "جملة مثال",
+    "Tüm kelime detayları": "جميع تفاصيل الكلمة",
+    "Bağlayıcı zarf": "ظرف رابط"
   },
   "bg": {
     "Hoş geldin": "Добре дошли",
@@ -337,7 +364,16 @@
     "Bir daha deneyelim.": "Нека опитаме пак.",
     "İlerliyorsun!": "Напредваш!",
     "İyi hatırladın!": "Запомни добре!",
-    "Harika hatırladın!": "Отлична памет!"
+    "Harika hatırladın!": "Отлична памет!",
+    "Sonraki": "Следващ",
+    "Önceki": "Предишен",
+    "Göster": "Покажи",
+    "Gizle": "Скрий",
+    "Ön yüze dön": "Обърни обратно",
+    "Ne kadar iyi hatırladın?": "Колко добре си спомни?",
+    "Örnek cümle": "Примерно изречение",
+    "Tüm kelime detayları": "Всички подробности",
+    "Bağlayıcı zarf": "Свързващо наречие"
   },
   "es": {
     "Hoş geldin": "Bienvenido",
@@ -397,7 +433,16 @@
     "Bir daha deneyelim.": "Intentémoslo de nuevo.",
     "İlerliyorsun!": "¡Vas avanzando!",
     "İyi hatırladın!": "¡Bien recordado!",
-    "Harika hatırladın!": "¡Excelente recuerdo!"
+    "Harika hatırladın!": "¡Excelente recuerdo!",
+    "Sonraki": "Siguiente",
+    "Önceki": "Anterior",
+    "Göster": "Mostrar",
+    "Gizle": "Ocultar",
+    "Ön yüze dön": "Volver al frente",
+    "Ne kadar iyi hatırladın?": "¿Qué tan bien lo recordaste?",
+    "Örnek cümle": "Frase de ejemplo",
+    "Tüm kelime detayları": "Todos los detalles",
+    "Bağlayıcı zarf": "Adverbio conjuntivo"
   },
   "fa": {
     "Hoş geldin": "خوش آمدید",
@@ -457,7 +502,16 @@
     "Bir daha deneyelim.": "دوباره تلاش کنیم.",
     "İlerliyorsun!": "در حال پیشرفتی!",
     "İyi hatırladın!": "خوب به یاد آوردی!",
-    "Harika hatırladın!": "عالی به یاد آوردی!"
+    "Harika hatırladın!": "عالی به یاد آوردی!",
+    "Sonraki": "بعدی",
+    "Önceki": "قبلی",
+    "Göster": "نمایش",
+    "Gizle": "پنهان",
+    "Ön yüze dön": "بازگشت به رو",
+    "Ne kadar iyi hatırladın?": "چقدر خوب به یاد آوردی؟",
+    "Örnek cümle": "جمله نمونه",
+    "Tüm kelime detayları": "همه جزئیات واژه",
+    "Bağlayıcı zarf": "قید ربطی"
   },
   "fr": {
     "Hoş geldin": "Bienvenue",
@@ -517,7 +571,16 @@
     "Bir daha deneyelim.": "Réessayons.",
     "İlerliyorsun!": "Tu progresses !",
     "İyi hatırladın!": "Bien mémorisé !",
-    "Harika hatırladın!": "Excellent rappel !"
+    "Harika hatırladın!": "Excellent rappel !",
+    "Sonraki": "Suivant",
+    "Önceki": "Précédent",
+    "Göster": "Afficher",
+    "Gizle": "Masquer",
+    "Ön yüze dön": "Retourner",
+    "Ne kadar iyi hatırladın?": "As-tu bien mémorisé ?",
+    "Örnek cümle": "Phrase d’exemple",
+    "Tüm kelime detayları": "Tous les détails",
+    "Bağlayıcı zarf": "Adverbe de liaison"
   },
   "hi": {
     "Hoş geldin": "स्वागत है",
@@ -577,7 +640,16 @@
     "Bir daha deneyelim.": "फिर कोशिश करें।",
     "İlerliyorsun!": "आप आगे बढ़ रहे हैं!",
     "İyi hatırladın!": "अच्छी तरह याद किया!",
-    "Harika hatırladın!": "बहुत अच्छी तरह याद किया!"
+    "Harika hatırladın!": "बहुत अच्छी तरह याद किया!",
+    "Sonraki": "अगला",
+    "Önceki": "पिछला",
+    "Göster": "दिखाएँ",
+    "Gizle": "छिपाएँ",
+    "Ön yüze dön": "वापस पलटें",
+    "Ne kadar iyi hatırladın?": "कितना याद रहा?",
+    "Örnek cümle": "उदाहरण वाक्य",
+    "Tüm kelime detayları": "शब्द का पूरा विवरण",
+    "Bağlayıcı zarf": "संयोजक क्रिया-विशेषण"
   },
   "ko": {
     "Hoş geldin": "환영합니다",
@@ -637,7 +709,16 @@
     "Bir daha deneyelim.": "다시 시도해 봐요.",
     "İlerliyorsun!": "잘하고 있어요!",
     "İyi hatırladın!": "잘 기억했어요!",
-    "Harika hatırladın!": "훌륭하게 기억했어요!"
+    "Harika hatırladın!": "훌륭하게 기억했어요!",
+    "Sonraki": "다음",
+    "Önceki": "이전",
+    "Göster": "보기",
+    "Gizle": "숨기기",
+    "Ön yüze dön": "앞면으로",
+    "Ne kadar iyi hatırladın?": "얼마나 잘 기억했나요?",
+    "Örnek cümle": "예문",
+    "Tüm kelime detayları": "모든 단어 정보",
+    "Bağlayıcı zarf": "접속 부사"
   },
   "pl": {
     "Hoş geldin": "Witaj",
@@ -697,7 +778,16 @@
     "Bir daha deneyelim.": "Spróbujmy ponownie.",
     "İlerliyorsun!": "Robisz postępy!",
     "İyi hatırladın!": "Dobrze zapamiętane!",
-    "Harika hatırladın!": "Świetnie zapamiętane!"
+    "Harika hatırladın!": "Świetnie zapamiętane!",
+    "Sonraki": "Dalej",
+    "Önceki": "Wstecz",
+    "Göster": "Pokaż",
+    "Gizle": "Ukryj",
+    "Ön yüze dön": "Odwróć",
+    "Ne kadar iyi hatırladın?": "Jak dobrze pamiętasz?",
+    "Örnek cümle": "Zdanie przykładowe",
+    "Tüm kelime detayları": "Wszystkie szczegóły",
+    "Bağlayıcı zarf": "Przysłówek łączący"
   },
   "pt": {
     "Hoş geldin": "Bem-vindo",
@@ -757,7 +847,16 @@
     "Bir daha deneyelim.": "Vamos tentar novamente.",
     "İlerliyorsun!": "Estás a progredir!",
     "İyi hatırladın!": "Lembraste bem!",
-    "Harika hatırladın!": "Excelente recordação!"
+    "Harika hatırladın!": "Excelente recordação!",
+    "Sonraki": "Seguinte",
+    "Önceki": "Anterior",
+    "Göster": "Mostrar",
+    "Gizle": "Ocultar",
+    "Ön yüze dön": "Voltar à frente",
+    "Ne kadar iyi hatırladın?": "Quanto conseguiste lembrar?",
+    "Örnek cümle": "Frase de exemplo",
+    "Tüm kelime detayları": "Todos os detalhes",
+    "Bağlayıcı zarf": "Advérbio conjuntivo"
   },
   "ro": {
     "Hoş geldin": "Bun venit",
@@ -817,7 +916,16 @@
     "Bir daha deneyelim.": "Să încercăm din nou.",
     "İlerliyorsun!": "Progresezi!",
     "İyi hatırladın!": "Ai reținut bine!",
-    "Harika hatırladın!": "Ai reținut excelent!"
+    "Harika hatırladın!": "Ai reținut excelent!",
+    "Sonraki": "Următor",
+    "Önceki": "Anterior",
+    "Göster": "Arată",
+    "Gizle": "Ascunde",
+    "Ön yüze dön": "Întoarce înapoi",
+    "Ne kadar iyi hatırladın?": "Cât de bine ai reținut?",
+    "Örnek cümle": "Propoziție exemplu",
+    "Tüm kelime detayları": "Toate detaliile",
+    "Bağlayıcı zarf": "Adverb conjunctiv"
   },
   "ru": {
     "Hoş geldin": "Добро пожаловать",
@@ -877,7 +985,16 @@
     "Bir daha deneyelim.": "Попробуем ещё раз.",
     "İlerliyorsun!": "Ты продвигаешься!",
     "İyi hatırladın!": "Хорошо вспомнил!",
-    "Harika hatırladın!": "Отлично вспомнил!"
+    "Harika hatırladın!": "Отлично вспомнил!",
+    "Sonraki": "Далее",
+    "Önceki": "Назад",
+    "Göster": "Показать",
+    "Gizle": "Скрыть",
+    "Ön yüze dön": "Перевернуть",
+    "Ne kadar iyi hatırladın?": "Насколько хорошо ты вспомнил?",
+    "Örnek cümle": "Пример предложения",
+    "Tüm kelime detayları": "Все детали слова",
+    "Bağlayıcı zarf": "Связующее наречие"
   },
   "uk": {
     "Hoş geldin": "Ласкаво просимо",
@@ -937,7 +1054,16 @@
     "Bir daha deneyelim.": "Спробуймо ще раз.",
     "İlerliyorsun!": "Ти прогресуєш!",
     "İyi hatırladın!": "Добре пригадав!",
-    "Harika hatırladın!": "Чудово пригадав!"
+    "Harika hatırladın!": "Чудово пригадав!",
+    "Sonraki": "Далі",
+    "Önceki": "Назад",
+    "Göster": "Показати",
+    "Gizle": "Приховати",
+    "Ön yüze dön": "Перевернути",
+    "Ne kadar iyi hatırladın?": "Як добре ти пригадав?",
+    "Örnek cümle": "Приклад речення",
+    "Tüm kelime detayları": "Усі деталі слова",
+    "Bağlayıcı zarf": "Сполучний прислівник"
   },
   "zh": {
     "Hoş geldin": "欢迎",
@@ -997,6 +1123,15 @@
     "Bir daha deneyelim.": "再试一次吧。",
     "İlerliyorsun!": "正在进步！",
     "İyi hatırladın!": "记得很好！",
-    "Harika hatırladın!": "记忆得非常棒！"
+    "Harika hatırladın!": "记忆得非常棒！",
+    "Sonraki": "下一张",
+    "Önceki": "上一张",
+    "Göster": "显示",
+    "Gizle": "隐藏",
+    "Ön yüze dön": "翻回正面",
+    "Ne kadar iyi hatırladın?": "记得有多好？",
+    "Örnek cümle": "例句",
+    "Tüm kelime detayları": "全部词汇详情",
+    "Bağlayıcı zarf": "连接副词"
   }
 }
