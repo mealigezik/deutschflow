@@ -55,8 +55,13 @@ print('16 selectable languages, native onboarding, English non-Turkish fallback,
 
 main=(src_dir/'MainActivity.java').read_text()
 assert 'prefs.getString("app_language","en")' in main and 'deviceLanguage()' not in main
-assert 'R.drawable.header_symbol' in main and 'R.drawable.ic_globe' in main and 'languageButton(true)' in main
+assert 'R.drawable.header_symbol' in main and 'new PremiumIcon("globe"' in main and 'languageButton(true)' in main
 assert 'Bilge Panter ·' not in main and 'BILGE PANTER / DEUTSCHNIVO' not in main
 logo=(preview/'app/src/main/res/drawable-nodpi/header_symbol.png').read_bytes()
 assert logo.startswith(b'\x89PNG\r\n\x1a\n') and logo[25]==6, 'Header symbol must have RGBA transparency'
 print('Transparent header symbol; English default; global language shortcut; concise brand header.')
+
+assert 'dp(cardHeight+9)' in main and 'dp(cardHeight)' in main, 'Card stack must not measure against entire viewport'
+assert 'void renderRatings()' in main and main.count('grade(r,')==4
+assert main.index('ratingsArea=column()')<main.index('answerDetails=column()')
+print('Premium reference: explicit stack height, compact rating row before details, outline icon navigation.')

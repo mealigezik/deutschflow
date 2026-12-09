@@ -198,7 +198,7 @@ dump 01-plan
 tap 01-plan 'Cards'
 dump 02-card
 grep -q 'Show answer' "$OUT/02-card.xml"
-grep -q 'TestDaF &amp; connectors' "$OUT/02-card.xml"
+grep -q 'Connectors' "$OUT/02-card.xml"
 card_swipe(){
   local coords
   coords=$(python3 - "$OUT/$1.xml" "$2" <<'PY_GESTURE'

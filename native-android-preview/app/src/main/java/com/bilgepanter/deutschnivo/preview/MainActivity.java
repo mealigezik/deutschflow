@@ -299,6 +299,7 @@ public final class MainActivity extends Activity {
     }
     String counts(){return dueCount()+" "+tr("Tekrar gerekli")+" · "+newCount()+" "+tr("Yeni");}
     String val(JSONObject o,String k){return o.optString(k,"");}
+    String categoryName(JSONObject card){String category=val(card,"category");return category.equals("TestDaF & bağlaçlar")?tr("Bağlaçlar"):tr(category);}
     void study(){
         if(cards.isEmpty()){add(content,label(tr("Yerel kelime kataloğu yüklenemedi."),20,WHITE,true),20);return;}
         activeCard=cards.get(cursor);faceColors=AuroraPalette.colors(val(activeCard,"category"));
@@ -307,7 +308,7 @@ public final class MainActivity extends Activity {
         content.setPadding(dp(22),dp(12),dp(22),dp(18));daily(content);
         LinearLayout meta=row();meta.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         LinearLayout info=column();if(testdafRoute())add(info,label("TestDaF · B2 / C1",14,light?0xff3d5982:faceColors[2],true),0);
-        add(info,label(tr(val(activeCard,"category")),12,MUTED,false),3);
+        add(info,label(categoryName(activeCard),12,MUTED,false),3);
         meta.addView(info,new LinearLayout.LayoutParams(0,-2,1));
         LinearLayout guide=column();guide.setGravity(Gravity.END);
         add(guide,label("← "+tr("Sonraki")+"  → "+tr("Önceki"),10,MUTED,false),0);
@@ -341,8 +342,8 @@ public final class MainActivity extends Activity {
         LinearLayout center=column();center.setGravity(Gravity.CENTER);v.addView(center,new LinearLayout.LayoutParams(-1,0,1));
         TextView word=label(revealed?locale.meaning(activeCard):val(activeCard,"word"),32,ink,true);word.setGravity(Gravity.CENTER);word.setIncludeFontPadding(false);word.setMaxLines(4);
         if(android.os.Build.VERSION.SDK_INT>=26)word.setAutoSizeTextTypeUniformWithConfiguration(14,32,1,android.util.TypedValue.COMPLEX_UNIT_SP);
-        center.addView(word,new LinearLayout.LayoutParams(-1,0,1));
-        String subtitle=revealed?val(activeCard,"word"):val(activeCard,"word").equalsIgnoreCase("außerdem")?tr("Bağlayıcı zarf"):tr(val(activeCard,"category"));
+        center.addView(word,new LinearLayout.LayoutParams(-1,dp(Math.max(54,Math.min(90,cardHeight-100)))));
+        String subtitle=revealed?val(activeCard,"word"):val(activeCard,"word").equalsIgnoreCase("außerdem")?tr("Bağlayıcı zarf"):categoryName(activeCard);
         TextView original=label(subtitle,13,sub,false);original.setGravity(Gravity.CENTER);original.setIncludeFontPadding(false);add(center,original,2);
         TextView tip=label("↻ "+tr(revealed?"Ön yüze dön":"Çevirmek için dokun"),11,sub,false);tip.setGravity(Gravity.CENTER);tip.setIncludeFontPadding(false);add(v,tip,13);
         v.setContentDescription(tr("Kart")+" "+(cursor+1)+" / "+cards.size()+", "+val(activeCard,"word")+", "+tr(revealed?"Cevabı gizle":"Cevabı göster"));

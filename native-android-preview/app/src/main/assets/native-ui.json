@@ -116,7 +116,8 @@
     "Ne kadar iyi hatırladın?": "How well did you remember?",
     "Örnek cümle": "Example sentence",
     "Tüm kelime detayları": "All word details",
-    "Bağlayıcı zarf": "Conjunctive adverb"
+    "Bağlayıcı zarf": "Conjunctive adverb",
+    "Bağlaçlar": "Connectors"
   },
   "de": {
     "Android önizleme": "Android-Vorschau",
@@ -235,7 +236,8 @@
     "Ne kadar iyi hatırladın?": "Wie gut hast du dich erinnert?",
     "Örnek cümle": "Beispielsatz",
     "Tüm kelime detayları": "Alle Wortdetails",
-    "Bağlayıcı zarf": "Konjunktionaladverb"
+    "Bağlayıcı zarf": "Konjunktionaladverb",
+    "Bağlaçlar": "Konnektoren"
   },
   "ar": {
     "Hoş geldin": "مرحبًا",
@@ -304,7 +306,8 @@
     "Ne kadar iyi hatırladın?": "إلى أي مدى تذكرت؟",
     "Örnek cümle": "جملة مثال",
     "Tüm kelime detayları": "جميع تفاصيل الكلمة",
-    "Bağlayıcı zarf": "ظرف رابط"
+    "Bağlayıcı zarf": "ظرف رابط",
+    "Bağlaçlar": "أدوات الربط"
   },
   "bg": {
     "Hoş geldin": "Добре дошли",
@@ -373,7 +376,8 @@
     "Ne kadar iyi hatırladın?": "Колко добре си спомни?",
     "Örnek cümle": "Примерно изречение",
     "Tüm kelime detayları": "Всички подробности",
-    "Bağlayıcı zarf": "Свързващо наречие"
+    "Bağlayıcı zarf": "Свързващо наречие",
+    "Bağlaçlar": "Свързващи думи"
   },
   "es": {
     "Hoş geldin": "Bienvenido",
@@ -442,7 +446,8 @@
     "Ne kadar iyi hatırladın?": "¿Qué tan bien lo recordaste?",
     "Örnek cümle": "Frase de ejemplo",
     "Tüm kelime detayları": "Todos los detalles",
-    "Bağlayıcı zarf": "Adverbio conjuntivo"
+    "Bağlayıcı zarf": "Adverbio conjuntivo",
+    "Bağlaçlar": "Conectores"
   },
   "fa": {
     "Hoş geldin": "خوش آمدید",
@@ -511,7 +516,8 @@
     "Ne kadar iyi hatırladın?": "چقدر خوب به یاد آوردی؟",
     "Örnek cümle": "جمله نمونه",
     "Tüm kelime detayları": "همه جزئیات واژه",
-    "Bağlayıcı zarf": "قید ربطی"
+    "Bağlayıcı zarf": "قید ربطی",
+    "Bağlaçlar": "پیونددهنده‌ها"
   },
   "fr": {
     "Hoş geldin": "Bienvenue",
@@ -580,7 +586,8 @@
     "Ne kadar iyi hatırladın?": "As-tu bien mémorisé ?",
     "Örnek cümle": "Phrase d’exemple",
     "Tüm kelime detayları": "Tous les détails",
-    "Bağlayıcı zarf": "Adverbe de liaison"
+    "Bağlayıcı zarf": "Adverbe de liaison",
+    "Bağlaçlar": "Connecteurs"
   },
   "hi": {
     "Hoş geldin": "स्वागत है",
@@ -649,7 +656,8 @@
     "Ne kadar iyi hatırladın?": "कितना याद रहा?",
     "Örnek cümle": "उदाहरण वाक्य",
     "Tüm kelime detayları": "शब्द का पूरा विवरण",
-    "Bağlayıcı zarf": "संयोजक क्रिया-विशेषण"
+    "Bağlayıcı zarf": "संयोजक क्रिया-विशेषण",
+    "Bağlaçlar": "संयोजक"
   },
   "ko": {
     "Hoş geldin": "환영합니다",
@@ -718,7 +726,8 @@
     "Ne kadar iyi hatırladın?": "얼마나 잘 기억했나요?",
     "Örnek cümle": "예문",
     "Tüm kelime detayları": "모든 단어 정보",
-    "Bağlayıcı zarf": "접속 부사"
+    "Bağlayıcı zarf": "접속 부사",
+    "Bağlaçlar": "연결어"
   },
   "pl": {
     "Hoş geldin": "Witaj",
@@ -787,7 +796,8 @@
     "Ne kadar iyi hatırladın?": "Jak dobrze pamiętasz?",
     "Örnek cümle": "Zdanie przykładowe",
     "Tüm kelime detayları": "Wszystkie szczegóły",
-    "Bağlayıcı zarf": "Przysłówek łączący"
+    "Bağlayıcı zarf": "Przysłówek łączący",
+    "Bağlaçlar": "Spójniki"
   },
   "pt": {
     "Hoş geldin": "Bem-vindo",
@@ -856,7 +866,8 @@
     "Ne kadar iyi hatırladın?": "Quanto conseguiste lembrar?",
     "Örnek cümle": "Frase de exemplo",
     "Tüm kelime detayları": "Todos os detalhes",
-    "Bağlayıcı zarf": "Advérbio conjuntivo"
+    "Bağlayıcı zarf": "Advérbio conjuntivo",
+    "Bağlaçlar": "Conectores"
   },
   "ro": {
     "Hoş geldin": "Bun venit",
@@ -925,7 +936,8 @@
     "Ne kadar iyi hatırladın?": "Cât de bine ai reținut?",
     "Örnek cümle": "Propoziție exemplu",
     "Tüm kelime detayları": "Toate detaliile",
-    "Bağlayıcı zarf": "Adverb conjunctiv"
+    "Bağlayıcı zarf": "Adverb conjunctiv",
+    "Bağlaçlar": "Conectori"
   },
   "ru": {
     "Hoş geldin": "Добро пожаловать",
@@ -994,7 +1006,8 @@
     "Ne kadar iyi hatırladın?": "Насколько хорошо ты вспомнил?",
     "Örnek cümle": "Пример предложения",
     "Tüm kelime detayları": "Все детали слова",
-    "Bağlayıcı zarf": "Связующее наречие"
+    "Bağlayıcı zarf": "Связующее наречие",
+    "Bağlaçlar": "Связки"
   },
   "uk": {
     "Hoş geldin": "Ласкаво просимо",
@@ -1063,7 +1076,8 @@
     "Ne kadar iyi hatırladın?": "Як добре ти пригадав?",
     "Örnek cümle": "Приклад речення",
     "Tüm kelime detayları": "Усі деталі слова",
-    "Bağlayıcı zarf": "Сполучний прислівник"
+    "Bağlayıcı zarf": "Сполучний прислівник",
+    "Bağlaçlar": "Сполучники"
   },
   "zh": {
     "Hoş geldin": "欢迎",
@@ -1132,6 +1146,7 @@
     "Ne kadar iyi hatırladın?": "记得有多好？",
     "Örnek cümle": "例句",
     "Tüm kelime detayları": "全部词汇详情",
-    "Bağlayıcı zarf": "连接副词"
+    "Bağlayıcı zarf": "连接副词",
+    "Bağlaçlar": "连接词"
   }
 }
