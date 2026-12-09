@@ -134,6 +134,11 @@ grep -q '820 shared cards' "$OUT/01-plan.xml"
 grep -q 'content-desc="Language · English"' "$OUT/01-plan.xml"
 
 grep -q 'TestDaF · B2 / C1' "$OUT/01-plan.xml"
+tap 01-plan 'Light theme'
+dump 01-light
+grep -q 'Dark theme' "$OUT/01-light.xml"
+tap 01-light 'Dark theme'
+dump 01-plan
 tap 01-plan 'Cards'
 dump 02-card
 grep -q 'Show answer' "$OUT/02-card.xml"
@@ -177,13 +182,15 @@ r=ET.parse(sys.argv[1]).getroot()
 state=next((x.text for x in r if x.get('name')=='review_state'),'{}')
 assert not json.loads(state), 'Gesture accidentally saved a review'
 PY_NO_RATING
-tap 02-swipe-right 'Show answer'
+card_swipe 02-swipe-right up
 dump 03-answer
 grep -q 'Meaning · English' "$OUT/03-answer.xml"
 ! grep -q 'bir şeyi ertelemek' "$OUT/03-answer.xml"
-scroll_to 03-answer 'Good'
+scroll_to 03-answer '✓  Good'
 tap 03-answer 'Good'
 dump 03-rated
+# Feedback follows a self-rating, not an objective test score.
+grep -q 'Well remembered!' "$OUT/03-rated.xml" || { scroll_to 03-rated 'Next card'; grep -q 'Well remembered!' "$OUT/03-rated.xml"; }
 tap 03-rated 'Words'
 dump 04-vocabulary
 grep -q 'Vocabulary bank' "$OUT/04-vocabulary.xml"
@@ -199,6 +206,7 @@ dump 06-restart
 tap 06-restart 'Progress'
 dump 07-persisted
 grep -q '1 / 820' "$OUT/07-persisted.xml"
+grep -q '1 / 20' "$OUT/07-persisted.xml" || { scroll_to 07-persisted 'Reset preview progress'; adb shell input swipe 180 650 180 240 400; sleep 1; dump 07-persisted; grep -q '1 / 20' "$OUT/07-persisted.xml"; }
 tap 07-persisted 'Plan'
 dump 08-refresh
 scroll_to 08-refresh 'Update shared catalog'
@@ -222,7 +230,7 @@ grep -q 'Konto' "$OUT/12-german-account.xml"
 grep -q 'content-desc="Language · Deutsch"' "$OUT/12-german-account.xml"
 tap 12-german-account 'Karten'
 dump 13-german-card
-tap 13-german-card 'Antwort anzeigen'
+card_swipe 13-german-card up
 dump 14-german-answer
 grep -q 'Bedeutung · Deutsch' "$OUT/14-german-answer.xml"
 ! grep -q 'bir şeyi ertelemek' "$OUT/14-german-answer.xml"

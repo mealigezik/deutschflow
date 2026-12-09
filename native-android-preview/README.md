@@ -1,4 +1,4 @@
-# DeutschNivo native Android preview 0.4.3
+# DeutschNivo native Android preview 0.5.0 Aurora
 Isolated Java Android application, platform Activity and native Android widgets. No WebView, TWA or browser wrapper.
 
 - Application ID: com.bilgepanter.deutschnivo.nativepreview (separate from the Play app).
@@ -9,3 +9,5 @@ Isolated Java Android application, platform Activity and native Android widgets.
 - Optional read-only HTTPS refresh of publicly shared vocabulary. Verified strict owner-null filter, publishable key only, paginated results, no redirects, validated atomic cache; failure preserves existing catalog.
 - Local scheduler matches existing server FSRS-6 arithmetic (13 read-only reference comparisons). Personal card edits, account authentication, existing account progress sync, AI coach and full exam modules are not implemented here. No live account writes. No change to production web or Play package.
 - Build: Gradle 8.13, Android SDK 36, Java 17. Local Python snapshot verification and isolated GitHub CI compile/lint and Android 13 smoke checks. Debug APK only; not suitable for Play publication.
+
+- Aurora native visual design: three stable category palettes, front/back card stack, 470 ms native rotation, compact controls, two-way theme and accessibility switches; localized feedback after explicit FSRS self-rating. Daily unique rated-card count (20-card target), consecutive practice dates and learned-card milestones are device-local. New settings retain existing language/profile and review data. No claim of objective correctness or verified CEFR level.

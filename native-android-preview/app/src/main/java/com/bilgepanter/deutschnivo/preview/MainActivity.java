@@ -22,7 +22,34 @@ import java.util.*;
 
 /** Native Android views. Shared-catalog refresh only; learning progress stays on this device. */
 public final class MainActivity extends Activity {
-    static final int BG=0xff131312, PANEL=0xff252b25, EDGE=0xff494e46, GOLD=0xfff9bb19, WHITE=0xfffafaf4, MUTED=0xffb6b9b1;
+    int BG=0xff111925, PANEL=0xff1b2636, EDGE=0xff354358, GOLD=0xfff9bb19, WHITE=0xfff8fafc, MUTED=0xffbac6d9;
+    static final int BRAND=0xfff9bb19, INK=0xff142235, MINT=0xff69ddb0;
+    boolean light=false, motion=true, haptics=false, soundEffects=false, flipping=false;
+    static final int DAILY_GOAL=20;
+    final HashSet<String> practiceDays=new HashSet<>(), todayCards=new HashSet<>();
+    String practiceDate="", ratedId="";
+    ReviewScheduler.Rating feedbackRating=null;
+    SwipeCardSurface activeFace;
+    LinearLayout answerDetails;
+    int[] faceColors;
+    JSONObject activeCard;
+    android.media.ToneGenerator feedbackTone;
+    String dayKey(long time){return new java.text.SimpleDateFormat("yyyy-MM-dd",Locale.ROOT).format(new Date(time));}
+    void syncDay(){String now=dayKey(System.currentTimeMillis());if(!now.equals(practiceDate)){practiceDate=now;todayCards.clear();}}
+    void loadPractice(){practiceDate=prefs.getString("aurora_day","");practiceDays.addAll(prefs.getStringSet("aurora_days",Collections.emptySet()));todayCards.addAll(prefs.getStringSet("aurora_today_cards",Collections.emptySet()));syncDay();}
+    void recordPractice(String id){syncDay();todayCards.add(id);practiceDays.add(practiceDate);prefs.edit().putString("aurora_day",practiceDate).putStringSet("aurora_days",new HashSet<>(practiceDays)).putStringSet("aurora_today_cards",new HashSet<>(todayCards)).apply();}
+    int streak(){Calendar c=Calendar.getInstance();if(!practiceDays.contains(dayKey(c.getTimeInMillis())))c.add(Calendar.DAY_OF_YEAR,-1);int n=0;while(practiceDays.contains(dayKey(c.getTimeInMillis()))){n++;c.add(Calendar.DAY_OF_YEAR,-1);}return n;}
+    boolean animate(){return motion&&(android.os.Build.VERSION.SDK_INT<26||android.animation.ValueAnimator.areAnimatorsEnabled());}
+    void applyTheme(){BG=light?0xfff5f2ea:0xff111925;PANEL=light?0xfffffdf8:0xff1b2636;EDGE=light?0xffb3becb:0xff354358;GOLD=light?0xff805600:BRAND;WHITE=light?INK:0xfff8fafc;MUTED=light?0xff536078:0xffbac6d9;
+        getWindow().setStatusBarColor(BG);getWindow().setNavigationBarColor(BG);
+        getWindow().getDecorView().setSystemUiVisibility(light?(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|(android.os.Build.VERSION.SDK_INT>=26?View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR:0)):0);
+        if(root!=null)root.setBackgroundColor(BG);
+    }
+    void toggleTheme(){light=!light;prefs.edit().putBoolean("aurora_light",light).apply();applyTheme();render();}
+    AlertDialog.Builder dialog(){return new AlertDialog.Builder(this,light?android.R.style.Theme_Material_Light_Dialog_Alert:android.R.style.Theme_Material_Dialog_Alert);}
+    void clearFeedback(){ratedId="";feedbackRating=null;}
+    void reward(ReviewScheduler.Rating rating){if(haptics&&activeFace!=null)activeFace.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);if(soundEffects&&(rating==ReviewScheduler.Rating.GOOD||rating==ReviewScheduler.Rating.EASY)){try{if(feedbackTone==null)feedbackTone=new android.media.ToneGenerator(android.media.AudioManager.STREAM_MUSIC,30);feedbackTone.startTone(android.media.ToneGenerator.TONE_PROP_ACK,120);}catch(RuntimeException ignored){}}}
+    
     final ArrayList<JSONObject> cards = new ArrayList<>();
     final ArrayList<JSONObject> catalogOrder = new ArrayList<>();
     final HashSet<String> learned = new HashSet<>();
@@ -53,6 +80,7 @@ public final class MainActivity extends Activity {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         prefs=getSharedPreferences("native_preview_progress", MODE_PRIVATE);
+        light=prefs.getBoolean("aurora_light",false);motion=prefs.getBoolean("aurora_motion",true);haptics=prefs.getBoolean("aurora_haptics",false);soundEffects=prefs.getBoolean("aurora_sound",false);loadPractice();
         locale=new NativeLocale(this);
         locale.set(prefs.getString("app_language","en"));
         level=prefs.getString("profile_level","unknown");if(!Arrays.asList(levelValues).contains(level))level="unknown";
@@ -72,12 +100,12 @@ public final class MainActivity extends Activity {
             return insets;
         });
         if(android.os.Build.VERSION.SDK_INT>=30) getWindow().setDecorFitsSystemWindows(false);
-        setContentView(root); root.requestApplyInsets();
+        setContentView(root); applyTheme(); root.requestApplyInsets();
         tts=new TextToSpeech(this,status->{if(status==TextToSpeech.SUCCESS && tts!=null) ttsReady=tts.setLanguage(Locale.GERMAN)>=TextToSpeech.LANG_AVAILABLE;});
         render();
     }
     @Override protected void onSaveInstanceState(Bundle out){super.onSaveInstanceState(out);out.putInt("page",page);out.putString("search",search);out.putBoolean("revealed",revealed);out.putInt("setupStep",setupStep);out.putBoolean("editingProfile",editingProfile);out.putString("language",locale.language);out.putString("level",level);out.putString("goal",goal);}
-    @Override protected void onDestroy(){worker.shutdownNow();if(tts!=null){tts.stop();tts.shutdown();}super.onDestroy();}
+    @Override protected void onDestroy(){worker.shutdownNow();if(feedbackTone!=null){feedbackTone.release();feedbackTone=null;}if(tts!=null){tts.stop();tts.shutdown();}super.onDestroy();}
     private void loadCatalog(){
         try { catalogOrder.addAll(catalog.load()); orderRoute(""); }
         catch(Exception e){android.util.Log.e("DeutschNivoNative","Catalog unavailable");}
@@ -134,7 +162,7 @@ public final class MainActivity extends Activity {
         go(1);
     }
     void rate(JSONObject card,ReviewScheduler.Rating rating){
-        String id=val(card,"id");ReviewScheduler.State old=reviews.get(id);boolean oldLearned=learned.contains(id);
+        String id=val(card,"id");if(id.equals(ratedId)||flipping)return;ReviewScheduler.State old=reviews.get(id);boolean oldLearned=learned.contains(id);
         ReviewScheduler.State state=ReviewScheduler.review(old,rating,System.currentTimeMillis());
         reviews.put(id,state);if(rating==ReviewScheduler.Rating.GOOD||rating==ReviewScheduler.Rating.EASY)learned.add(id);else if(rating==ReviewScheduler.Rating.AGAIN)learned.remove(id);
         if(!saveReviews()){
@@ -142,7 +170,8 @@ public final class MainActivity extends Activity {
             if(oldLearned)learned.add(id);else learned.remove(id);
             Toast.makeText(this,tr("İlerleme kaydedilemedi. Yeniden dene."),Toast.LENGTH_LONG).show();return;
         }
-        move(1);
+        recordPractice(id);ratedId=id;feedbackRating=rating;reward(rating);
+        renderAnswerDetails();updateDailyLabel();
     }
     boolean saveReviews(){
         JSONObject all=new JSONObject();
@@ -160,28 +189,28 @@ public final class MainActivity extends Activity {
     GradientDrawable shape(int color,int border,int radius){GradientDrawable x=new GradientDrawable();x.setColor(color);x.setCornerRadius(dp(radius));if(border!=0)x.setStroke(dp(1),border);return x;}
     TextView label(String t,int size,int color,boolean bold){TextView v=new TextView(this);v.setText(t);v.setTextSize(size);v.setTextColor(color);v.setIncludeFontPadding(true);if(bold)v.setTypeface(Typeface.DEFAULT,Typeface.BOLD);return v;}
     void add(LinearLayout parent,View view,int top){LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.topMargin=dp(top);parent.addView(view,p);}
-    Button action(String s,boolean primary,Runnable click){Button b=new Button(this);b.setText(s);b.setTextColor(primary?BG:WHITE);b.setTextSize(15);b.setAllCaps(false);b.setTypeface(Typeface.DEFAULT,Typeface.BOLD);b.setMinHeight(dp(48));b.setMinimumHeight(dp(48));b.setBackground(shape(primary?GOLD:PANEL,primary?0:EDGE,14));b.setPadding(dp(12),dp(10),dp(12),dp(10));b.setOnClickListener(v->click.run());return b;}
+    Button action(String s,boolean primary,Runnable click){Button b=new Button(this);b.setText(s);b.setTextColor(primary?INK:WHITE);b.setTextSize(15);b.setAllCaps(false);b.setTypeface(Typeface.DEFAULT,Typeface.BOLD);b.setMinHeight(dp(48));b.setMinimumHeight(dp(48));b.setBackground(shape(primary?BRAND:PANEL,primary?0:EDGE,14));b.setPadding(dp(12),dp(10),dp(12),dp(10));b.setOnClickListener(v->click.run());return b;}
     LinearLayout panel(){LinearLayout p=column();p.setPadding(dp(20),dp(18),dp(20),dp(18));p.setBackground(shape(PANEL,EDGE,22));add(content,p,14);return p;}
     void title(LinearLayout p,String text){add(p,label(text,14,MUTED,true),0);}
-    void go(int dest){page=dest;revealed=false;render();}
-    void render(){root.removeAllViews();root.setLayoutDirection(locale.rtl()?View.LAYOUT_DIRECTION_RTL:View.LAYOUT_DIRECTION_LTR);
+    void go(int dest){page=dest;revealed=false;clearFeedback();render();}
+    void render(){flipping=false;activeFace=null;answerDetails=null;dailyLabel=null;dailyBar=null;root.removeAllViews();applyTheme();root.setLayoutDirection(locale.rtl()?View.LAYOUT_DIRECTION_RTL:View.LAYOUT_DIRECTION_LTR);
         LinearLayout header=row();header.setPadding(dp(16),dp(8),dp(16),dp(10));
         ImageView logo=new ImageView(this);logo.setImageResource(R.drawable.header_symbol);logo.setScaleType(ImageView.ScaleType.FIT_CENTER);logo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);header.addView(logo,new LinearLayout.LayoutParams(dp(44),dp(48)));
         TextView name=label("DeutschNivo",18,WHITE,true);name.setSingleLine(true);name.setPaddingRelative(dp(8),0,dp(6),0);if(android.os.Build.VERSION.SDK_INT>=26)name.setAutoSizeTextTypeUniformWithConfiguration(12,22,1,android.util.TypedValue.COMPLEX_UNIT_SP);header.addView(name,new LinearLayout.LayoutParams(0,dp(48),1));
         name.setGravity(Gravity.CENTER_VERTICAL);
-        Button language=languageButton(true);header.addView(language,new LinearLayout.LayoutParams(dp(66),dp(48)));
-        if(setupStep<0){ImageButton account=new ImageButton(this);account.setImageResource(R.drawable.ic_account);account.setBackground(shape(PANEL,EDGE,14));account.setScaleType(ImageView.ScaleType.CENTER_INSIDE);account.setContentDescription(tr("Hesabım"));if(android.os.Build.VERSION.SDK_INT>=26)account.setTooltipText(tr("Hesabım"));account.setOnClickListener(v->go(5));LinearLayout.LayoutParams ap=new LinearLayout.LayoutParams(dp(48),dp(48));ap.setMarginStart(dp(6));header.addView(account,ap);}
+        Button language=languageButton(true);header.addView(language,new LinearLayout.LayoutParams(dp(60),dp(48)));
+        if(setupStep<0){Button theme=action(light?"☾":"☀",false,this::toggleTheme);theme.setTextSize(20);theme.setPadding(0,0,0,0);theme.setContentDescription(tr(light?"Koyu tema":"Açık tema"));header.addView(theme,new LinearLayout.LayoutParams(dp(44),dp(48)));ImageButton account=new ImageButton(this);account.setImageResource(R.drawable.ic_account);account.setColorFilter(WHITE);account.setBackground(shape(PANEL,EDGE,14));account.setScaleType(ImageView.ScaleType.CENTER_INSIDE);account.setContentDescription(tr("Hesabım"));if(android.os.Build.VERSION.SDK_INT>=26)account.setTooltipText(tr("Hesabım"));account.setOnClickListener(v->go(5));LinearLayout.LayoutParams ap=new LinearLayout.LayoutParams(dp(48),dp(48));ap.setMarginStart(dp(6));header.addView(account,ap);}
         root.addView(header,new LinearLayout.LayoutParams(-1,-2));
         scroll=new ScrollView(this);scroll.setFillViewport(true);content=column();content.setPadding(dp(16),dp(4),dp(16),dp(22));scroll.addView(content);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
         if(setupStep>=0){onboarding();return;}
         switch(page){case 0:plan();break;case 1:study();break;case 2:vocabulary();break;case 3:progress();break;case 4:coach();break;case 5:account();break;}
-        nav=row();nav.setPadding(dp(4),dp(7),dp(4),dp(7));nav.setBackgroundColor(BG);for(int i=0;i<tabs.length;i++){final int target=i;TextView v=label(tr(tabs[i]),13,i==page?BG:MUTED,true);v.setGravity(Gravity.CENTER);v.setMinHeight(dp(48));v.setBackground(shape(i==page?GOLD:BG,0,12));v.setContentDescription(tr(tabs[i])+(i==page?", "+tr("seçili"):""));v.setClickable(true);v.setFocusable(true);v.setOnClickListener(w->go(target));nav.addView(v,new LinearLayout.LayoutParams(0,dp(48),1));}root.addView(nav);
+        nav=row();nav.setPadding(dp(4),dp(7),dp(4),dp(7));nav.setBackgroundColor(BG);for(int i=0;i<tabs.length;i++){final int target=i;TextView v=label(tr(tabs[i]),13,i==page?INK:MUTED,true);v.setGravity(Gravity.CENTER);v.setMinHeight(dp(48));v.setBackground(shape(i==page?BRAND:BG,0,12));v.setContentDescription(tr(tabs[i])+(i==page?", "+tr("seçili"):""));v.setClickable(true);v.setFocusable(true);v.setOnClickListener(w->go(target));nav.addView(v,new LinearLayout.LayoutParams(0,dp(48),1));}root.addView(nav);
     }
     Button languageButton(boolean compact){
         String caption=compact?locale.language.toUpperCase(Locale.ROOT):"Language · "+NativeLocale.name(locale.language);
         Button b=action(caption,false,this::languageDialog);
         b.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_globe,0,0,0);
-        b.setCompoundDrawablePadding(dp(compact?4:8));b.setTextSize(compact?12:15);
+        b.setCompoundDrawableTintList(ColorStateList.valueOf(WHITE));b.setCompoundDrawablePadding(dp(compact?4:8));b.setTextSize(compact?12:15);
         b.setPadding(dp(compact?8:12),dp(8),dp(compact?8:12),dp(8));
         b.setContentDescription("Language · "+NativeLocale.name(locale.language));
         if(android.os.Build.VERSION.SDK_INT>=26)b.setTooltipText("Language · "+tr("Arayüz dili"));
@@ -190,7 +219,7 @@ public final class MainActivity extends Activity {
     void languageDialog(){
         String[] choices=new String[NativeLocale.CODES.length];int selected=0;
         for(int i=0;i<choices.length;i++){choices[i]=NativeLocale.FLAGS[i]+"  "+NativeLocale.NAMES[i];if(NativeLocale.CODES[i].equals(locale.language))selected=i;}
-        new AlertDialog.Builder(this).setTitle("Language · Sprache · "+tr("Arayüz dili")).setSingleChoiceItems(choices,selected,(d,which)->{
+        dialog().setTitle("Language · Sprache · "+tr("Arayüz dili")).setSingleChoiceItems(choices,selected,(d,which)->{
             locale.set(NativeLocale.CODES[which]);search="";revealed=false;
             if(setupStep<0)prefs.edit().putString("app_language",locale.language).apply();
             d.dismiss();render();
@@ -225,7 +254,7 @@ public final class MainActivity extends Activity {
     void chooseValue(boolean forLevel){
         String[] values=forLevel?levelValues:goalValues;String[] labels=new String[values.length];int current=0;
         for(int i=0;i<values.length;i++){labels[i]=forLevel?(values[i].equals("unknown")?tr("Henüz bilmiyorum"):values[i]):goalName(values[i]);if(values[i].equals(forLevel?level:goal))current=i;}
-        new AlertDialog.Builder(this).setTitle(tr(forLevel?"Almanca seviyen":"Hedefin")).setSingleChoiceItems(labels,current,(d,i)->{if(forLevel)level=values[i];else goal=values[i];d.dismiss();render();}).setNegativeButton(tr("İptal"),null).show();
+        dialog().setTitle(tr(forLevel?"Almanca seviyen":"Hedefin")).setSingleChoiceItems(labels,current,(d,i)->{if(forLevel)level=values[i];else goal=values[i];d.dismiss();render();}).setNegativeButton(tr("İptal"),null).show();
     }
     void finishProfile(){
         if(!prefs.edit().putString("app_language",locale.language).putString("profile_level",level).putString("profile_goal",goal).putBoolean("onboarding_v1_done",true).commit()){Toast.makeText(this,tr("Profil kaydedilemedi."),Toast.LENGTH_LONG).show();return;}
@@ -240,65 +269,110 @@ public final class MainActivity extends Activity {
         titleField(q,tr("Almanca seviyen"));add(q,label(levelName(),24,WHITE,true),5);
         titleField(q,tr("Hedefin"));add(q,label(goalName(goal),18,WHITE,false),5);
         add(q,action(tr("Profilini düzenle"),true,()->{editingProfile=true;setupStep=1;render();}),16);
+        LinearLayout settings=panel();title(settings,tr("Ayarlar"));
+        setting(settings,"Animasyonlar",motion,"aurora_motion",v->motion=v);
+        setting(settings,"Titreşim",haptics,"aurora_haptics",v->haptics=v);
+        setting(settings,"Ses efektleri",soundEffects,"aurora_sound",v->soundEffects=v);
     }
+    interface Toggle {void changed(boolean value);}
+    void setting(LinearLayout p,String key,boolean checked,String pref,Toggle toggle){Switch sw=new Switch(this);sw.setText(tr(key));sw.setTextColor(WHITE);sw.setTextSize(16);sw.setMinHeight(dp(48));sw.setChecked(checked);sw.setOnCheckedChangeListener((v,on)->{toggle.changed(on);prefs.edit().putBoolean(pref,on).apply();});add(p,sw,8);}
+    TextView dailyLabel;ProgressBar dailyBar;
+    void daily(LinearLayout parent){syncDay();LinearLayout line=row();TextView heading=label(tr("Bugünkü çalışma"),12,MUTED,true);line.addView(heading,new LinearLayout.LayoutParams(0,-2,1));dailyLabel=label("",13,WHITE,true);line.addView(dailyLabel);add(parent,line,0);dailyBar=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);dailyBar.setMax(DAILY_GOAL);dailyBar.setProgressTintList(ColorStateList.valueOf(light?0xff237b59:MINT));add(parent,dailyBar,5);updateDailyLabel();}
+    void updateDailyLabel(){syncDay();if(dailyLabel!=null)dailyLabel.setText(todayCards.size()+" / "+DAILY_GOAL);if(dailyBar!=null)dailyBar.setProgress(Math.min(DAILY_GOAL,todayCards.size()));}
+    void practiceSummary(LinearLayout p){daily(p);add(p,label(tr("Çalışma serisi")+" · "+streak()+" "+tr("gün"),18,WHITE,true),12);add(p,label(tr("Kilometre taşı")+" · "+countLearned()+" / "+Math.min(cards.size(),((countLearned()/100)+1)*100),15,MUTED,false),8);}
     void plan(){LinearLayout p=panel();title(p,tr("Hoş geldin"));add(p,label(tr("Almanca yolculuğun"),32,WHITE,true),12);add(p,label(testdafRoute()?"TestDaF · B2 / C1":tr("B1 - C2 · Kelime çalışması"),17,MUTED,false),8);add(p,label(levelName(),36,GOLD,true),14);add(p,label(goalName(goal),16,WHITE,false),5);
         LinearLayout c=panel();title(c,tr("Kartlar"));add(c,label(cards.size()+" "+tr("ortak kart")+" · "+tr("yerel katalog"),23,WHITE,true),9);add(c,label(tr(catalogStatus)+" "+tr("İlerleme bu cihazda saklanır."),15,MUTED,false),8);add(c,action(tr("Devam et"),true,()->go(1)),14);
         Button refresh=action(tr(refreshing?"Güncelleniyor…":"Ortak kataloğu güncelle"),false,this::refreshCatalog);refresh.setEnabled(!refreshing);add(c,refresh,8);
-        LinearLayout d=panel();title(d,tr("BUGÜNKÜ PLAN"));if(testdafRoute())add(d,label("TestDaF · B2 / C1",14,GOLD,true),5);add(d,label(tr("Kelime tekrarı"),24,WHITE,true),10);add(d,label(counts(),16,MUTED,false),8);add(d,action(tr("Başla"),true,this::startReview),14);
+        LinearLayout d=panel();title(d,tr("BUGÜNKÜ PLAN"));if(testdafRoute())add(d,label("TestDaF · B2 / C1",14,GOLD,true),5);add(d,label(tr("Kelime tekrarı"),24,WHITE,true),10);add(d,label(counts(),16,MUTED,false),8);add(d,action(tr("Başla"),true,this::startReview),14);LinearLayout motivation=panel();practiceSummary(motivation);
     }
     String counts(){return dueCount()+" "+tr("Tekrar gerekli")+" · "+newCount()+" "+tr("Yeni");}
     String val(JSONObject o,String k){return o.optString(k,"");}
-    void study(){if(cards.isEmpty()){add(content,label(tr("Yerel kelime kataloğu yüklenemedi."),20,WHITE,true),20);return;}JSONObject card=cards.get(cursor);LinearLayout p=panel();title(p,tr("Kart")+" "+(cursor+1)+" / "+cards.size());if(testdafRoute())add(p,label("TestDaF · B2 / C1",13,GOLD,true),4);
-        SwipeCardSurface surface=new SwipeCardSurface(this,this::cardSwipe,()->showAnswer(!revealed));
-        surface.setPadding(dp(12),dp(13),dp(12),dp(13));surface.setMinimumHeight(dp(132));
-        surface.setGravity(Gravity.CENTER_VERTICAL);surface.setBackground(shape(BG,EDGE,16));
-        surface.setContentDescription(tr("Kart")+" "+(cursor+1)+" / "+cards.size()+", "+val(card,"word")+", "+tr(revealed?"Cevabı gizle":"Cevabı göster"));
-        surface.setId(R.id.swipe_card_surface);
-        add(surface,label(val(card,"word"),30,WHITE,true),0);
-        if(!val(card,"category").isEmpty())add(surface,label(tr(val(card,"category")),13,MUTED,false),6);
-        add(surface,label((revealed?"↓  ":"↑  ")+tr(revealed?"Cevabı gizle":"Cevabı göster"),13,GOLD,true),12);
-        add(p,surface,10);
-        LinearLayout guide=column();guide.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-        gestureRow(guide,"←","Sonraki kart","→","Önceki kart");
-        gestureRow(guide,"↑","Cevabı göster","↓","Cevabı gizle");
-        add(p,guide,8);
-        add(p,action(tr("Almanca seslendir"),false,()->speak(val(card,"word"))),12);
-        if(revealed){detail(p,tr("Anlam")+" · "+NativeLocale.name(locale.language),locale.meaning(card));if(!locale.translated(card))add(p,label(tr("Bu kartın çevirisi hazırlanıyor. Almanca açıklamayı kullanabilirsin."),14,MUTED,false),8);if(!locale.language.equals("de"))detail(p,tr("Almanca açıklama"),val(card,"explanation"));detail(p,tr("Eş / yakın anlamlılar"),locale.synonyms(card));detail(p,tr("Kolokasyon"),val(card,"coll"));detail(p,tr("Örnek"),locale.example(card));}else add(p,label(tr("Önce anlamı hatırlamayı dene."),16,MUTED,false),15);
-        add(p,action(tr(revealed?"Cevabı gizle":"Cevabı göster"),true,()->showAnswer(!revealed)),18);
-        if(revealed){
-            detail(p,tr("Tekrarını değerlendir"),tr("Şimdi kendini değerlendir. Bu seçim bir sonraki FSRS tekrar tarihini belirler."));
-            LinearLayout first=row(),second=row();
-            addChoice(first,action(tr("Tekrar"),false,()->rate(card,ReviewScheduler.Rating.AGAIN)),false);
-            addChoice(first,action(tr("Zor"),false,()->rate(card,ReviewScheduler.Rating.HARD)),true);
-            addChoice(second,action(tr("İyi"),true,()->rate(card,ReviewScheduler.Rating.GOOD)),false);
-            addChoice(second,action(tr("Kolay"),false,()->rate(card,ReviewScheduler.Rating.EASY)),true);
-            add(p,first,10);add(p,second,8);
+    void study(){
+        if(cards.isEmpty()){add(content,label(tr("Yerel kelime kataloğu yüklenemedi."),20,WHITE,true),20);return;}
+        activeCard=cards.get(cursor);faceColors=AuroraPalette.colors(val(activeCard,"category"));
+        content.setPadding(dp(20),dp(6),dp(20),dp(24));daily(content);
+        LinearLayout meta=row();meta.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        LinearLayout info=column();add(info,label(tr("Kart")+" "+(cursor+1)+" / "+cards.size(),12,MUTED,true),0);
+        if(testdafRoute())add(info,label("TestDaF · B2 / C1",13,light?0xff3d5982:faceColors[2],true),4);
+        add(info,label(tr(val(activeCard,"category")),12,MUTED,false),3);
+        meta.addView(info,new LinearLayout.LayoutParams(0,-2,1));
+        LinearLayout guide=column();guide.setGravity(Gravity.END);
+        add(guide,label("← "+tr("Sonraki kart")+"   → "+tr("Önceki kart"),10,MUTED,false),0);
+        add(guide,label("↑ "+tr("Cevabı göster")+"   ↓ "+tr("Cevabı gizle"),10,MUTED,false),0);
+        meta.addView(guide,new LinearLayout.LayoutParams(-2,-2));add(content,meta,16);
+        FrameLayout stack=new FrameLayout(this);stack.setClipChildren(false);stack.setClipToPadding(false);stack.setPadding(dp(3),0,dp(3),dp(12));
+        for(int i=0;i<2;i++){View layer=new View(this);layer.setBackground(shape(faceColors[0],faceColors[2],22));layer.setAlpha(i==0?.42f:.68f);FrameLayout.LayoutParams lp=new FrameLayout.LayoutParams(-1,-1);lp.setMargins(dp(i==0?10:5),dp(i==0?10:5),dp(i==0?10:5),0);stack.addView(layer,lp);layer.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);}
+        activeFace=new SwipeCardSurface(this,this::cardSwipe,()->showAnswer(!revealed));
+        activeFace.setId(R.id.swipe_card_surface);activeFace.setPadding(dp(22),dp(18),dp(22),dp(18));activeFace.setMinimumHeight(dp(248));activeFace.setGravity(Gravity.CENTER);activeFace.setCameraDistance(dp(8000));activeFace.setElevation(dp(4));activeFace.setLayoutDirection(View.LAYOUT_DIRECTION_LOCALE);
+        FrameLayout.LayoutParams fp=new FrameLayout.LayoutParams(-1,-2);fp.bottomMargin=dp(12);stack.addView(activeFace,fp);add(content,stack,16);renderFace();
+        LinearLayout controls=row();controls.setGravity(Gravity.CENTER);controls.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        compactControl(controls,"‹",tr("Önceki kart"),()->move(-1));compactControl(controls,"♫",tr("Almanca seslendir"),()->speak(val(activeCard,"word")));compactControl(controls,"›",tr("Sonraki kart"),()->move(1));add(content,controls,12);
+        answerDetails=column();add(content,answerDetails,12);renderAnswerDetails();
+    }
+    void compactControl(LinearLayout p,String symbol,String desc,Runnable run){
+        Button b=action(symbol,false,run);b.setTextSize(24);b.setContentDescription(desc);b.setPadding(0,0,0,0);
+        if(symbol.equals("♫")){b.setText("");b.setCompoundDrawablesWithIntrinsicBounds(0,0,0,0);b.setBackground(shape(PANEL,EDGE,28));android.graphics.drawable.Drawable icon=getDrawable(R.drawable.ic_speaker);if(icon!=null){icon=icon.mutate();icon.setTint(WHITE);icon.setBounds(0,0,dp(24),dp(24));b.setCompoundDrawables(null,icon,null,null);b.setPadding(dp(12),dp(11),dp(12),0);}}
+        if(android.os.Build.VERSION.SDK_INT>=26)b.setTooltipText(desc);
+        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(52),dp(48));lp.leftMargin=dp(8);lp.rightMargin=dp(8);p.addView(b,lp);
+    }
+    void renderFace(){
+        if(activeFace==null||activeCard==null)return;SwipeCardSurface v=activeFace;v.removeAllViews();
+        int ink=revealed?INK:0xfff8fafc;int sub=revealed?0xff3d4d62:0xffe1eaf5;
+        v.setBackground(shape(revealed?faceColors[1]:faceColors[0],revealed?faceColors[1]:faceColors[2],22));
+        TextView tag=label(revealed?(locale.translated(activeCard)?locale.language.toUpperCase(Locale.ROOT)+" · "+NativeLocale.name(locale.language):"DE · Deutsch"):"DE · Deutsch",11,sub,true);tag.setGravity(Gravity.START);add(v,tag,0);
+        TextView word=label(revealed?locale.meaning(activeCard):val(activeCard,"word"),30,ink,true);word.setGravity(Gravity.CENTER);word.setMinHeight(dp(120));word.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);add(v,word,8);
+        if(revealed){TextView original=label(val(activeCard,"word"),14,sub,false);original.setGravity(Gravity.CENTER);add(v,original,2);}
+        TextView tip=label("↻ "+tr("Çevirmek için dokun"),12,sub,false);tip.setGravity(Gravity.CENTER);add(v,tip,14);
+        v.setContentDescription(tr("Kart")+" "+(cursor+1)+" / "+cards.size()+", "+val(activeCard,"word")+", "+tr(revealed?"Cevabı gizle":"Cevabı göster"));
+    }
+    void renderAnswerDetails(){
+        if(answerDetails==null||activeCard==null)return;LinearLayout p=answerDetails;p.removeAllViews();p.setVisibility(revealed?View.VISIBLE:View.GONE);if(!revealed)return;
+        JSONObject card=activeCard;
+        detail(p,tr("Anlam")+" · "+(locale.translated(card)?NativeLocale.name(locale.language):"Deutsch"),locale.meaning(card));
+        if(!locale.translated(card))add(p,label(tr("Bu kartın çevirisi hazırlanıyor. Almanca açıklamayı kullanabilirsin."),14,MUTED,false),8);
+        if(!locale.language.equals("de"))detail(p,tr("Almanca açıklama"),val(card,"explanation"));
+        detail(p,tr("Eş / yakın anlamlılar"),locale.synonyms(card));detail(p,tr("Kolokasyon"),val(card,"coll"));
+        examples(p,locale.example(card));
+        detail(p,tr("Tekrarını değerlendir"),tr("Şimdi kendini değerlendir. Bu seçim bir sonraki FSRS tekrar tarihini belirler."));
+        LinearLayout first=row(),second=row();
+        boolean rated=val(card,"id").equals(ratedId);
+        ratingButton(first,"↻", "Tekrar",ReviewScheduler.Rating.AGAIN,0xfff4b899,card,rated,false);
+        ratingButton(first,"≈","Zor",ReviewScheduler.Rating.HARD,0xfff9dc88,card,rated,true);
+        ratingButton(second,"✓","İyi",ReviewScheduler.Rating.GOOD,MINT,card,rated,false);
+        ratingButton(second,"✧","Kolay",ReviewScheduler.Rating.EASY,0xffa9c9ff,card,rated,true);
+        add(p,first,10);add(p,second,8);
+        if(rated&&feedbackRating!=null){
+            boolean good=feedbackRating==ReviewScheduler.Rating.GOOD||feedbackRating==ReviewScheduler.Rating.EASY;
+            String message=feedbackRating==ReviewScheduler.Rating.AGAIN?"Bir daha deneyelim.":feedbackRating==ReviewScheduler.Rating.HARD?"İlerliyorsun!":feedbackRating==ReviewScheduler.Rating.GOOD?"İyi hatırladın!":"Harika hatırladın!";
+            LinearLayout feedback=column();feedback.setPadding(dp(14),dp(12),dp(14),dp(12));feedback.setBackground(shape(PANEL,EDGE,16));
+            add(feedback,label((good?"✓  ":"↻  ")+tr(message),18,light?(good?0xff24684d:0xff805600):(good?MINT:0xfff4b899),true),0);
+            add(feedback,label(tr("Şimdi kendini değerlendir. Bu seçim bir sonraki FSRS tekrar tarihini belirler."),13,MUTED,false),6);
+            add(feedback,action(tr("Sonraki kart"),true,()->move(1)),12);add(p,feedback,12);
+            if(animate()){feedback.setAlpha(.5f);feedback.setScaleX(.98f);feedback.setScaleY(.98f);feedback.animate().alpha(1).scaleX(1).scaleY(1).setDuration(280).start();}
         }
-        LinearLayout controls=row();Button prev=action(tr("Önceki kart"),false,()->move(-1)), next=action(tr("Sonraki kart"),false,()->move(1));controls.addView(prev,new LinearLayout.LayoutParams(0,-2,1));LinearLayout.LayoutParams np=new LinearLayout.LayoutParams(0,-2,1);np.leftMargin=dp(8);controls.addView(next,np);add(content,controls,12);
     }
-    void gestureRow(LinearLayout parent,String left,String leftKey,String right,String rightKey){
-        LinearLayout line=row();line.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-        TextView a=label(left+"  "+tr(leftKey),12,MUTED,false),b=label(right+"  "+tr(rightKey),12,MUTED,false);
-        a.setGravity(Gravity.CENTER);b.setGravity(Gravity.CENTER);a.setPadding(dp(2),dp(3),dp(2),dp(3));b.setPadding(dp(2),dp(3),dp(2),dp(3));
-        line.addView(a,new LinearLayout.LayoutParams(0,-2,1));line.addView(b,new LinearLayout.LayoutParams(0,-2,1));add(parent,line,0);
+    void examples(LinearLayout p,String text){
+        if(text.trim().isEmpty())return;add(p,label(tr("Örnek"),13,GOLD,true),16);
+        for(String line:text.split("\\n+")){String trimmed=line.trim();if(trimmed.isEmpty())continue;int split=trimmed.indexOf(" = ");if(split<0){add(p,label(trimmed,16,WHITE,false),7);}else{add(p,label(trimmed.substring(0,split),16,WHITE,false),8);TextView translation=label(trimmed.substring(split+3),14,MUTED,false);translation.setTypeface(Typeface.DEFAULT,Typeface.ITALIC);add(p,translation,3);}}
     }
-    void showAnswer(boolean show){if(revealed!=show){revealed=show;render();}}
-    void cardSwipe(CardGesture.Direction direction){
-        switch(direction){
-            case LEFT: move(1);break;
-            case RIGHT: move(-1);break;
-            case UP: showAnswer(true);break;
-            case DOWN: showAnswer(false);break;
-            default: break;
-        }
+    void ratingButton(LinearLayout r,String icon,String key,ReviewScheduler.Rating rating,int color,JSONObject card,boolean rated,boolean gap){Button b=action(tr(key),false,()->rate(card,rating));b.setText(icon+"  "+tr(key));b.setContentDescription(tr(key));b.setTextColor(INK);b.setBackground(shape(color,0,12));b.setEnabled(!rated);b.setAlpha(rated?.55f:1f);addChoice(r,b,gap);}
+    void showAnswer(boolean show){
+        if(revealed==show||flipping||activeFace==null)return;SwipeCardSurface v=activeFace;
+        if(!animate()){revealed=show;renderFace();renderAnswerDetails();return;}
+        flipping=true;v.animate().rotationY(show?90f:-90f).setDuration(235).withEndAction(()->{
+            if(activeFace!=v||!v.isAttachedToWindow())return;
+            revealed=show;renderFace();renderAnswerDetails();v.setRotationY(show?-90f:90f);
+            v.animate().rotationY(0).setDuration(235).withEndAction(()->{if(activeFace==v)flipping=false;}).start();
+        }).start();
     }
+    void cardSwipe(CardGesture.Direction direction){if(flipping)return;switch(direction){case LEFT:move(1);break;case RIGHT:move(-1);break;case UP:showAnswer(true);break;case DOWN:showAnswer(false);break;default:break;}}
     void addChoice(LinearLayout row,Button button,boolean gap){LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);if(gap)lp.leftMargin=dp(8);row.addView(button,lp);}
     void detail(LinearLayout p,String heading,String value){if(value.trim().isEmpty())return;add(p,label(heading,13,GOLD,true),16);add(p,label(value,17,WHITE,false),4);}
-    void move(int delta){cursor=(cursor+delta+cards.size())%cards.size();revealed=false;save();render();}
+    void move(int delta){if(cards.isEmpty()||flipping)return;clearFeedback();cursor=(cursor+delta+cards.size())%cards.size();revealed=false;save();render();}
     void save(){prefs.edit().putInt("cursor",cursor).putString("cursor_id",cards.isEmpty()?"":val(cards.get(cursor),"id")).apply();}
     void speak(String word){if(ttsReady)tts.speak(word,TextToSpeech.QUEUE_FLUSH,null,"deutsch-nivo-word");else Toast.makeText(this,tr("Almanca ses desteği bulunamadı."),Toast.LENGTH_SHORT).show();}
     void vocabulary(){add(content,label(tr("Kelime bankası"),27,WHITE,true),10);EditText input=new EditText(this);input.setSingleLine(true);input.setHint(tr("Kelime ara"));input.setHintTextColor(MUTED);input.setTextColor(WHITE);input.setBackground(shape(PANEL,EDGE,12));input.setPadding(dp(14),dp(10),dp(14),dp(10));input.setText(search);add(content,input,12);LinearLayout list=column();add(content,list,6);filter(list);input.addTextChangedListener(new TextWatcher(){public void beforeTextChanged(CharSequence s,int a,int c,int d){}public void onTextChanged(CharSequence s,int a,int b,int c){search=s.toString();filter(list);}public void afterTextChanged(Editable s){}});}
     void filter(LinearLayout list){list.removeAllViews();String q=search.toLowerCase(Locale.ROOT).trim();int matches=0;for(int i=0;i<cards.size();i++){JSONObject x=cards.get(i);if(!(val(x,"word")+" "+locale.meaning(x)).toLowerCase(Locale.ROOT).contains(q))continue;matches++;if(matches>80)continue;final int pos=i;Button b=action(val(x,"word")+" · "+locale.meaning(x),false,()->{cursor=pos;save();go(1);});b.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);add(list,b,7);}add(list,label(matches>80?tr("İlk 80 sonuç gösteriliyor. Arama ile daralt."):matches+" "+tr("sonuç"),14,MUTED,false),12);}
-    void progress(){LinearLayout p=panel();title(p,tr("Yerel ilerleme"));add(p,label(countLearned()+" / "+cards.size(),38,GOLD,true),12);ProgressBar bar=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);bar.setMax(Math.max(1,cards.size()));bar.setProgress(countLearned());bar.setProgressTintList(ColorStateList.valueOf(GOLD));add(p,bar,12);add(p,label(counts(),16,WHITE,true),10);add(p,label(tr("Bu cihazdaki önizleme ilerlemesi. Canlı kullanıcı hesabına aktarılmaz."),16,MUTED,false),10);add(p,action(tr("Önizleme ilerlemesini sıfırla"),false,()->new AlertDialog.Builder(this).setTitle(tr("Yerel önizlemeyi sıfırla?")).setMessage(tr("Canlı hesabınız etkilenmez.")).setNegativeButton(tr("İptal"),null).setPositiveButton(tr("Sıfırla"),(d,w)->{learned.clear();reviews.clear();cursor=0;saveReviews();save();render();}).show()),16);}
+    void progress(){LinearLayout p=panel();title(p,tr("Yerel ilerleme"));add(p,label(countLearned()+" / "+cards.size(),38,GOLD,true),12);ProgressBar bar=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);bar.setMax(Math.max(1,cards.size()));bar.setProgress(countLearned());bar.setProgressTintList(ColorStateList.valueOf(GOLD));add(p,bar,12);add(p,label(counts(),16,WHITE,true),10);add(p,label(tr("Bu cihazdaki önizleme ilerlemesi. Canlı kullanıcı hesabına aktarılmaz."),16,MUTED,false),10);add(p,action(tr("Önizleme ilerlemesini sıfırla"),false,()->dialog().setTitle(tr("Yerel önizlemeyi sıfırla?")).setMessage(tr("Canlı hesabınız etkilenmez.")).setNegativeButton(tr("İptal"),null).setPositiveButton(tr("Sıfırla"),(d,w)->{learned.clear();reviews.clear();practiceDays.clear();todayCards.clear();practiceDate="";clearFeedback();prefs.edit().remove("aurora_day").remove("aurora_days").remove("aurora_today_cards").apply();cursor=0;saveReviews();save();render();}).show()),16);LinearLayout m=panel();practiceSummary(m);}
     void coach(){LinearLayout p=panel();title(p,tr("Koç"));add(p,label(tr("Günlük kelime tekrarı"),25,WHITE,true),12);add(p,label(tr("Her kelimenin anlamını hatırla, örneği sesli oku ve eş anlamlıları kullanarak kendi cümleni kur."),17,WHITE,false),10);add(p,label(tr("AI koç, sınav modülleri ve kullanıcı hesapları bu yerel önizlemede henüz bağlantılı değil."),15,MUTED,false),12);add(p,action(tr("Kart çalışmasına geç"),true,()->go(1)),15);}
 }

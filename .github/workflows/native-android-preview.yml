@@ -35,6 +35,8 @@ jobs:
           java -ea -cp /tmp/review-scheduler-tests com.bilgepanter.deutschnivo.preview.ReviewSchedulerTest
           javac -d /tmp/review-scheduler-tests native-android-preview/app/src/main/java/com/bilgepanter/deutschnivo/preview/{CardGesture,StudyRoute}.java native-android-preview/ci/tests/CardGestureTest.java
           java -ea -cp /tmp/review-scheduler-tests com.bilgepanter.deutschnivo.preview.CardGestureTest
+          javac -d /tmp/review-scheduler-tests native-android-preview/app/src/main/java/com/bilgepanter/deutschnivo/preview/AuroraPalette.java native-android-preview/ci/tests/AuroraPaletteTest.java
+          java -ea -cp /tmp/review-scheduler-tests com.bilgepanter.deutschnivo.preview.AuroraPaletteTest
       - name: Build and lint native debug preview
         run: gradle -p native-android-preview :app:assembleDebug :app:lintDebug
       - name: Validate packaged manifest
