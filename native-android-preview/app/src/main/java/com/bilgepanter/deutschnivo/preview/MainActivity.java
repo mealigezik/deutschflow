@@ -24,6 +24,7 @@ import java.util.*;
 public final class MainActivity extends Activity {
     static final int BG=0xff131312, PANEL=0xff252b25, EDGE=0xff494e46, GOLD=0xfff9bb19, WHITE=0xfffafaf4, MUTED=0xffb6b9b1;
     final ArrayList<JSONObject> cards = new ArrayList<>();
+    final ArrayList<JSONObject> catalogOrder = new ArrayList<>();
     final HashSet<String> learned = new HashSet<>();
     final HashMap<String,ReviewScheduler.State> reviews = new HashMap<>();
     final java.util.concurrent.ExecutorService worker=java.util.concurrent.Executors.newSingleThreadExecutor();
@@ -34,7 +35,7 @@ public final class MainActivity extends Activity {
     NativeLocale locale;
     int setupStep=-1;
     boolean editingProfile=false;
-    String level="unknown", goal="general";
+    String level="unknown", goal="TestDaF";
     final String[] levelValues={"unknown","A1","A2","B1","B2","C1","C2"};
     final String[] goalValues={"general","career","university","exam","TestDaF","telc","DSH","Goethe","ÖSD"};
     String tr(String key){return locale.t(key);}
@@ -55,7 +56,7 @@ public final class MainActivity extends Activity {
         locale=new NativeLocale(this);
         locale.set(prefs.getString("app_language","en"));
         level=prefs.getString("profile_level","unknown");if(!Arrays.asList(levelValues).contains(level))level="unknown";
-        goal=prefs.getString("profile_goal","general");if(!Arrays.asList(goalValues).contains(goal))goal="general";
+        goal=prefs.getString("profile_goal","TestDaF");if(!Arrays.asList(goalValues).contains(goal))goal="general";
         setupStep=prefs.getBoolean("onboarding_v1_done",false)?-1:0;
         learned.addAll(prefs.getStringSet("learned", Collections.emptySet()));
         loadReviews();
@@ -78,8 +79,14 @@ public final class MainActivity extends Activity {
     @Override protected void onSaveInstanceState(Bundle out){super.onSaveInstanceState(out);out.putInt("page",page);out.putString("search",search);out.putBoolean("revealed",revealed);out.putInt("setupStep",setupStep);out.putBoolean("editingProfile",editingProfile);out.putString("language",locale.language);out.putString("level",level);out.putString("goal",goal);}
     @Override protected void onDestroy(){worker.shutdownNow();if(tts!=null){tts.stop();tts.shutdown();}super.onDestroy();}
     private void loadCatalog(){
-        try { cards.addAll(catalog.load()); }
+        try { catalogOrder.addAll(catalog.load()); orderRoute(""); }
         catch(Exception e){android.util.Log.e("DeutschNivoNative","Catalog unavailable");}
+    }
+    boolean testdafRoute(){return goal.equals("TestDaF");}
+    void orderRoute(String currentId){
+        cards.clear();cards.addAll(catalogOrder);
+        if(testdafRoute())cards.sort(Comparator.comparingInt(c->StudyRoute.priority(val(c,"category"))));
+        cursor=0;restoreCard(currentId);
     }
     void restoreCard(String id){for(int i=0;i<cards.size();i++)if(id.equals(val(cards.get(i),"id"))){cursor=i;return;}}
     void refreshCatalog(){
@@ -91,7 +98,7 @@ public final class MainActivity extends Activity {
                 runOnUiThread(()->{
                     if(isFinishing()||isDestroyed())return;
                     String current=cards.isEmpty()?"":val(cards.get(cursor),"id");
-                    cards.clear();cards.addAll(updated);cursor=Math.min(cursor,cards.size()-1);restoreCard(current);
+                    catalogOrder.clear();catalogOrder.addAll(updated);orderRoute(current);
                     refreshing=false;catalogStatus="Ortak katalog güncellendi";revealed=false;save();render();
                 });
             }catch(Exception e){
@@ -205,7 +212,7 @@ public final class MainActivity extends Activity {
             titleField(p,tr("Hedefin"));
             add(p,action(goalName(goal),false,()->chooseValue(false)),8);
             add(p,action(tr(editingProfile?"Kaydet":"Devam et"),true,()->{if(editingProfile)finishProfile();else{setupStep=2;render();}}),18);
-            add(p,action(tr("Geri"),false,()->{if(editingProfile){setupStep=-1;editingProfile=false;level=prefs.getString("profile_level","unknown");goal=prefs.getString("profile_goal","general");render();}else{setupStep=0;render();}}),8);
+            add(p,action(tr("Geri"),false,()->{if(editingProfile){setupStep=-1;editingProfile=false;level=prefs.getString("profile_level","unknown");goal=prefs.getString("profile_goal","TestDaF");render();}else{setupStep=0;render();}}),8);
         }else{
             add(p,label(tr("Hesabım"),28,WHITE,true),10);add(p,label(tr("Misafir / yerel profil"),20,GOLD,true),12);
             add(p,label(tr("Google hesabı bağlı değil"),16,WHITE,true),12);
@@ -222,7 +229,7 @@ public final class MainActivity extends Activity {
     }
     void finishProfile(){
         if(!prefs.edit().putString("app_language",locale.language).putString("profile_level",level).putString("profile_goal",goal).putBoolean("onboarding_v1_done",true).commit()){Toast.makeText(this,tr("Profil kaydedilemedi."),Toast.LENGTH_LONG).show();return;}
-        setupStep=-1;page=editingProfile?5:0;editingProfile=false;render();
+        String current=editingProfile&&!cards.isEmpty()?val(cards.get(cursor),"id"):"";orderRoute(current);save();setupStep=-1;page=editingProfile?5:0;editingProfile=false;render();
     }
     void account(){
         LinearLayout p=panel();title(p,tr("Hesabım"));add(p,label(tr("Misafir / yerel profil"),24,WHITE,true),12);
@@ -234,16 +241,30 @@ public final class MainActivity extends Activity {
         titleField(q,tr("Hedefin"));add(q,label(goalName(goal),18,WHITE,false),5);
         add(q,action(tr("Profilini düzenle"),true,()->{editingProfile=true;setupStep=1;render();}),16);
     }
-    void plan(){LinearLayout p=panel();title(p,tr("Hoş geldin"));add(p,label(tr("Almanca yolculuğun"),32,WHITE,true),12);add(p,label(tr("B1 - C2 · Kelime çalışması"),17,MUTED,false),8);add(p,label(levelName(),36,GOLD,true),14);add(p,label(goalName(goal),16,WHITE,false),5);
+    void plan(){LinearLayout p=panel();title(p,tr("Hoş geldin"));add(p,label(tr("Almanca yolculuğun"),32,WHITE,true),12);add(p,label(testdafRoute()?"TestDaF · B2 / C1":tr("B1 - C2 · Kelime çalışması"),17,MUTED,false),8);add(p,label(levelName(),36,GOLD,true),14);add(p,label(goalName(goal),16,WHITE,false),5);
         LinearLayout c=panel();title(c,tr("Kartlar"));add(c,label(cards.size()+" "+tr("ortak kart")+" · "+tr("yerel katalog"),23,WHITE,true),9);add(c,label(tr(catalogStatus)+" "+tr("İlerleme bu cihazda saklanır."),15,MUTED,false),8);add(c,action(tr("Devam et"),true,()->go(1)),14);
         Button refresh=action(tr(refreshing?"Güncelleniyor…":"Ortak kataloğu güncelle"),false,this::refreshCatalog);refresh.setEnabled(!refreshing);add(c,refresh,8);
-        LinearLayout d=panel();title(d,tr("BUGÜNKÜ PLAN"));add(d,label(tr("Kelime tekrarı"),24,WHITE,true),10);add(d,label(counts(),16,MUTED,false),8);add(d,action(tr("Başla"),true,this::startReview),14);
+        LinearLayout d=panel();title(d,tr("BUGÜNKÜ PLAN"));if(testdafRoute())add(d,label("TestDaF · B2 / C1",14,GOLD,true),5);add(d,label(tr("Kelime tekrarı"),24,WHITE,true),10);add(d,label(counts(),16,MUTED,false),8);add(d,action(tr("Başla"),true,this::startReview),14);
     }
     String counts(){return dueCount()+" "+tr("Tekrar gerekli")+" · "+newCount()+" "+tr("Yeni");}
     String val(JSONObject o,String k){return o.optString(k,"");}
-    void study(){if(cards.isEmpty()){add(content,label(tr("Yerel kelime kataloğu yüklenemedi."),20,WHITE,true),20);return;}JSONObject card=cards.get(cursor);LinearLayout p=panel();title(p,tr("Kart")+" "+(cursor+1)+" / "+cards.size());add(p,label(val(card,"word"),32,WHITE,true),20);if(!val(card,"category").isEmpty())add(p,label(tr(val(card,"category")),14,MUTED,false),6);add(p,action(tr("Almanca seslendir"),false,()->speak(val(card,"word"))),12);
+    void study(){if(cards.isEmpty()){add(content,label(tr("Yerel kelime kataloğu yüklenemedi."),20,WHITE,true),20);return;}JSONObject card=cards.get(cursor);LinearLayout p=panel();title(p,tr("Kart")+" "+(cursor+1)+" / "+cards.size());if(testdafRoute())add(p,label("TestDaF · B2 / C1",13,GOLD,true),4);
+        SwipeCardSurface surface=new SwipeCardSurface(this,this::cardSwipe,()->showAnswer(!revealed));
+        surface.setPadding(dp(12),dp(13),dp(12),dp(13));surface.setMinimumHeight(dp(132));
+        surface.setGravity(Gravity.CENTER_VERTICAL);surface.setBackground(shape(BG,EDGE,16));
+        surface.setContentDescription(tr("Kart")+" "+(cursor+1)+" / "+cards.size()+", "+val(card,"word")+", "+tr(revealed?"Cevabı gizle":"Cevabı göster"));
+        surface.setId(R.id.swipe_card_surface);
+        add(surface,label(val(card,"word"),30,WHITE,true),0);
+        if(!val(card,"category").isEmpty())add(surface,label(tr(val(card,"category")),13,MUTED,false),6);
+        add(surface,label((revealed?"↓  ":"↑  ")+tr(revealed?"Cevabı gizle":"Cevabı göster"),13,GOLD,true),12);
+        add(p,surface,10);
+        LinearLayout guide=column();guide.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        gestureRow(guide,"←","Sonraki kart","→","Önceki kart");
+        gestureRow(guide,"↑","Cevabı göster","↓","Cevabı gizle");
+        add(p,guide,8);
+        add(p,action(tr("Almanca seslendir"),false,()->speak(val(card,"word"))),12);
         if(revealed){detail(p,tr("Anlam")+" · "+NativeLocale.name(locale.language),locale.meaning(card));if(!locale.translated(card))add(p,label(tr("Bu kartın çevirisi hazırlanıyor. Almanca açıklamayı kullanabilirsin."),14,MUTED,false),8);if(!locale.language.equals("de"))detail(p,tr("Almanca açıklama"),val(card,"explanation"));detail(p,tr("Eş / yakın anlamlılar"),locale.synonyms(card));detail(p,tr("Kolokasyon"),val(card,"coll"));detail(p,tr("Örnek"),locale.example(card));}else add(p,label(tr("Önce anlamı hatırlamayı dene."),16,MUTED,false),15);
-        add(p,action(tr(revealed?"Cevabı gizle":"Cevabı göster"),true,()->{revealed=!revealed;render();}),18);
+        add(p,action(tr(revealed?"Cevabı gizle":"Cevabı göster"),true,()->showAnswer(!revealed)),18);
         if(revealed){
             detail(p,tr("Tekrarını değerlendir"),tr("Şimdi kendini değerlendir. Bu seçim bir sonraki FSRS tekrar tarihini belirler."));
             LinearLayout first=row(),second=row();
@@ -254,6 +275,22 @@ public final class MainActivity extends Activity {
             add(p,first,10);add(p,second,8);
         }
         LinearLayout controls=row();Button prev=action(tr("Önceki kart"),false,()->move(-1)), next=action(tr("Sonraki kart"),false,()->move(1));controls.addView(prev,new LinearLayout.LayoutParams(0,-2,1));LinearLayout.LayoutParams np=new LinearLayout.LayoutParams(0,-2,1);np.leftMargin=dp(8);controls.addView(next,np);add(content,controls,12);
+    }
+    void gestureRow(LinearLayout parent,String left,String leftKey,String right,String rightKey){
+        LinearLayout line=row();line.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        TextView a=label(left+"  "+tr(leftKey),12,MUTED,false),b=label(right+"  "+tr(rightKey),12,MUTED,false);
+        a.setGravity(Gravity.CENTER);b.setGravity(Gravity.CENTER);a.setPadding(dp(2),dp(3),dp(2),dp(3));b.setPadding(dp(2),dp(3),dp(2),dp(3));
+        line.addView(a,new LinearLayout.LayoutParams(0,-2,1));line.addView(b,new LinearLayout.LayoutParams(0,-2,1));add(parent,line,0);
+    }
+    void showAnswer(boolean show){if(revealed!=show){revealed=show;render();}}
+    void cardSwipe(CardGesture.Direction direction){
+        switch(direction){
+            case LEFT: move(1);break;
+            case RIGHT: move(-1);break;
+            case UP: showAnswer(true);break;
+            case DOWN: showAnswer(false);break;
+            default: break;
+        }
     }
     void addChoice(LinearLayout row,Button button,boolean gap){LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);if(gap)lp.leftMargin=dp(8);row.addView(button,lp);}
     void detail(LinearLayout p,String heading,String value){if(value.trim().isEmpty())return;add(p,label(heading,13,GOLD,true),16);add(p,label(value,17,WHITE,false),4);}

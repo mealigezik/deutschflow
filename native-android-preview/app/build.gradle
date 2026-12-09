@@ -6,8 +6,8 @@ android {
         applicationId 'com.bilgepanter.deutschnivo.nativepreview'
         minSdk 24
         targetSdk 36
-        versionCode 6
-        versionName '0.4.2-native-preview'
+        versionCode 7
+        versionName '0.4.3-native-preview'
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     sourceSets.main.assets.srcDir layout.buildDirectory.dir('generated/catalog')

@@ -119,9 +119,7 @@ tap 00-profile 'Not sure yet'
 dump 00-level
 tap_text 00-level 'B2'
 dump 00-profile-b2
-tap 00-profile-b2 'Improve my German'
-dump 00-goal
-tap_text 00-goal 'TestDaF'
+grep -q 'text="TestDaF"' "$OUT/00-profile-b2.xml"
 dump 00-profile-goal
 scroll_to 00-profile-goal 'Continue'
 tap 00-profile-goal 'Continue'
@@ -135,10 +133,51 @@ grep -q '820 shared cards' "$OUT/01-plan.xml"
 ! grep -qi 'Bilge Panter' "$OUT/01-plan.xml"
 grep -q 'content-desc="Language · English"' "$OUT/01-plan.xml"
 
+grep -q 'TestDaF · B2 / C1' "$OUT/01-plan.xml"
 tap 01-plan 'Cards'
 dump 02-card
 grep -q 'Show answer' "$OUT/02-card.xml"
-tap 02-card 'Show answer'
+grep -q 'TestDaF &amp; connectors' "$OUT/02-card.xml"
+card_swipe(){
+  local coords
+  coords=$(python3 - "$OUT/$1.xml" "$2" <<'PY_GESTURE'
+import sys,xml.etree.ElementTree as ET,re
+for n in ET.parse(sys.argv[1]).iter('node'):
+    if n.get('resource-id','').endswith(':id/swipe_card_surface'):
+        x,y,X,Y=map(int,re.findall(r'\d+',n.get('bounds')))
+        cx,cy=(x+X)//2,(y+Y)//2
+        l,r=x+int((X-x)*.15),x+int((X-x)*.85)
+        t,b=y+int((Y-y)*.15),y+int((Y-y)*.85)
+        points={'left':(r,cy,l,cy),'right':(l,cy,r,cy),'up':(cx,b,cx,t),'down':(cx,t,cx,b)}
+        print(*points[sys.argv[2]]);break
+else: raise SystemExit('Native card swipe area not found')
+PY_GESTURE
+)
+  adb shell input swipe $coords 400
+  sleep 2
+}
+card_swipe 02-card up
+dump 02-swipe-up
+grep -q 'Hide answer' "$OUT/02-swipe-up.xml"
+card_swipe 02-swipe-up down
+dump 02-swipe-down
+grep -q 'Show answer' "$OUT/02-swipe-down.xml"
+! grep -q 'Meaning · English' "$OUT/02-swipe-down.xml"
+card_swipe 02-swipe-down left
+dump 02-swipe-left
+grep -q 'Card 2 / 820' "$OUT/02-swipe-left.xml"
+card_swipe 02-swipe-left right
+dump 02-swipe-right
+grep -q 'Card 1 / 820' "$OUT/02-swipe-right.xml"
+# Neither revealing nor navigating grades a card.
+adb shell run-as "$PKG" cat shared_prefs/native_preview_progress.xml > "$OUT/pre-rating-prefs.xml"
+python3 - "$OUT/pre-rating-prefs.xml" <<'PY_NO_RATING'
+import sys,xml.etree.ElementTree as ET,json
+r=ET.parse(sys.argv[1]).getroot()
+state=next((x.text for x in r if x.get('name')=='review_state'),'{}')
+assert not json.loads(state), 'Gesture accidentally saved a review'
+PY_NO_RATING
+tap 02-swipe-right 'Show answer'
 dump 03-answer
 grep -q 'Meaning · English' "$OUT/03-answer.xml"
 ! grep -q 'bir şeyi ertelemek' "$OUT/03-answer.xml"
