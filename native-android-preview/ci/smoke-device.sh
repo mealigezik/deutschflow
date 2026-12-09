@@ -96,6 +96,20 @@ dump 00-turkish-language
 grep -q 'content-desc="Language · Türkçe"' "$OUT/00-turkish-language.xml"
 tap 00-turkish-language 'TR'
 dump 00-language-switch-back
+# The native single-choice dialog scrolls to the selected item. Scroll
+# towards the beginning of the list before choosing English again.
+coords=$(python3 - "$OUT/00-language-switch-back.xml" <<'PY_LIST'
+import sys,xml.etree.ElementTree as ET,re
+for n in ET.parse(sys.argv[1]).iter('node'):
+    if n.get('class')=='android.widget.ListView':
+        x,y,X,Y=map(int,re.findall(r'\d+',n.get('bounds')))
+        print((x+X)//2,y+int((Y-y)*.25),(x+X)//2,y+int((Y-y)*.78));break
+else: raise SystemExit('Native language list not found')
+PY_LIST
+)
+adb shell input swipe $coords 400
+sleep 1
+dump 00-language-switch-back
 tap_text 00-language-switch-back '🇬🇧  English'
 dump 00-language-confirm
 tap 00-language-confirm 'Continue'
