@@ -124,14 +124,19 @@ boxes=list(map(bounds,ratings));assert len({r[1] for r in boxes})==1
 assert all(Y<=r[1]<Y+100 for r in boxes)
 nav=next(n for n in b if n.get('content-desc')=='Kartlar' and n.get('clickable')=='true')
 assert all(r[3]<bounds(nav)[1] for r in boxes)
+assert abs((bounds(nav)[0]+bounds(nav)[2])/2-(x+X)/2)<20
+front_ratings=[next(n for n in a if n.get('content-desc')==t and n.get('clickable')=='true') for t in ['Tekrar','Zor','İyi','Kolay']]
+assert len(front_ratings)==4
 assert any(n.get('text')=='DeutschNivo' for n in a)
 assert any('außerdem'==n.get('text') for n in a)
 assert any('ayrıca' in n.get('text','') for n in b)
 print('Reference geometry: fixed front/back, 4 rating buttons directly below card, brand and localized answer visible.')
 PY_LAYOUT
-tap ref-back 'Tüm kelime detayları'
+# Details are already present below the answer, no disclosure click.
+adb shell input swipe 720 1350 720 600 550
+sleep 1
 dump ref-expanded
-grep -q 'Eş / yakın anlamlılar' "$OUT/ref-expanded.xml" || { adb shell input swipe 360 1420 360 900 400; sleep 1; dump ref-expanded; grep -q 'Eş / yakın anlamlılar' "$OUT/ref-expanded.xml"; }
+grep -q 'Eş / yakın anlamlılar' "$OUT/ref-expanded.xml"
 # Verify compact layout also fits a 320dp-wide device.
 adb shell wm size 640x1280
 sleep 2
@@ -211,7 +216,7 @@ scroll_to 00-account-onboarding 'Continue on this device'
 tap 00-account-onboarding 'Continue on this device'
 dump 01-plan
 grep -q 'Your German journey' "$OUT/01-plan.xml"
-grep -q '820 shared cards' "$OUT/01-plan.xml"
+grep -q '820 shared cards' "$OUT/01-plan.xml" || { scroll_to 01-plan 'Update shared catalog'; grep -q '820 shared cards' "$OUT/01-plan.xml"; }
 ! grep -qi 'Bilge Panter' "$OUT/01-plan.xml"
 grep -q 'content-desc="Language · English"' "$OUT/01-plan.xml"
 
@@ -224,7 +229,7 @@ dump 01-plan
 tap 01-plan 'Cards'
 dump 02-card
 grep -q 'Show answer' "$OUT/02-card.xml"
-grep -q 'Connectors' "$OUT/02-card.xml"
+grep -q 'Academic words &amp; phrases' "$OUT/02-card.xml"
 card_swipe(){
   local coords
   coords=$(python3 - "$OUT/$1.xml" "$2" <<'PY_GESTURE'
@@ -268,7 +273,10 @@ card_swipe 02-swipe-right up
 dump 03-answer
 grep -q 'EN · ENGLISH' "$OUT/03-answer.xml"
 ! grep -q 'bir şeyi ertelemek' "$OUT/03-answer.xml"
-tap 03-answer 'Good'
+card_swipe 03-answer down
+dump 03-front-rating
+grep -q 'Show answer' "$OUT/03-front-rating.xml"
+tap 03-front-rating 'Good'
 dump 03-rated
 # Feedback follows a self-rating, not an objective test score.
 grep -q 'Well remembered!' "$OUT/03-rated.xml"
@@ -279,6 +287,18 @@ tap 04-vocabulary 'Progress'
 dump 05-progress
 grep -q 'Local progress' "$OUT/05-progress.xml"
 grep -q '1 / 820' "$OUT/05-progress.xml"
+grep -q 'Good   ·   1' "$OUT/05-progress.xml" || { adb shell input swipe 720 1350 720 650 450; sleep 1; dump 05-progress; grep -q 'Good   ·   1' "$OUT/05-progress.xml"; }
+tap 05-progress 'Good'
+dump 05-filtered
+grep -q '1 results' "$OUT/05-filtered.xml"
+adb shell run-as "$PKG" cat shared_prefs/native_preview_progress.xml > "$OUT/ratings-prefs.xml"
+python3 - "$OUT/ratings-prefs.xml" <<'PY_GRADE'
+import sys,xml.etree.ElementTree as ET,json
+r=ET.parse(sys.argv[1]).getroot()
+s=json.loads(next(x.text for x in r if x.get('name')=='review_state'))
+assert len(s)==1 and next(iter(s.values()))['lastRating']=='GOOD'
+assert 'first' in [x.text for x in r.find("set[@name='learning_achievements']")]
+PY_GRADE
 adb shell am force-stop "$PKG"
 adb shell am start -W -n "$PKG/com.bilgepanter.deutschnivo.preview.MainActivity" | tee "$OUT/restart.txt"
 grep -q 'Status: ok' "$OUT/restart.txt"

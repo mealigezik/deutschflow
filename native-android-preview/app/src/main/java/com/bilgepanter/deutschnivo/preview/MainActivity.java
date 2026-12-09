@@ -54,6 +54,14 @@ public final class MainActivity extends Activity {
     final ArrayList<JSONObject> catalogOrder = new ArrayList<>();
     final HashSet<String> learned = new HashSet<>();
     final HashMap<String,ReviewScheduler.State> reviews = new HashMap<>();
+    final HashMap<String,ReviewScheduler.Rating> lastGrades=new HashMap<>();
+    final HashSet<String> achievements=new HashSet<>();
+    ReviewScheduler.Rating gradeFilter=null;
+    boolean legacyFilter=false;
+    int wordLimit=80;
+    final String[] gradeNames={"Tekrar","Zor","İyi","Kolay"};
+    final ReviewScheduler.Rating[] gradeValues={ReviewScheduler.Rating.AGAIN,ReviewScheduler.Rating.HARD,ReviewScheduler.Rating.GOOD,ReviewScheduler.Rating.EASY};
+    final int[] gradeColors={0xffe6ad9c,0xffe4c47d,0xff83d6b3,0xffb1c4ed};
     final java.util.concurrent.ExecutorService worker=java.util.concurrent.Executors.newSingleThreadExecutor();
     CatalogRepository catalog;
     boolean refreshing=false;
@@ -87,7 +95,7 @@ public final class MainActivity extends Activity {
         goal=prefs.getString("profile_goal","TestDaF");if(!Arrays.asList(goalValues).contains(goal))goal="general";
         setupStep=prefs.getBoolean("onboarding_v1_done",false)?-1:0;
         learned.addAll(prefs.getStringSet("learned", Collections.emptySet()));
-        loadReviews();
+        loadReviews();achievements.addAll(prefs.getStringSet("learning_achievements",Collections.emptySet()));
         catalog=new CatalogRepository(this);
         loadCatalog();
         cursor=cards.isEmpty()?0:Math.min(Math.max(0,prefs.getInt("cursor",0)),cards.size()-1);
@@ -144,7 +152,9 @@ public final class MainActivity extends Activity {
                 long last=x.optLong("last",Math.max(0,due-interval));
                 double stability=x.optDouble("stability",Math.max(.212,interval/(double)ReviewScheduler.DAY)),difficulty=x.optDouble("difficulty",5.5);
                 if(due>=0&&interval>0&&interval<=ReviewScheduler.MAX_INTERVAL&&n>0&&correct>=0&&correct<=n&&last>=0&&last<=due&&Double.isFinite(stability)&&Double.isFinite(difficulty))
-                    reviews.put(id,new ReviewScheduler.State(due,interval,last,n,correct,ReviewScheduler.clamp(stability,.01,36500),ReviewScheduler.clamp(difficulty,1,10)));
+                    {reviews.put(id,new ReviewScheduler.State(due,interval,last,n,correct,ReviewScheduler.clamp(stability,.01,36500),ReviewScheduler.clamp(difficulty,1,10)));
+                    try{lastGrades.put(id,ReviewScheduler.Rating.valueOf(x.optString("lastRating","")));}catch(IllegalArgumentException ignored){}
+                    }
             }
         } catch(JSONException e){android.util.Log.w("DeutschNivoNative","Review data unavailable");}
     }
@@ -162,15 +172,15 @@ public final class MainActivity extends Activity {
         go(1);
     }
     void rate(JSONObject card,ReviewScheduler.Rating rating){
-        String id=val(card,"id");if(id.equals(ratedId)||flipping)return;ReviewScheduler.State old=reviews.get(id);boolean oldLearned=learned.contains(id);
+        String id=val(card,"id");if(id.equals(ratedId)||flipping)return;ReviewScheduler.State old=reviews.get(id);ReviewScheduler.Rating oldGrade=lastGrades.get(id);boolean oldLearned=learned.contains(id);
         ReviewScheduler.State state=ReviewScheduler.review(old,rating,System.currentTimeMillis());
-        reviews.put(id,state);if(rating==ReviewScheduler.Rating.GOOD||rating==ReviewScheduler.Rating.EASY)learned.add(id);else if(rating==ReviewScheduler.Rating.AGAIN)learned.remove(id);
+        reviews.put(id,state);lastGrades.put(id,rating);if(rating==ReviewScheduler.Rating.GOOD||rating==ReviewScheduler.Rating.EASY)learned.add(id);else if(rating==ReviewScheduler.Rating.AGAIN)learned.remove(id);
         if(!saveReviews()){
-            if(old==null)reviews.remove(id);else reviews.put(id,old);
+            if(old==null)reviews.remove(id);else reviews.put(id,old);if(oldGrade==null)lastGrades.remove(id);else lastGrades.put(id,oldGrade);
             if(oldLearned)learned.add(id);else learned.remove(id);
             Toast.makeText(this,tr("İlerleme kaydedilemedi. Yeniden dene."),Toast.LENGTH_LONG).show();return;
         }
-        recordPractice(id);ratedId=id;feedbackRating=rating;reward(rating);
+        recordPractice(id);updateAchievements();ratedId=id;feedbackRating=rating;reward(rating);
         renderRatings();updateDailyLabel();
     }
     boolean saveReviews(){
@@ -178,7 +188,7 @@ public final class MainActivity extends Activity {
         try{
             for(Map.Entry<String,ReviewScheduler.State> e:reviews.entrySet()){
                 ReviewScheduler.State s=e.getValue();
-                all.put(e.getKey(),new JSONObject().put("due",s.due).put("interval",s.interval).put("last",s.last).put("stability",s.stability).put("difficulty",s.difficulty).put("reviews",s.reviews).put("correct",s.correct));
+                all.put(e.getKey(),new JSONObject().put("due",s.due).put("interval",s.interval).put("last",s.last).put("stability",s.stability).put("difficulty",s.difficulty).put("reviews",s.reviews).put("correct",s.correct).put("lastRating",lastGrades.containsKey(e.getKey())?lastGrades.get(e.getKey()).name():""));
             }
             return prefs.edit().putString("review_state",all.toString()).putStringSet("learned",new HashSet<>(learned)).commit();
         }catch(JSONException e){return false;}
@@ -192,7 +202,7 @@ public final class MainActivity extends Activity {
     Button action(String s,boolean primary,Runnable click){Button b=new Button(this);b.setText(s);b.setTextColor(primary?INK:WHITE);b.setTextSize(15);b.setAllCaps(false);b.setTypeface(Typeface.DEFAULT,Typeface.BOLD);b.setMinHeight(dp(48));b.setMinimumHeight(dp(48));b.setBackground(shape(primary?BRAND:PANEL,primary?0:EDGE,14));b.setPadding(dp(12),dp(10),dp(12),dp(10));b.setOnClickListener(v->click.run());return b;}
     LinearLayout panel(){LinearLayout p=column();p.setPadding(dp(20),dp(18),dp(20),dp(18));p.setBackground(shape(PANEL,EDGE,22));add(content,p,14);return p;}
     void title(LinearLayout p,String text){add(p,label(text,14,MUTED,true),0);}
-    void go(int dest){page=dest;revealed=false;clearFeedback();render();}
+    void go(int dest){page=dest;revealed=false;clearFeedback();if(dest==2){gradeFilter=null;legacyFilter=false;search="";wordLimit=80;}render();}
     void render(){flipping=false;activeFace=null;answerDetails=null;ratingsArea=null;dailyLabel=null;dailySegments=null;root.removeAllViews();applyTheme();root.setLayoutDirection(locale.rtl()?View.LAYOUT_DIRECTION_RTL:View.LAYOUT_DIRECTION_LTR);
         LinearLayout header=row();header.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);header.setPadding(dp(16),dp(6),dp(10),dp(8));
         ImageView logo=new ImageView(this);logo.setImageResource(R.drawable.header_symbol);logo.setScaleType(ImageView.ScaleType.FIT_CENTER);logo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);header.addView(logo,new LinearLayout.LayoutParams(dp(36),dp(40)));
@@ -220,11 +230,12 @@ public final class MainActivity extends Activity {
         switch(page){case 0:plan();break;case 1:study();break;case 2:vocabulary();break;case 3:progress();break;case 4:coach();break;case 5:account();break;}
         LinearLayout bottom=column();bottom.setBackgroundColor(BG);bottom.setPadding(dp(20),0,dp(20),dp(4));divider(bottom,0);
         nav=row();nav.setPadding(0,dp(6),0,0);String[] icons={"home","cards","book","chart","spark"};
-        for(int i=0;i<tabs.length;i++){
-            final int target=i;int color=i==page?GOLD:MUTED;
-            TextView v=label(tr(tabs[i]),10,color,i==page);v.setGravity(Gravity.CENTER);v.setIncludeFontPadding(false);v.setMinHeight(dp(48));v.setMaxLines(2);
-            android.graphics.drawable.Drawable icon=new PremiumIcon(icons[i],color,dp(23));icon.setBounds(0,0,dp(23),dp(23));v.setCompoundDrawables(null,icon,null,null);v.setCompoundDrawablePadding(dp(4));
-            v.setPadding(0,dp(5),0,dp(5));v.setContentDescription(tr(tabs[i]));v.setSelected(i==page);v.setClickable(true);v.setFocusable(true);v.setOnClickListener(w->go(target));nav.addView(v,new LinearLayout.LayoutParams(0,dp(52),1));
+        int[] order={0,2,1,3,4};nav.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        for(int i:order){
+            final int target=i;boolean central=i==1;int color=central?(i==page?INK:GOLD):(i==page?GOLD:MUTED);
+            TextView v=label(tr(tabs[i]),central?11:10,color,central||i==page);v.setGravity(Gravity.CENTER);v.setIncludeFontPadding(false);v.setMinHeight(dp(48));v.setMaxLines(2);
+            int iconSize=central?27:22;android.graphics.drawable.Drawable icon=new PremiumIcon(icons[i],color,dp(iconSize));icon.setBounds(0,0,dp(iconSize),dp(iconSize));v.setCompoundDrawables(null,icon,null,null);v.setCompoundDrawablePadding(dp(4));
+            v.setPadding(0,dp(central?7:5),0,dp(5));if(central)v.setBackground(shape(i==page?BRAND:PANEL,i==page?0:GOLD,18));v.setContentDescription(tr(tabs[i]));v.setSelected(i==page);v.setClickable(true);v.setFocusable(true);v.setOnClickListener(w->go(target));LinearLayout.LayoutParams tabLp=new LinearLayout.LayoutParams(0,dp(central?60:52),central?1.22f:1);if(central){tabLp.leftMargin=dp(3);tabLp.rightMargin=dp(3);}nav.addView(v,tabLp);
         }bottom.addView(nav);root.addView(bottom);
 
     }
@@ -302,15 +313,30 @@ public final class MainActivity extends Activity {
     void divider(LinearLayout p,int top){View v=new View(this);v.setBackgroundColor(EDGE);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,dp(1));lp.topMargin=dp(top);p.addView(v,lp);}
     void daily(LinearLayout parent){syncDay();LinearLayout line=row();TextView heading=label(tr("Bugünkü çalışma").toUpperCase(Locale.forLanguageTag(locale.language)),11,MUTED,true);heading.setIncludeFontPadding(false);line.addView(heading,new LinearLayout.LayoutParams(0,-2,1));dailyLabel=label("",13,WHITE,true);dailyLabel.setIncludeFontPadding(false);line.addView(dailyLabel);add(parent,line,0);dailySegments=row();dailySegments.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);for(int i=0;i<DAILY_GOAL;i++){View v=new View(this);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,dp(4),1);if(i>0)lp.leftMargin=dp(3);dailySegments.addView(v,lp);}add(parent,dailySegments,9);updateDailyLabel();}
     void updateDailyLabel(){syncDay();if(dailyLabel!=null)dailyLabel.setText(todayCards.size()+" / "+DAILY_GOAL);if(dailySegments!=null)for(int i=0;i<dailySegments.getChildCount();i++)dailySegments.getChildAt(i).setBackground(shape(i<todayCards.size()?(light?0xff237b59:MINT):EDGE,0,4));}
-    void practiceSummary(LinearLayout p){daily(p);add(p,label(tr("Çalışma serisi")+" · "+streak()+" "+tr("gün"),18,WHITE,true),12);add(p,label(tr("Kilometre taşı")+" · "+countLearned()+" / "+Math.min(cards.size(),((countLearned()/100)+1)*100),15,MUTED,false),8);}
+    int reviewedCount(){int n=0;for(JSONObject c:cards)if(reviews.containsKey(val(c,"id")))n++;return n;}
+    int gradeCount(ReviewScheduler.Rating g){int n=0;for(JSONObject c:cards)if(lastGrades.get(val(c,"id"))==g)n++;return n;}
+    int unknownGradeCount(){int n=0;for(JSONObject c:cards){String id=val(c,"id");if(reviews.containsKey(id)&&!lastGrades.containsKey(id))n++;}return n;}
+    void updateAchievements(){int before=achievements.size();if(reviewedCount()>0)achievements.add("first");if(todayCards.size()>=DAILY_GOAL)achievements.add("daily");if(streak()>=3)achievements.add("three");if(streak()>=7)achievements.add("seven");if(reviewedCount()>=100)achievements.add("hundred");if(achievements.size()!=before)prefs.edit().putStringSet("learning_achievements",new HashSet<>(achievements)).apply();}
+    void practiceSummary(LinearLayout p){daily(p);LinearLayout r=row();
+        TextView streakLabel=label(streak()+" "+tr("gün")+" · "+tr("Çalışma serisi"),15,WHITE,true);r.addView(streakLabel,new LinearLayout.LayoutParams(0,-2,1));
+        TextView milestone=label(reviewedCount()+" "+tr("Çalışılan kartlar"),14,GOLD,true);milestone.setGravity(Gravity.END);r.addView(milestone,new LinearLayout.LayoutParams(0,-2,1));add(p,r,10);}
+    void achievementRow(LinearLayout p,String id,String icon,String title,String target){boolean earned=achievements.contains(id);LinearLayout r=row();r.setPadding(0,dp(9),0,dp(9));int accent=earned?(light?0xff24684d:MINT):MUTED;ImageView v=new ImageView(this);v.setImageDrawable(new PremiumIcon(earned?"check":icon,accent,dp(24)));r.addView(v,new LinearLayout.LayoutParams(dp(38),dp(38)));LinearLayout words=column();add(words,label(tr(title),15,WHITE,true),0);add(words,label(target,12,MUTED,false),2);r.addView(words,new LinearLayout.LayoutParams(0,-2,1));r.addView(label(earned?"✓":"·",18,accent,true));add(p,r,0);}
+    void achievementPanel(){updateAchievements();LinearLayout p=panel();title(p,tr("Başarılar"));add(p,label(achievements.size()+" / 5",26,GOLD,true),6);achievementRow(p,"first","cards","İlk çalışma",Math.min(reviewedCount(),1)+" / 1");achievementRow(p,"daily","spark","Günlük hedef",Math.min(todayCards.size(),DAILY_GOAL)+" / "+DAILY_GOAL);achievementRow(p,"three","check","3 günlük seri",Math.min(streak(),3)+" / 3");achievementRow(p,"seven","spark","7 günlük seri",Math.min(streak(),7)+" / 7");achievementRow(p,"hundred","book","100 kart çalış",Math.min(reviewedCount(),100)+" / 100");}
     void plan(){LinearLayout p=panel();title(p,tr("Hoş geldin"));add(p,label(tr("Almanca yolculuğun"),32,WHITE,true),12);add(p,label(testdafRoute()?"TestDaF · B2 / C1":tr("B1 - C2 · Kelime çalışması"),17,MUTED,false),8);add(p,label(levelName(),36,GOLD,true),14);add(p,label(goalName(goal),16,WHITE,false),5);
-        LinearLayout c=panel();title(c,tr("Kartlar"));add(c,label(cards.size()+" "+tr("ortak kart")+" · "+tr("yerel katalog"),23,WHITE,true),9);add(c,label(tr(catalogStatus)+" "+tr("İlerleme bu cihazda saklanır."),15,MUTED,false),8);add(c,action(tr("Devam et"),true,()->go(1)),14);
+        LinearLayout m=panel();practiceSummary(m);LinearLayout c=panel();title(c,tr("Kartlar"));add(c,label(cards.size()+" "+tr("ortak kart")+" · "+tr("yerel katalog"),23,WHITE,true),9);add(c,label(tr(catalogStatus)+" "+tr("İlerleme bu cihazda saklanır."),15,MUTED,false),8);add(c,action(tr("Devam et"),true,()->go(1)),14);
         Button refresh=action(tr(refreshing?"Güncelleniyor…":"Ortak kataloğu güncelle"),false,this::refreshCatalog);refresh.setEnabled(!refreshing);add(c,refresh,8);
-        LinearLayout d=panel();title(d,tr("BUGÜNKÜ PLAN"));if(testdafRoute())add(d,label("TestDaF · B2 / C1",14,GOLD,true),5);add(d,label(tr("Kelime tekrarı"),24,WHITE,true),10);add(d,label(counts(),16,MUTED,false),8);add(d,action(tr("Başla"),true,this::startReview),14);LinearLayout motivation=panel();practiceSummary(motivation);
+        LinearLayout d=panel();title(d,tr("BUGÜNKÜ PLAN"));if(testdafRoute())add(d,label("TestDaF · B2 / C1",14,GOLD,true),5);add(d,label(tr("Kelime tekrarı"),24,WHITE,true),10);add(d,label(counts(),16,MUTED,false),8);add(d,action(tr("Başla"),true,this::startReview),14);
     }
     String counts(){return dueCount()+" "+tr("Tekrar gerekli")+" · "+newCount()+" "+tr("Yeni");}
     String val(JSONObject o,String k){return o.optString(k,"");}
-    String categoryName(JSONObject card){String category=val(card,"category");return category.equals("TestDaF & bağlaçlar")?tr("Bağlaçlar"):tr(category);}
+    String categoryName(JSONObject card){String category=val(card,"category");return category.equals("TestDaF & bağlaçlar")?tr("Akademik kelimeler ve ifadeler"):tr(category);}
+    String wordType(JSONObject card){
+        String w=val(card,"word").trim();
+        if(w.matches("^(der|die|das) [\\p{Lu}].*"))return tr("İsim");
+        if(w.equals("außerdem")||w.equals("zudem")||w.equals("darüber hinaus")||w.equals("dennoch")||w.equals("deshalb")||w.equals("daher")||w.equals("folglich")||w.equals("trotzdem"))return tr("Bağlayıcı zarf");
+        if(Arrays.asList("und","oder","aber","denn","sondern","weil","obwohl","wenn","dass","damit","während","nachdem","bevor","falls","sodass","indem","ob","als","bis","seitdem").contains(w))return tr("Bağlaç");
+        return "";
+    }
     void study(){
         if(cards.isEmpty()){add(content,label(tr("Yerel kelime kataloğu yüklenemedi."),20,WHITE,true),20);return;}
         activeCard=cards.get(cursor);faceColors=AuroraPalette.colors(val(activeCard,"category"));
@@ -352,15 +378,20 @@ public final class MainActivity extends Activity {
         TextView number=label((cursor+1)+" / "+cards.size(),10,sub,false);number.setIncludeFontPadding(false);top.addView(number);add(v,top,0);
         LinearLayout center=column();center.setGravity(Gravity.CENTER);v.addView(center,new LinearLayout.LayoutParams(-1,0,1));
         TextView word=label(revealed?locale.meaning(activeCard):val(activeCard,"word"),32,ink,true);word.setGravity(Gravity.CENTER);word.setIncludeFontPadding(false);word.setMaxLines(4);
-        if(android.os.Build.VERSION.SDK_INT>=26)word.setAutoSizeTextTypeUniformWithConfiguration(14,32,1,android.util.TypedValue.COMPLEX_UNIT_SP);
+        if(!revealed)word.setTextLocale(Locale.GERMAN);
+        int maxFont=32;
+        float available=dp(Math.max(100,getResources().getConfiguration().screenWidthDp-94));
+        for(String token:word.getText().toString().split("\\s+")){float measured=word.getPaint().measureText(token);if(measured>available)maxFont=Math.min(maxFont,Math.max(14,(int)(32*available/measured)));}
+        word.setTextSize(maxFont);
+        if(android.os.Build.VERSION.SDK_INT>=26&&maxFont>14)word.setAutoSizeTextTypeUniformWithConfiguration(14,maxFont,1,android.util.TypedValue.COMPLEX_UNIT_SP);
         center.addView(word,new LinearLayout.LayoutParams(-1,dp(Math.max(54,Math.min(90,cardHeight-100)))));
-        String subtitle=revealed?val(activeCard,"word"):val(activeCard,"word").equalsIgnoreCase("außerdem")?tr("Bağlayıcı zarf"):categoryName(activeCard);
-        TextView original=label(subtitle,13,sub,false);original.setGravity(Gravity.CENTER);original.setIncludeFontPadding(false);add(center,original,2);
+        String subtitle=revealed?val(activeCard,"word"):wordType(activeCard);
+        if(!subtitle.isEmpty()){TextView original=label(subtitle,13,sub,false);original.setGravity(Gravity.CENTER);original.setIncludeFontPadding(false);add(center,original,2);}
         TextView tip=label("↻ "+tr(revealed?"Ön yüze dön":"Çevirmek için dokun"),11,sub,false);tip.setGravity(Gravity.CENTER);tip.setIncludeFontPadding(false);add(v,tip,13);
         v.setContentDescription(tr("Kart")+" "+(cursor+1)+" / "+cards.size()+", "+val(activeCard,"word")+", "+tr(revealed?"Cevabı gizle":"Cevabı göster"));
     }
     void renderRatings(){
-        if(ratingsArea==null||activeCard==null)return;LinearLayout p=ratingsArea;p.removeAllViews();p.setVisibility(revealed?View.VISIBLE:View.GONE);if(!revealed)return;
+        if(ratingsArea==null||activeCard==null)return;LinearLayout p=ratingsArea;p.removeAllViews();p.setVisibility(View.VISIBLE);
         TextView h=label(tr("Ne kadar iyi hatırladın?"),11,MUTED,false);h.setGravity(Gravity.CENTER);add(p,h,9);
         LinearLayout r=row();boolean rated=val(activeCard,"id").equals(ratedId);
         grade(r,"again","Tekrar",ReviewScheduler.Rating.AGAIN,0xffe6ad9c,activeCard,rated);
@@ -390,15 +421,10 @@ public final class MainActivity extends Activity {
         // The reference uses the second existing example; keep both available, without changing source text.
         int primary=lines.size()>1?1:0;
         if(!lines.isEmpty()){add(p,label(tr("Örnek cümle").toUpperCase(Locale.forLanguageTag(locale.language)),10,MUTED,true),13);exampleLine(p,lines.get(primary));}
-        TextView more=label(tr("Tüm kelime detayları"),12,MUTED,true);more.setGravity(Gravity.CENTER_VERTICAL);more.setMinHeight(dp(48));more.setClickable(true);more.setFocusable(true);
-        android.graphics.drawable.Drawable arrow=new PremiumIcon(expandedDetails?"up":"down",MUTED,dp(18));arrow.setBounds(0,0,dp(18),dp(18));more.setCompoundDrawablesRelative(null,null,arrow,null);more.setOnClickListener(v->{expandedDetails=!expandedDetails;renderAnswerDetails();});add(p,more,5);
-        if(expandedDetails){
-            detail(p,tr("Anlam")+" · "+(locale.translated(card)?NativeLocale.name(locale.language):"Deutsch"),locale.meaning(card));
-            if(!locale.language.equals("de"))detail(p,tr("Almanca açıklama"),val(card,"explanation"));
-            detail(p,tr("Eş / yakın anlamlılar"),locale.synonyms(card));detail(p,tr("Kolokasyon"),val(card,"coll"));
-            for(int i=0;i<lines.size();i++)if(i!=primary){add(p,label(tr("Örnek"),12,GOLD,true),12);exampleLine(p,lines.get(i));}
-            add(p,label(tr("Şimdi kendini değerlendir. Bu seçim bir sonraki FSRS tekrar tarihini belirler."),12,MUTED,false),12);
-        }
+        divider(p,14);
+        if(!locale.language.equals("de"))detail(p,tr("Almanca açıklama"),val(card,"explanation"));
+        detail(p,tr("Eş / yakın anlamlılar"),locale.synonyms(card));detail(p,tr("Kolokasyon"),val(card,"coll"));
+        for(int i=0;i<lines.size();i++)if(i!=primary){add(p,label(tr("Örnek"),12,GOLD,true),12);exampleLine(p,lines.get(i));}
     }
     void exampleLine(LinearLayout p,String text){
         int split=text.indexOf(" = ");add(p,label(split<0?text:text.substring(0,split),14,WHITE,false),5);
@@ -419,8 +445,35 @@ public final class MainActivity extends Activity {
     void move(int delta){if(cards.isEmpty()||flipping)return;clearFeedback();cursor=(cursor+delta+cards.size())%cards.size();revealed=false;save();render();}
     void save(){prefs.edit().putInt("cursor",cursor).putString("cursor_id",cards.isEmpty()?"":val(cards.get(cursor),"id")).apply();}
     void speak(String word){if(ttsReady)tts.speak(word,TextToSpeech.QUEUE_FLUSH,null,"deutsch-nivo-word");else Toast.makeText(this,tr("Almanca ses desteği bulunamadı."),Toast.LENGTH_SHORT).show();}
-    void vocabulary(){add(content,label(tr("Kelime bankası"),27,WHITE,true),10);EditText input=new EditText(this);input.setSingleLine(true);input.setHint(tr("Kelime ara"));input.setHintTextColor(MUTED);input.setTextColor(WHITE);input.setBackground(shape(PANEL,EDGE,12));input.setPadding(dp(14),dp(10),dp(14),dp(10));input.setText(search);add(content,input,12);LinearLayout list=column();add(content,list,6);filter(list);input.addTextChangedListener(new TextWatcher(){public void beforeTextChanged(CharSequence s,int a,int c,int d){}public void onTextChanged(CharSequence s,int a,int b,int c){search=s.toString();filter(list);}public void afterTextChanged(Editable s){}});}
-    void filter(LinearLayout list){list.removeAllViews();String q=search.toLowerCase(Locale.ROOT).trim();int matches=0;for(int i=0;i<cards.size();i++){JSONObject x=cards.get(i);if(!(val(x,"word")+" "+locale.meaning(x)).toLowerCase(Locale.ROOT).contains(q))continue;matches++;if(matches>80)continue;final int pos=i;Button b=action(val(x,"word")+" · "+locale.meaning(x),false,()->{cursor=pos;save();go(1);});b.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);add(list,b,7);}add(list,label(matches>80?tr("İlk 80 sonuç gösteriliyor. Arama ile daralt."):matches+" "+tr("sonuç"),14,MUTED,false),12);}
-    void progress(){LinearLayout p=panel();title(p,tr("Yerel ilerleme"));add(p,label(countLearned()+" / "+cards.size(),38,GOLD,true),12);ProgressBar bar=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);bar.setMax(Math.max(1,cards.size()));bar.setProgress(countLearned());bar.setProgressTintList(ColorStateList.valueOf(GOLD));add(p,bar,12);add(p,label(counts(),16,WHITE,true),10);add(p,label(tr("Bu cihazdaki önizleme ilerlemesi. Canlı kullanıcı hesabına aktarılmaz."),16,MUTED,false),10);add(p,action(tr("Önizleme ilerlemesini sıfırla"),false,()->dialog().setTitle(tr("Yerel önizlemeyi sıfırla?")).setMessage(tr("Canlı hesabınız etkilenmez.")).setNegativeButton(tr("İptal"),null).setPositiveButton(tr("Sıfırla"),(d,w)->{learned.clear();reviews.clear();practiceDays.clear();todayCards.clear();practiceDate="";clearFeedback();prefs.edit().remove("aurora_day").remove("aurora_days").remove("aurora_today_cards").apply();cursor=0;saveReviews();save();render();}).show()),16);LinearLayout m=panel();practiceSummary(m);}
+    void vocabulary(){
+        String heading=gradeFilter!=null?gradeTitle(gradeFilter):legacyFilter?tr("Eski değerlendirmeler"):tr("Kelime bankası");
+        add(content,label(heading,25,WHITE,true),10);
+        if(gradeFilter!=null||legacyFilter)add(content,action(tr("İlerleme"),false,()->go(3)),8);
+        EditText input=new EditText(this);input.setSingleLine(true);input.setHint(tr("Kelime ara"));input.setHintTextColor(MUTED);input.setTextColor(WHITE);input.setBackground(shape(PANEL,EDGE,12));input.setPadding(dp(14),dp(10),dp(14),dp(10));input.setText(search);add(content,input,12);
+        LinearLayout list=column();add(content,list,6);filter(list);
+        input.addTextChangedListener(new TextWatcher(){public void beforeTextChanged(CharSequence s,int a,int c,int d){}public void onTextChanged(CharSequence s,int a,int b,int c){search=s.toString();wordLimit=80;filter(list);}public void afterTextChanged(Editable s){}});
+    }
+    String gradeTitle(ReviewScheduler.Rating grade){for(int i=0;i<gradeValues.length;i++)if(gradeValues[i]==grade)return tr(gradeNames[i]);return "";}
+    boolean matchesGrade(JSONObject c){String id=val(c,"id");return legacyFilter?reviews.containsKey(id)&&!lastGrades.containsKey(id):gradeFilter==null||lastGrades.get(id)==gradeFilter;}
+    void filter(LinearLayout list){list.removeAllViews();String q=search.toLowerCase(Locale.ROOT).trim();int matches=0;
+        for(int i=0;i<cards.size();i++){JSONObject x=cards.get(i);if(!matchesGrade(x)||!(val(x,"word")+" "+locale.meaning(x)).toLowerCase(Locale.ROOT).contains(q))continue;matches++;if(matches>wordLimit)continue;
+            final int pos=i;LinearLayout item=row();item.setPadding(dp(14),dp(11),dp(14),dp(11));item.setBackground(shape(PANEL,EDGE,14));item.setMinimumHeight(dp(60));
+            TextView de=label(val(x,"word"),15,WHITE,true);de.setTextLocale(Locale.GERMAN);de.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+            TextView meaning=label(locale.meaning(x),14,light?0xff3d5982:0xffa9c9ff,false);meaning.setTypeface(Typeface.DEFAULT,Typeface.ITALIC);meaning.setPadding(dp(10),0,0,0);
+            item.addView(de,new LinearLayout.LayoutParams(0,-2,1));item.addView(meaning,new LinearLayout.LayoutParams(0,-2,1));item.setClickable(true);item.setFocusable(true);item.setContentDescription(val(x,"word")+" · "+locale.meaning(x));item.setOnClickListener(w->{cursor=pos;save();go(1);});add(list,item,7);}
+        if(matches>wordLimit)add(list,action(tr("Daha fazla göster"),false,()->{wordLimit+=80;filter(list);}),10);
+        add(list,label(matches+" "+tr("sonuç"),13,MUTED,false),12);
+    }
+    void openGradeFilter(ReviewScheduler.Rating g,boolean legacy){gradeFilter=g;legacyFilter=legacy;search="";wordLimit=80;page=2;revealed=false;clearFeedback();render();}
+    void progress(){
+        LinearLayout p=panel();title(p,tr("Yerel ilerleme"));add(p,label(countLearned()+" / "+cards.size(),32,GOLD,true),8);ProgressBar bar=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);bar.setMax(Math.max(1,cards.size()));bar.setProgress(countLearned());bar.setProgressTintList(ColorStateList.valueOf(GOLD));add(p,bar,8);add(p,label(counts(),14,WHITE,true),8);
+        LinearLayout m=panel();practiceSummary(m);
+        LinearLayout ratings=panel();title(ratings,tr("Son değerlendirmeler"));
+        for(int i=0;i<4;i++){final ReviewScheduler.Rating g=gradeValues[i];TextView b=label(tr(gradeNames[i])+"   ·   "+gradeCount(g)+"  ›",17,light?INK:gradeColors[i],true);b.setGravity(Gravity.CENTER_VERTICAL);b.setMinHeight(dp(48));b.setPadding(dp(12),dp(8),dp(12),dp(8));b.setBackground(shape(light?gradeColors[i]:BG,gradeColors[i],12));b.setContentDescription(tr(gradeNames[i]));b.setClickable(true);b.setFocusable(true);b.setOnClickListener(v->openGradeFilter(g,false));add(ratings,b,8);}
+        if(unknownGradeCount()>0)add(ratings,action(tr("Eski değerlendirmeler")+" · "+unknownGradeCount(),false,()->openGradeFilter(null,true)),10);
+        achievementPanel();
+        add(content,label(tr("Bu cihazdaki önizleme ilerlemesi. Canlı kullanıcı hesabına aktarılmaz."),13,MUTED,false),14);
+        add(content,action(tr("Önizleme ilerlemesini sıfırla"),false,()->dialog().setTitle(tr("Yerel önizlemeyi sıfırla?")).setMessage(tr("Canlı hesabınız etkilenmez.")).setNegativeButton(tr("İptal"),null).setPositiveButton(tr("Sıfırla"),(d,w)->{learned.clear();reviews.clear();lastGrades.clear();achievements.clear();practiceDays.clear();todayCards.clear();practiceDate="";clearFeedback();prefs.edit().remove("aurora_day").remove("aurora_days").remove("aurora_today_cards").remove("learning_achievements").apply();cursor=0;saveReviews();save();render();}).show()),16);
+    }
     void coach(){LinearLayout p=panel();title(p,tr("Koç"));add(p,label(tr("Günlük kelime tekrarı"),25,WHITE,true),12);add(p,label(tr("Her kelimenin anlamını hatırla, örneği sesli oku ve eş anlamlıları kullanarak kendi cümleni kur."),17,WHITE,false),10);add(p,label(tr("AI koç, sınav modülleri ve kullanıcı hesapları bu yerel önizlemede henüz bağlantılı değil."),15,MUTED,false),12);add(p,action(tr("Kart çalışmasına geç"),true,()->go(1)),15);}
 }
