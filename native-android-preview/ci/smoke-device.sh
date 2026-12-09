@@ -135,7 +135,33 @@ grep -q 'Eş / yakın anlamlılar' "$OUT/ref-expanded.xml" || { adb shell input 
 # Verify compact layout also fits a 320dp-wide device.
 adb shell wm size 640x1280
 sleep 2
-dump ref-small
+# Reopen the card page to reset scroll, test compact header and rating visibility.
+dump ref-small-expanded
+tap ref-small-expanded 'Plan'
+dump ref-small-plan
+tap ref-small-plan 'Kartlar'
+dump ref-small-front
+card_small=$(python3 - "$OUT/ref-small-front.xml" <<'PY_SMALL'
+import sys,xml.etree.ElementTree as ET,re
+for n in ET.parse(sys.argv[1]).iter('node'):
+ if n.get('resource-id','').endswith(':id/swipe_card_surface'):
+  x,y,X,Y=map(int,re.findall(r'\d+',n.get('bounds'))); print((x+X)//2,y+int((Y-y)*.8),(x+X)//2,y+int((Y-y)*.2));break
+else: raise SystemExit('Missing compact native card')
+PY_SMALL
+)
+adb shell input swipe $card_small 400
+sleep 2
+dump ref-small-back
+python3 - "$OUT/ref-small-back.xml" <<'PY_COMPACT'
+import sys,xml.etree.ElementTree as ET,re
+ns=list(ET.parse(sys.argv[1]).iter('node'))
+def b(n):return tuple(map(int,re.findall(r'\d+',n.get('bounds'))))
+card=next(n for n in ns if n.get('resource-id','').endswith(':id/swipe_card_surface'))
+grades=[next(n for n in ns if n.get('content-desc')==t and n.get('clickable')=='true') for t in ['Tekrar','Zor','İyi','Kolay']]
+assert len({b(n)[1] for n in grades})==1
+assert all(b(card)[3]<=b(n)[1]<b(card)[3]+100 for n in grades)
+print('Compact 320dp card and ratings visible.')
+PY_COMPACT
 adb shell wm size 780x1688
 adb shell pm clear "$PKG" >/dev/null
 adb shell am start -W -n "$PKG/com.bilgepanter.deutschnivo.preview.MainActivity" > "$OUT/clean-start.txt"
@@ -273,7 +299,12 @@ for attempt in $(seq 1 25); do
   sleep 2
 done
 grep -q 'Shared catalog updated' "$OUT/09-refresh-result.xml"
-grep -q '820 shared cards' "$OUT/09-refresh-result.xml"
+python3 - "$OUT/09-refresh-result.xml" <<'PY_LIVE'
+import sys,xml.etree.ElementTree as ET,re
+counts=[int(m.group(1)) for n in ET.parse(sys.argv[1]).iter('node') if (m:=re.search(r'([0-9]+) shared cards',n.get('text','')))]
+assert counts and counts[0]>=820, counts
+print(f'Live catalog refresh succeeded: {counts[0]} shared cards.')
+PY_LIVE
 
 tap 09-refresh-result 'Account'
 dump 10-account

@@ -196,7 +196,18 @@ public final class MainActivity extends Activity {
     void render(){flipping=false;activeFace=null;answerDetails=null;ratingsArea=null;dailyLabel=null;dailySegments=null;root.removeAllViews();applyTheme();root.setLayoutDirection(locale.rtl()?View.LAYOUT_DIRECTION_RTL:View.LAYOUT_DIRECTION_LTR);
         LinearLayout header=row();header.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);header.setPadding(dp(16),dp(6),dp(10),dp(8));
         ImageView logo=new ImageView(this);logo.setImageResource(R.drawable.header_symbol);logo.setScaleType(ImageView.ScaleType.FIT_CENTER);logo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);header.addView(logo,new LinearLayout.LayoutParams(dp(36),dp(40)));
-        TextView name=label("DeutschNivo",20,WHITE,true);android.text.SpannableString brand=new android.text.SpannableString("DeutschNivo");brand.setSpan(new android.text.style.ForegroundColorSpan(light?0xff805600:BRAND),7,11,0);name.setText(brand);name.setSingleLine(true);name.setIncludeFontPadding(false);name.setPadding(dp(7),0,dp(5),0);name.setGravity(Gravity.CENTER_VERTICAL);if(android.os.Build.VERSION.SDK_INT>=26)name.setAutoSizeTextTypeUniformWithConfiguration(11,21,1,android.util.TypedValue.COMPLEX_UNIT_SP);else name.setTextSize(15);header.addView(name,new LinearLayout.LayoutParams(0,dp(48),1));
+        TextView name=label("DeutschNivo",20,WHITE,true);android.text.SpannableString brand=new android.text.SpannableString("DeutschNivo");brand.setSpan(new android.text.style.ForegroundColorSpan(light?0xff805600:BRAND),7,11,0);name.setText(brand);name.setSingleLine(true);name.setIncludeFontPadding(false);name.setPadding(dp(7),0,dp(5),0);name.setGravity(Gravity.CENTER_VERTICAL);name.setTextSize(21);name.setHorizontallyScrolling(false);name.setEllipsize(null);
+        // Fit the entire brand using measured width, even on compact displays or larger font settings.
+        name.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,orr,ob)->{
+            int available=r-l-name.getPaddingLeft()-name.getPaddingRight();
+            if(available<=0)return;
+            android.text.TextPaint paint=new android.text.TextPaint(name.getPaint());
+            float base=android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP,21,getResources().getDisplayMetrics());
+            paint.setTextSize(base);
+            float width=paint.measureText("DeutschNivo");
+            float fitted=Math.min(base,base*Math.max(1,available-2)/Math.max(1,width));
+            if(Math.abs(name.getTextSize()-fitted)>.4f)name.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX,fitted);
+        });header.addView(name,new LinearLayout.LayoutParams(0,dp(48),1));
         Button language=languageButton(true);header.addView(language,new LinearLayout.LayoutParams(dp(50),dp(44)));
         if(setupStep<0){
             ImageButton theme=iconButton(light?"moon":"sun",tr(light?"Koyu tema":"Açık tema"),this::toggleTheme,false);
