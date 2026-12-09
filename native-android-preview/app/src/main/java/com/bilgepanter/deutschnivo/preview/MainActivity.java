@@ -320,7 +320,7 @@ public final class MainActivity extends Activity {
         int ink=revealed?INK:0xfff8fafc;int sub=revealed?0xff3d4d62:0xffe1eaf5;
         v.setBackground(shape(revealed?faceColors[1]:faceColors[0],revealed?faceColors[1]:faceColors[2],22));
         TextView tag=label(revealed?(locale.translated(activeCard)?locale.language.toUpperCase(Locale.ROOT)+" · "+NativeLocale.name(locale.language):"DE · Deutsch"):"DE · Deutsch",11,sub,true);tag.setGravity(Gravity.START);add(v,tag,0);
-        TextView word=label(revealed?locale.meaning(activeCard):val(activeCard,"word"),30,ink,true);word.setGravity(Gravity.CENTER);word.setMinHeight(dp(120));word.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);add(v,word,8);
+        TextView word=label(revealed?locale.meaning(activeCard):val(activeCard,"word"),30,ink,true);word.setGravity(Gravity.CENTER);word.setMinHeight(dp(120));add(v,word,8);
         if(revealed){TextView original=label(val(activeCard,"word"),14,sub,false);original.setGravity(Gravity.CENTER);add(v,original,2);}
         TextView tip=label("↻ "+tr("Çevirmek için dokun"),12,sub,false);tip.setGravity(Gravity.CENTER);add(v,tip,14);
         v.setContentDescription(tr("Kart")+" "+(cursor+1)+" / "+cards.size()+", "+val(activeCard,"word")+", "+tr(revealed?"Cevabı gizle":"Cevabı göster"));
