@@ -1,8 +1,8 @@
-# DeutschNivo native Android preview 0.4.1
+# DeutschNivo native Android preview 0.4.2
 Isolated Java Android application, platform Activity and native Android widgets. No WebView, TWA or browser wrapper.
 
 - Application ID: com.bilgepanter.deutschnivo.nativepreview (separate from the Play app).
-- Approved logo from the repository. Bundled 820 shared cards from Supabase as of 2026-12-08; no personal cards, accounts or credentials.
+- Approved transparent brand symbol in the native header; unchanged launcher icon. English is the first-launch default regardless of device language; existing explicit preference remains. Dedicated globe + ISO language code shortcut on every screen, with native language names. Brand-only header and localized welcome greeting. Bundled 820 shared cards from Supabase as of 2026-12-08; no personal cards, accounts or credentials.
 - First-launch native language, level, goal and guest/account-status onboarding; persistent settings, account screen and profile editing without erasing any existing device progress. 16 language choices (15 existing web languages plus German-only immersion), 14 existing offline translation packs, Turkish source, German explanations, complete 93-label native UI localization in all 16 languages, safe English fallback for any future unknown UI strings. No personal data collection, no false sign-in status.
 - Five native learning screens, German TTS, searchable vocabulary, card reveal, four review ratings and durable device-local review schedule.
 - Optional read-only HTTPS refresh of publicly shared vocabulary. Verified strict owner-null filter, publishable key only, paginated results, no redirects, validated atomic cache; failure preserves existing catalog.

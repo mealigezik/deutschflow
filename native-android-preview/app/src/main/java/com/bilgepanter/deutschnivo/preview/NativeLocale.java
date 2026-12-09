@@ -19,7 +19,6 @@ final class NativeLocale {
     }
     static boolean supports(String code){return Arrays.asList(CODES).contains(code);}
     static String name(String code){int i=Arrays.asList(CODES).indexOf(code);return NAMES[i<0?0:i];}
-    static String deviceLanguage(){String code=Locale.getDefault().getLanguage();return supports(code)?code:"en";}
     void set(String code){language=supports(code)?code:"en";pack=language.equals("tr")||language.equals("de")?new JSONObject():read("translations/"+language+".json");}
     boolean rtl(){return language.equals("ar")||language.equals("fa");}
     JSONObject read(String asset){

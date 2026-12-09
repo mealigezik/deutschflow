@@ -53,7 +53,7 @@ public final class MainActivity extends Activity {
         super.onCreate(state);
         prefs=getSharedPreferences("native_preview_progress", MODE_PRIVATE);
         locale=new NativeLocale(this);
-        locale.set(prefs.getString("app_language",NativeLocale.deviceLanguage()));
+        locale.set(prefs.getString("app_language","en"));
         level=prefs.getString("profile_level","unknown");if(!Arrays.asList(levelValues).contains(level))level="unknown";
         goal=prefs.getString("profile_goal","general");if(!Arrays.asList(goalValues).contains(goal))goal="general";
         setupStep=prefs.getBoolean("onboarding_v1_done",false)?-1:0;
@@ -159,12 +159,26 @@ public final class MainActivity extends Activity {
     void go(int dest){page=dest;revealed=false;render();}
     void render(){root.removeAllViews();root.setLayoutDirection(locale.rtl()?View.LAYOUT_DIRECTION_RTL:View.LAYOUT_DIRECTION_LTR);
         LinearLayout header=row();header.setPadding(dp(16),dp(8),dp(16),dp(10));
-        ImageView logo=new ImageView(this);logo.setImageResource(R.drawable.app_icon);logo.setScaleType(ImageView.ScaleType.FIT_CENTER);logo.setContentDescription("DeutschNivo");header.addView(logo,new LinearLayout.LayoutParams(dp(50),dp(50)));
-        LinearLayout name=column();name.setPadding(dp(12),0,0,0);add(name,label("DeutschNivo",22,WHITE,true),0);add(name,label("Bilge Panter · "+tr("Android önizleme"),12,MUTED,false),0);header.addView(name,new LinearLayout.LayoutParams(0,-2,1));if(setupStep<0){Button account=action(tr("Hesabım"),false,()->go(5));account.setTextSize(12);account.setMaxWidth(dp(104));header.addView(account,new LinearLayout.LayoutParams(-2,-2));}root.addView(header,new LinearLayout.LayoutParams(-1,-2));
+        ImageView logo=new ImageView(this);logo.setImageResource(R.drawable.header_symbol);logo.setScaleType(ImageView.ScaleType.FIT_CENTER);logo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);header.addView(logo,new LinearLayout.LayoutParams(dp(44),dp(48)));
+        TextView name=label("DeutschNivo",18,WHITE,true);name.setSingleLine(true);name.setPaddingRelative(dp(8),0,dp(6),0);if(android.os.Build.VERSION.SDK_INT>=26)name.setAutoSizeTextTypeUniformWithConfiguration(12,22,1,android.util.TypedValue.COMPLEX_UNIT_SP);header.addView(name,new LinearLayout.LayoutParams(0,dp(48),1));
+        name.setGravity(Gravity.CENTER_VERTICAL);
+        Button language=languageButton(true);header.addView(language,new LinearLayout.LayoutParams(dp(66),dp(48)));
+        if(setupStep<0){ImageButton account=new ImageButton(this);account.setImageResource(R.drawable.ic_account);account.setBackground(shape(PANEL,EDGE,14));account.setScaleType(ImageView.ScaleType.CENTER_INSIDE);account.setContentDescription(tr("Hesabım"));if(android.os.Build.VERSION.SDK_INT>=26)account.setTooltipText(tr("Hesabım"));account.setOnClickListener(v->go(5));LinearLayout.LayoutParams ap=new LinearLayout.LayoutParams(dp(48),dp(48));ap.setMarginStart(dp(6));header.addView(account,ap);}
+        root.addView(header,new LinearLayout.LayoutParams(-1,-2));
         scroll=new ScrollView(this);scroll.setFillViewport(true);content=column();content.setPadding(dp(16),dp(4),dp(16),dp(22));scroll.addView(content);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
         if(setupStep>=0){onboarding();return;}
         switch(page){case 0:plan();break;case 1:study();break;case 2:vocabulary();break;case 3:progress();break;case 4:coach();break;case 5:account();break;}
         nav=row();nav.setPadding(dp(4),dp(7),dp(4),dp(7));nav.setBackgroundColor(BG);for(int i=0;i<tabs.length;i++){final int target=i;TextView v=label(tr(tabs[i]),13,i==page?BG:MUTED,true);v.setGravity(Gravity.CENTER);v.setMinHeight(dp(48));v.setBackground(shape(i==page?GOLD:BG,0,12));v.setContentDescription(tr(tabs[i])+(i==page?", "+tr("seçili"):""));v.setClickable(true);v.setFocusable(true);v.setOnClickListener(w->go(target));nav.addView(v,new LinearLayout.LayoutParams(0,dp(48),1));}root.addView(nav);
+    }
+    Button languageButton(boolean compact){
+        String caption=compact?locale.language.toUpperCase(Locale.ROOT):"Language · "+NativeLocale.name(locale.language);
+        Button b=action(caption,false,this::languageDialog);
+        b.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_globe,0,0,0);
+        b.setCompoundDrawablePadding(dp(compact?4:8));b.setTextSize(compact?12:15);
+        b.setPadding(dp(compact?8:12),dp(8),dp(compact?8:12),dp(8));
+        b.setContentDescription("Language · "+NativeLocale.name(locale.language));
+        if(android.os.Build.VERSION.SDK_INT>=26)b.setTooltipText("Language · "+tr("Arayüz dili"));
+        return b;
     }
     void languageDialog(){
         String[] choices=new String[NativeLocale.CODES.length];int selected=0;
@@ -181,7 +195,7 @@ public final class MainActivity extends Activity {
             add(p,label(tr("Hoş geldin"),30,WHITE,true),12);
             add(p,label("Language · Sprache · "+tr("Arayüz dili"),18,GOLD,true),14);
             add(p,label(tr("İstediğin dili seç. Daha sonra Hesabım bölümünden değiştirebilirsin."),16,MUTED,false),10);
-            add(p,action(NativeLocale.name(locale.language),false,this::languageDialog),16);
+            add(p,languageButton(false),16);
             add(p,action(tr("Devam et"),true,()->{setupStep=1;render();}),20);
         }else if(setupStep==1){
             add(p,label(tr("Öğrenme profilin"),27,WHITE,true),10);
@@ -215,12 +229,12 @@ public final class MainActivity extends Activity {
         add(p,label(tr("Google hesabı bağlı değil"),16,GOLD,true),10);
         add(p,label(tr("Google girişi ve bulut eşitlemesi bu önizlemede henüz kullanılamıyor. Kayıtlar yalnızca bu cihazda saklanır."),15,MUTED,false),8);
         LinearLayout q=panel();title(q,tr("Öğrenme profilin"));titleField(q,tr("Arayüz dili"));add(q,label(NativeLocale.name(locale.language),20,WHITE,true),5);
-        add(q,action(tr("Dil değiştir"),false,this::languageDialog),10);
+        add(q,languageButton(false),10);
         titleField(q,tr("Almanca seviyen"));add(q,label(levelName(),24,WHITE,true),5);
         titleField(q,tr("Hedefin"));add(q,label(goalName(goal),18,WHITE,false),5);
         add(q,action(tr("Profilini düzenle"),true,()->{editingProfile=true;setupStep=1;render();}),16);
     }
-    void plan(){LinearLayout p=panel();title(p,"BILGE PANTER / DEUTSCHNIVO");add(p,label(tr("Almanca yolculuğun"),32,WHITE,true),12);add(p,label(tr("B1 - C2 · Kelime çalışması"),17,MUTED,false),8);add(p,label(levelName(),36,GOLD,true),14);add(p,label(goalName(goal),16,WHITE,false),5);
+    void plan(){LinearLayout p=panel();title(p,tr("Hoş geldin"));add(p,label(tr("Almanca yolculuğun"),32,WHITE,true),12);add(p,label(tr("B1 - C2 · Kelime çalışması"),17,MUTED,false),8);add(p,label(levelName(),36,GOLD,true),14);add(p,label(goalName(goal),16,WHITE,false),5);
         LinearLayout c=panel();title(c,tr("Kartlar"));add(c,label(cards.size()+" "+tr("ortak kart")+" · "+tr("yerel katalog"),23,WHITE,true),9);add(c,label(tr(catalogStatus)+" "+tr("İlerleme bu cihazda saklanır."),15,MUTED,false),8);add(c,action(tr("Devam et"),true,()->go(1)),14);
         Button refresh=action(tr(refreshing?"Güncelleniyor…":"Ortak kataloğu güncelle"),false,this::refreshCatalog);refresh.setEnabled(!refreshing);add(c,refresh,8);
         LinearLayout d=panel();title(d,tr("BUGÜNKÜ PLAN"));add(d,label(tr("Kelime tekrarı"),24,WHITE,true),10);add(d,label(counts(),16,MUTED,false),8);add(d,action(tr("Başla"),true,this::startReview),14);

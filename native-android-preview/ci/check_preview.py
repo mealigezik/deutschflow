@@ -52,3 +52,11 @@ if translations.exists():
         assert matched>=int(.95*len(catalog)), (lang,matched)
         print(f'{lang}: {matched}/{len(catalog)} source-matched translations')
 print('16 selectable languages, native onboarding, English non-Turkish fallback, local profile only.')
+
+main=(src_dir/'MainActivity.java').read_text()
+assert 'prefs.getString("app_language","en")' in main and 'deviceLanguage()' not in main
+assert 'R.drawable.header_symbol' in main and 'R.drawable.ic_globe' in main and 'languageButton(true)' in main
+assert 'Bilge Panter ·' not in main and 'BILGE PANTER / DEUTSCHNIVO' not in main
+logo=(preview/'app/src/main/res/drawable-nodpi/header_symbol.png').read_bytes()
+assert logo.startswith(b'\x89PNG\r\n\x1a\n') and logo[25]==6, 'Header symbol must have RGBA transparency'
+print('Transparent header symbol; English default; global language shortcut; concise brand header.')

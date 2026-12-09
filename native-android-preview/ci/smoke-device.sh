@@ -37,7 +37,7 @@ tap(){
   coords=$(python3 - "$OUT/$1.xml" "$2" <<'PY'
 import sys,xml.etree.ElementTree as ET,re
 for n in ET.parse(sys.argv[1]).iter('node'):
-    if n.get('text')==sys.argv[2] and n.get('clickable')=='true':
+    if (n.get('text')==sys.argv[2] or n.get('content-desc')==sys.argv[2]) and n.get('clickable')=='true':
         x,y,X,Y=map(int,re.findall(r'\d+',n.get('bounds')))
         print((x+X)//2,(y+Y)//2); break
 else: raise SystemExit('Expected clickable native view not found: '+sys.argv[2])
@@ -86,10 +86,17 @@ PY_TAP
 }
 dump 00-language
 grep -q 'Language · Sprache' "$OUT/00-language.xml"
-# Standard emulator is English; first launch must show language selection.
-tap 00-language 'English'
+# English is the first-launch default; language selector is visible from the header.
+grep -q 'content-desc="Language · English"' "$OUT/00-language.xml"
+! grep -qi 'Bilge Panter' "$OUT/00-language.xml"
+tap 00-language 'EN'
 dump 00-language-list
-tap_text 00-language-list '🇬🇧  English'
+tap_text 00-language-list '🇹🇷  Türkçe'
+dump 00-turkish-language
+grep -q 'content-desc="Language · Türkçe"' "$OUT/00-turkish-language.xml"
+tap 00-turkish-language 'TR'
+dump 00-language-switch-back
+tap_text 00-language-switch-back '🇬🇧  English'
 dump 00-language-confirm
 tap 00-language-confirm 'Continue'
 dump 00-profile
@@ -111,6 +118,9 @@ tap 00-account-onboarding 'Continue on this device'
 dump 01-plan
 grep -q 'Your German journey' "$OUT/01-plan.xml"
 grep -q '820 shared cards' "$OUT/01-plan.xml"
+! grep -qi 'Bilge Panter' "$OUT/01-plan.xml"
+grep -q 'content-desc="Language · English"' "$OUT/01-plan.xml"
+
 tap 01-plan 'Cards'
 dump 02-card
 grep -q 'Show answer' "$OUT/02-card.xml"
@@ -151,12 +161,12 @@ grep -q '820 shared cards' "$OUT/09-refresh-result.xml"
 
 tap 09-refresh-result 'Account'
 dump 10-account
-scroll_to 10-account 'Change language'
-tap 10-account 'Change language'
+tap 10-account 'EN'
 dump 11-languages
 tap_text 11-languages '🇩🇪  Deutsch'
 dump 12-german-account
 grep -q 'Konto' "$OUT/12-german-account.xml"
+grep -q 'content-desc="Language · Deutsch"' "$OUT/12-german-account.xml"
 tap 12-german-account 'Karten'
 dump 13-german-card
 tap 13-german-card 'Antwort anzeigen'
