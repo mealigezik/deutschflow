@@ -44,7 +44,6 @@ jobs:
           print('Public catalog HTTP test successful:',len(rows),'shared rows; 0 private rows.')
           PY
       - name: Audit live privacy, deletion, legacy site and app link association
-        continue-on-error: true
         run: |
           python3 - <<'PY'
           import json, urllib.request, urllib.parse
@@ -103,7 +102,6 @@ jobs:
           retention-days: 7
           if-no-files-found: error
       - name: Verify deployed policy revision against release source
-        continue-on-error: true
         run: |
           python3 - <<'PY'
           from pathlib import Path
