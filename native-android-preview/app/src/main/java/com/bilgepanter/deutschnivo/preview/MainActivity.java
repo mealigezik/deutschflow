@@ -528,7 +528,7 @@ public final class MainActivity extends Activity {
         QuizQuestion(String p,String a,String au,String k,String id,ArrayList<String> o){prompt=p;answer=a;audio=au;kind=k;this.id=id;options=o;}
     }
     final Random quizRandom=new Random();
-    String quizValue(JSONObject c,int type){switch(type){case 0:return locale.meaning(c).trim();case 3:return val(c,"coll").trim();default:return val(c,"word").trim();}}
+    String quizValue(JSONObject c,int type){switch(type){case 0:return locale.meaning(c).trim();case 3:return val(c,"coll").trim();case 5:return val(c,"word").trim().replaceFirst("^(der|die|das) ","");default:return val(c,"word").trim();}}
     QuizQuestion question(JSONObject card,int type){
         String id=val(card,"id"),word=val(card,"word"),meaning=locale.meaning(card),answer=quizValue(card,type),prompt="",audio="",kind="";
         if(type==0){prompt=word;kind="Doğru anlamı seç";}
@@ -538,12 +538,13 @@ public final class MainActivity extends Activity {
         else if(type==4){prompt=val(card,"explanation");kind="Doğru Almanca ifadeyi seç";}
         else if(type==5){
             String stem=word.replaceFirst("^(der|die|das) ","");if(stem.length()<3||stem.contains("/")||stem.contains(" "))return null;
-            for(String line:exampleLines(card)){String de=originalSentence(line);java.util.regex.Matcher m=java.util.regex.Pattern.compile("(?iu)(?<![\\p{L}])"+java.util.regex.Pattern.quote(stem)+"(?![\\p{L}])").matcher(de);if(m.find()){prompt=de.substring(0,m.start())+"_____ "+de.substring(m.end()).trim();break;}}
+            for(String line:exampleLines(card)){String de=originalSentence(line);java.util.regex.Matcher m=java.util.regex.Pattern.compile("(?iu)(?<![\\p{L}])"+java.util.regex.Pattern.quote(stem)+"(?![\\p{L}])").matcher(de);if(m.find()){prompt=de.substring(0,m.start())+"_____"+de.substring(m.end());answer=m.group();break;}}
             if(prompt.isEmpty())return null;kind="Boşluğu doldur";
         }
         if(answer.isEmpty()||(prompt.isEmpty()&&audio.isEmpty()))return null;
         ArrayList<JSONObject> pool=new ArrayList<>(cards);Collections.shuffle(pool,quizRandom);LinkedHashSet<String> choices=new LinkedHashSet<>();choices.add(answer);
         for(JSONObject c:pool){if(val(c,"id").equals(id)||val(c,"word").equalsIgnoreCase(word)||locale.meaning(c).equalsIgnoreCase(meaning))continue;String value=quizValue(c,type);if(value.isEmpty()||value.equalsIgnoreCase(answer))continue;
+            if(type==5&&(value.contains(" ")||value.contains("/")||word.matches("^(der|die|das) .*")!=val(c,"word").matches("^(der|die|das) .*")))continue;
             if(type==3&&(value.toLowerCase(Locale.ROOT).contains(word.replaceFirst("^(der|die|das) ","").toLowerCase(Locale.ROOT))||answer.toLowerCase(Locale.ROOT).contains(value.toLowerCase(Locale.ROOT))))continue;
             boolean duplicate=false;for(String x:choices)if(x.equalsIgnoreCase(value))duplicate=true;if(duplicate)continue;choices.add(value);if(choices.size()==4)break;}
         if(choices.size()<4)return null;ArrayList<String> opts=new ArrayList<>(choices);Collections.shuffle(opts,quizRandom);return new QuizQuestion(prompt,answer,audio,kind,id,opts);
@@ -580,7 +581,7 @@ public final class MainActivity extends Activity {
     void deepCenter(){List<JSONObject> pool=quizPool(5);openStudy(tr("Derin öğren"),p->{add(p,label(tr("Çalışma listem")+" · "+pool.size(),18,WHITE,true),0);if(pool.isEmpty())add(p,label(tr("Bu grupta henüz kart yok."),14,MUTED,false),12);for(JSONObject c:pool)add(p,iconAction("book",val(c,"word"),WHITE,()->openDeep(c)),6);});}
     void coach(){
         syncDay();LinearLayout p=panel();title(p,tr("Quiz merkezi"));add(p,label(quizCorrect+" / "+quizAnswered+" · "+tr("Doğru cevap"),24,GOLD,true),8);
-        coachAction(p,"quiz","Karışık quiz",0);coachAction(p,"hard","Zorlandığım kelimeler",1);coachAction(p,"calendar","Bugünkü çalışma",2);coachAction(p,"spark","Kolay kelimeler",3);coachAction(p,"again","Yanlış cevaplar",4);coachAction(p,"book","Akademik kelimeler ve ifadeler",6);coachAction(p,"chart","Grafik & istatistik",7);
+        coachAction(p,"quiz","Karışık quiz",0);coachAction(p,"hard","Zorlandığım kelimeler",1);coachAction(p,"calendar","Bugünkü çalışma",2);coachAction(p,"spark","Kolay kelimeler",3);coachAction(p,"again","Yanlış cevaplar",4);coachAction(p,"bookmark","Çalışma listem",5);coachAction(p,"book","Akademik kelimeler ve ifadeler",6);coachAction(p,"chart","Grafik & istatistik",7);
         LinearLayout d=panel();title(d,tr("Derin öğren"));add(d,iconAction("bookmark",tr("Çalışma listem")+" · "+deepSaved.size(),GOLD,this::deepCenter),10);add(d,iconAction("book",tr("Kart çalışmasına geç"),WHITE,()->go(1)),8);
         add(content,label(tr("AI koç, sınav modülleri ve kullanıcı hesapları bu yerel önizlemede henüz bağlantılı değil."),12,MUTED,false),14);
     }

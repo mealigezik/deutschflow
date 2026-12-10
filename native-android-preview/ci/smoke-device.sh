@@ -287,6 +287,23 @@ grep -q 'Quiz center' "$OUT/quiz-center.xml"
 tap quiz-center 'Mixed quiz · 820'
 dump quiz-question
 grep -q 'Mini quiz' "$OUT/quiz-question.xml"
+quiz_choice=$(python3 - "$OUT/quiz-question.xml" <<'PY_QUIZ'
+import xml.etree.ElementTree as ET,sys,re
+nodes=list(ET.parse(sys.argv[1]).iter('node'))
+# The answer options are clickable native TextViews, below the question.
+for n in nodes:
+ if n.get('class')=='android.widget.TextView' and n.get('clickable')=='true' and n.get('text') and n.get('text') not in ('Listen in German',):
+  x,y,X,Y=map(int,re.findall(r'\d+',n.get('bounds')))
+  if X>x and Y>y: print((x+X)//2,(y+Y)//2);break
+else:raise SystemExit('Missing native quiz answer')
+PY_QUIZ
+)
+adb shell input tap $quiz_choice
+sleep 1
+dump quiz-feedback
+grep -Eq 'Correct!|Correct answer' "$OUT/quiz-feedback.xml"
+adb shell run-as "$PKG" cat shared_prefs/native_preview_progress.xml > "$OUT/quiz-prefs.xml"
+grep -q 'name="quiz_answered" value="1"' "$OUT/quiz-prefs.xml"
 adb shell input keyevent 4
 sleep 1
 dump quiz-center
