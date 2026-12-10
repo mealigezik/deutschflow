@@ -43,12 +43,41 @@ jobs:
           (out/'SHA256SUMS.txt').write_text(hashlib.sha256(file.read_bytes()).hexdigest()+'  shared-catalog.json\n')
           print('Public catalog HTTP test successful:',len(rows),'shared rows; 0 private rows.')
           PY
-      - name: Check existing hosting without changing DNS or publishing
+      - name: Audit live privacy, deletion, legacy site and app link association
         continue-on-error: true
         run: |
-          for URL in https://deutschnivo.bilgepanter.com/ https://deutschnivo.bilgepanter.com/.well-known/assetlinks.json; do
-            curl --fail --silent --show-error --location --max-time 25 --output /dev/null --write-out '%{http_code} %{url_effective}\n' "$URL"
-          done
+          python3 - <<'PY'
+          import json, urllib.request, urllib.parse
+          base='https://deutschnivo.bilgepanter.com'
+          legacy='https://mealigezik.github.io/deutschflow/kelime/'
+          checks=[
+              (base+'/', 'DeutschNivo'),
+              (base+'/kelime/privacy.html', 'Privacy'),
+              (base+'/kelime/delete-account.html', 'Account deletion'),
+              (legacy, 'DeutschNivo'),
+          ]
+          failed=[]
+          for url, marker in checks:
+              try:
+                  req=urllib.request.Request(url,headers={'User-Agent':'DeutschNivo-release-audit/1.0'})
+                  with urllib.request.urlopen(req,timeout=25) as response:
+                      body=response.read(2000000).decode('utf-8','replace')
+                      assert response.status==200 and marker.lower() in body.lower(), 'Expected page content missing'
+                      print('PASS HTTP',response.status,url,'final:',response.geturl(),flush=True)
+              except Exception as e:
+                  print('FAIL',url,type(e).__name__,str(e),flush=True);failed.append(url)
+          url=base+'/.well-known/assetlinks.json'
+          try:
+              with urllib.request.urlopen(url,timeout=25) as response:
+                  data=json.load(response)
+                  assert response.status==200
+              expected='BF:26:24:ED:03:6B:DB:C0:0C:14:01:13:D5:F0:85:0A:39:36:A8:A7:28:5E:BB:E5:0C:BF:9D:14:56:5A:91:BB'
+              assert any(x.get('target',{}).get('package_name')=='com.bilgepanter.deutschnivo' and 'delegate_permission/common.handle_all_urls' in x.get('relation',[]) and expected in [s.upper() for s in x.get('target',{}).get('sha256_cert_fingerprints',[])] for x in data), 'Current Play signing fingerprint missing'
+              print('PASS app links: current Play app signing fingerprint present',flush=True)
+          except Exception as e:
+              print('FAIL',url,type(e).__name__,str(e),flush=True);failed.append(url)
+          if failed: raise SystemExit('Hosting audit failed: '+str(len(failed))+' checks')
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: DeutschNivo-shared-catalog-backup
