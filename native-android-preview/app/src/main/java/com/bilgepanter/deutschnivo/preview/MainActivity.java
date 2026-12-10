@@ -351,6 +351,35 @@ public final class MainActivity extends Activity {
         setting(settings,"Animasyonlar",motion,"aurora_motion",v->motion=v);
         setting(settings,"Titreşim",haptics,"aurora_haptics",v->haptics=v);
         setting(settings,"Ses efektleri",soundEffects,"aurora_sound",v->soundEffects=v);
+        add(settings,action(privacyLabel(),false,this::openPrivacyPolicy),12);
+    }
+    private static final String PRIVACY_URL="https://deutschnivo.bilgepanter.com/kelime/privacy.html";
+    String privacyLabel(){
+        switch(locale.language){
+            case "tr":return "Gizlilik politikası";
+            case "de":return "Datenschutzerklärung";
+            case "ar":return "سياسة الخصوصية";
+            case "bg":return "Политика за поверителност";
+            case "es":return "Política de privacidad";
+            case "fa":return "سیاست حفظ حریم خصوصی";
+            case "fr":return "Politique de confidentialité";
+            case "hi":return "गोपनीयता नीति";
+            case "ko":return "개인정보 처리방침";
+            case "pl":return "Polityka prywatności";
+            case "pt":return "Política de privacidade";
+            case "ro":return "Politica de confidențialitate";
+            case "ru":return "Политика конфиденциальности";
+            case "uk":return "Політика конфіденційності";
+            case "zh":return "隐私政策";
+            default:return "Privacy policy";
+        }
+    }
+    void openPrivacyPolicy(){
+        try{
+            startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,android.net.Uri.parse(PRIVACY_URL)));
+        }catch(android.content.ActivityNotFoundException unavailable){
+            dialog().setTitle(privacyLabel()).setMessage(PRIVACY_URL).setPositiveButton(android.R.string.ok,null).show();
+        }
     }
     interface Toggle {void changed(boolean value);}
     void setting(LinearLayout p,String key,boolean checked,String pref,Toggle toggle){Switch sw=new Switch(this);sw.setText(tr(key));sw.setTextColor(WHITE);sw.setTextSize(16);sw.setMinHeight(dp(48));sw.setChecked(checked);sw.setOnCheckedChangeListener((v,on)->{toggle.changed(on);prefs.edit().putBoolean(pref,on).apply();});add(p,sw,8);}
