@@ -20,6 +20,8 @@ jobs:
       - uses: android-actions/setup-android@v4
       - run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
       - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
       - name: Assemble debug APK only
         run: gradle -p native-android-preview :app:assembleDebug
       - name: Verify debug signature and prepare artifact
