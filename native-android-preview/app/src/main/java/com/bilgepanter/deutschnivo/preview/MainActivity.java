@@ -72,6 +72,12 @@ public final class MainActivity extends Activity {
     final java.util.concurrent.ExecutorService worker=java.util.concurrent.Executors.newSingleThreadExecutor();
     CatalogRepository catalog;
     boolean refreshing=false;
+    static final long CATALOG_SYNC_INTERVAL_MS=6L*60*60*1000;
+    static final long CATALOG_RETRY_MS=15L*60*1000;
+    long lastAutoAttempt=0;
+    ArrayList<JSONObject> pendingCatalog;
+    final android.os.Handler catalogHandler=new android.os.Handler(android.os.Looper.getMainLooper());
+    final Runnable catalogTick=new Runnable(){public void run(){maybeRefreshCatalog();catalogHandler.postDelayed(this,CATALOG_RETRY_MS);}};
     String catalogStatus="Paket içindeki ortak katalog";
     SharedPreferences prefs;
     NativeLocale locale;
@@ -121,8 +127,14 @@ public final class MainActivity extends Activity {
         tts=new TextToSpeech(this,status->{if(status==TextToSpeech.SUCCESS && tts!=null) ttsReady=tts.setLanguage(Locale.GERMAN)>=TextToSpeech.LANG_AVAILABLE;});
         render();
     }
+    @Override protected void onResume(){
+        super.onResume();
+        catalogHandler.removeCallbacks(catalogTick);
+        catalogHandler.postDelayed(catalogTick,1500);
+    }
+    @Override protected void onPause(){catalogHandler.removeCallbacks(catalogTick);super.onPause();}
     @Override protected void onSaveInstanceState(Bundle out){super.onSaveInstanceState(out);out.putInt("page",page);out.putString("search",search);out.putBoolean("revealed",revealed);out.putInt("setupStep",setupStep);out.putBoolean("editingProfile",editingProfile);out.putString("language",locale.language);out.putString("level",level);out.putString("goal",goal);}
-    @Override protected void onDestroy(){worker.shutdownNow();if(feedbackTone!=null){feedbackTone.release();feedbackTone=null;}if(tts!=null){tts.stop();tts.shutdown();}super.onDestroy();}
+    @Override protected void onDestroy(){catalogHandler.removeCallbacksAndMessages(null);worker.shutdownNow();if(feedbackTone!=null){feedbackTone.release();feedbackTone=null;}if(tts!=null){tts.stop();tts.shutdown();}super.onDestroy();}
     private void loadCatalog(){
         try { catalogOrder.addAll(catalog.load()); orderRoute(""); }
         catch(Exception e){android.util.Log.e("DeutschNivoNative","Catalog unavailable");}
@@ -134,20 +146,44 @@ public final class MainActivity extends Activity {
         cursor=0;restoreCard(currentId);
     }
     void restoreCard(String id){for(int i=0;i<cards.size();i++)if(id.equals(val(cards.get(i),"id"))){cursor=i;return;}}
-    void refreshCatalog(){
+    void maybeRefreshCatalog(){
+        if(isFinishing()||isDestroyed()||refreshing)return;
+        if(pendingCatalog!=null&&page==0&&setupStep<0&&!flipping&&(studyDialog==null||!studyDialog.isShowing())){
+            applyPendingCatalog();render();
+        }
+        long now=System.currentTimeMillis();
+        long last=prefs.getLong("catalog_last_success",0);
+        if((last<=0||now<last||now-last>=CATALOG_SYNC_INTERVAL_MS)
+            &&(lastAutoAttempt==0||now<lastAutoAttempt||now-lastAutoAttempt>=CATALOG_RETRY_MS)){
+            lastAutoAttempt=now;refreshCatalog(false);
+        }
+    }
+    void applyPendingCatalog(){
+        if(pendingCatalog==null)return;
+        String current=cards.isEmpty()?"":val(cards.get(cursor),"id");
+        catalogOrder.clear();catalogOrder.addAll(pendingCatalog);pendingCatalog=null;
+        orderRoute(current);save();
+    }
+    void refreshCatalog(){refreshCatalog(true);}
+    void refreshCatalog(boolean manual){
         if(refreshing)return;
-        refreshing=true;catalogStatus="Ortak katalog kontrol ediliyor…";render();
+        refreshing=true;
+        if(manual){catalogStatus="Ortak katalog kontrol ediliyor…";render();}
         worker.execute(()->{
             try{
                 ArrayList<JSONObject> updated=catalog.refresh();
                 runOnUiThread(()->{
                     if(isFinishing()||isDestroyed())return;
-                    String current=cards.isEmpty()?"":val(cards.get(cursor),"id");
-                    catalogOrder.clear();catalogOrder.addAll(updated);orderRoute(current);
-                    refreshing=false;catalogStatus="Ortak katalog güncellendi";revealed=false;save();render();
+                    refreshing=false;catalogStatus="Ortak katalog güncellendi";
+                    prefs.edit().putLong("catalog_last_success",System.currentTimeMillis()).apply();
+                    pendingCatalog=updated;
+                    // Do not interrupt a card flip, gesture, quiz, or the user's search.
+                    if(page==0&&setupStep<0&&!flipping&&(studyDialog==null||!studyDialog.isShowing())){
+                        applyPendingCatalog();render();
+                    }
                 });
             }catch(Exception e){
-                runOnUiThread(()->{if(isFinishing()||isDestroyed())return;refreshing=false;catalogStatus="Bağlantı kurulamadı; kayıtlı katalog korunuyor.";render();});
+                runOnUiThread(()->{if(isFinishing()||isDestroyed())return;refreshing=false;catalogStatus="Bağlantı kurulamadı; kayıtlı katalog korunuyor.";if(manual&&page==0&&setupStep<0)render();});
             }
         });
     }
@@ -211,7 +247,7 @@ public final class MainActivity extends Activity {
     Button action(String s,boolean primary,Runnable click){Button b=new Button(this);b.setText(s);b.setTextColor(primary?INK:WHITE);b.setTextSize(15);b.setAllCaps(false);b.setTypeface(Typeface.DEFAULT,Typeface.BOLD);b.setMinHeight(dp(48));b.setMinimumHeight(dp(48));b.setBackground(shape(primary?BRAND:PANEL,primary?0:EDGE,14));b.setPadding(dp(12),dp(10),dp(12),dp(10));b.setOnClickListener(v->click.run());return b;}
     LinearLayout panel(){LinearLayout p=column();p.setPadding(dp(20),dp(18),dp(20),dp(18));p.setBackground(shape(PANEL,EDGE,22));add(content,p,14);return p;}
     void title(LinearLayout p,String text){add(p,label(text,14,MUTED,true),0);}
-    void go(int dest){page=dest;revealed=false;clearFeedback();if(dest==2){gradeFilter=null;legacyFilter=false;search="";wordLimit=80;}render();}
+    void go(int dest){page=dest;revealed=false;clearFeedback();if(dest==0||dest==1||dest==2)applyPendingCatalog();if(dest==2){gradeFilter=null;legacyFilter=false;search="";wordLimit=80;}render();}
     void render(){flipping=false;activeFace=null;answerDetails=null;ratingsArea=null;dailyLabel=null;dailySegments=null;root.removeAllViews();applyTheme();root.setLayoutDirection(locale.rtl()?View.LAYOUT_DIRECTION_RTL:View.LAYOUT_DIRECTION_LTR);
         LinearLayout header=row();header.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);header.setPadding(dp(16),dp(6),dp(10),dp(8));
         ImageView logo=new ImageView(this);logo.setImageResource(R.drawable.header_symbol);logo.setScaleType(ImageView.ScaleType.FIT_CENTER);logo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);header.addView(logo,new LinearLayout.LayoutParams(dp(36),dp(40)));
