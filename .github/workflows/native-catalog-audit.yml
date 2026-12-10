@@ -102,3 +102,32 @@ jobs:
             kelime/delete-account.html
           retention-days: 7
           if-no-files-found: error
+      - name: Verify deployed policy revision against release source
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import urllib.request, hashlib
+          failures=[]
+          for base in ['https://deutschnivo.bilgepanter.com/kelime/', 'https://mealigezik.github.io/deutschflow/kelime/']:
+              for name in ['privacy.html','delete-account.html']:
+                  url=base+name
+                  try:
+                      req=urllib.request.Request(url,headers={'User-Agent':'DeutschNivo-release-audit/1.0','Cache-Control':'no-cache'})
+                      with urllib.request.urlopen(req,timeout=25) as response:
+                          live=response.read(2000000)
+                          assert response.status==200
+                      expected=(Path('kelime')/name).read_bytes()
+                      if live==expected:
+                          print('POLICY EXACT MATCH',url,hashlib.sha256(live).hexdigest(),flush=True)
+                      else:
+                          text=live.decode('utf-8','replace')
+                          if '0.0.0.0.1' in text and 'Native Android' in text and 'cloud synchronisation' in text:
+                              print('POLICY REVISION PRESENT BUT BYTES DIFFER',url,flush=True)
+                          else:
+                              print('POLICY UPDATE REQUIRED',url,flush=True)
+                          failures.append(url)
+                  except Exception as e:
+                      print('POLICY CHECK FAILED',url,type(e).__name__,str(e),flush=True);failures.append(url)
+          if failures: raise SystemExit('Policy revision needs attention: '+str(len(failures)))
+          PY
