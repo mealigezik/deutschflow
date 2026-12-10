@@ -280,7 +280,23 @@ tap 03-front-rating 'Good'
 dump 03-rated
 # Feedback follows a self-rating, not an objective test score.
 grep -q 'Well remembered!' "$OUT/03-rated.xml"
-tap 03-rated 'Words'
+# Mini quiz opens without revealing a card or changing FSRS.
+tap 03-rated 'Coach'
+dump quiz-center
+grep -q 'Quiz center' "$OUT/quiz-center.xml"
+tap quiz-center 'Mixed quiz · 820'
+dump quiz-question
+grep -q 'Mini quiz' "$OUT/quiz-question.xml"
+adb shell input keyevent 4
+sleep 1
+dump quiz-center
+tap quiz-center 'Cards'
+dump quiz-card
+card_swipe quiz-card up
+dump quiz-card-back
+grep -q 'Listen in German ·' "$OUT/quiz-card-back.xml"
+# Return to the regular progress regression without changing its recorded score.
+tap quiz-card-back 'Words'
 dump 04-vocabulary
 grep -q 'Vocabulary bank' "$OUT/04-vocabulary.xml"
 tap 04-vocabulary 'Progress'

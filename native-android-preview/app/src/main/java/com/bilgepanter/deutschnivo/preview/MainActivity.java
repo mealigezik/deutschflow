@@ -56,6 +56,13 @@ public final class MainActivity extends Activity {
     final HashMap<String,ReviewScheduler.State> reviews = new HashMap<>();
     final HashMap<String,ReviewScheduler.Rating> lastGrades=new HashMap<>();
     final HashSet<String> achievements=new HashSet<>();
+    final HashSet<String> deepSaved=new HashSet<>(),quizMissed=new HashSet<>();
+    int quizAnswered=0,quizCorrect=0;
+    AlertDialog studyDialog;
+    String germanOnly(String value){return value.replaceAll("\\([^)]*\\)","").trim();}
+    String originalSentence(String value){int i=value.indexOf(" = ");return (i<0?value:value.substring(0,i)).trim();}
+    ArrayList<String> exampleLines(JSONObject card){ArrayList<String> result=new ArrayList<>();for(String x:locale.example(card).split("\\n+"))if(!x.trim().isEmpty())result.add(x.trim());return result;}
+    
     ReviewScheduler.Rating gradeFilter=null;
     boolean legacyFilter=false;
     int wordLimit=80;
@@ -96,6 +103,8 @@ public final class MainActivity extends Activity {
         setupStep=prefs.getBoolean("onboarding_v1_done",false)?-1:0;
         learned.addAll(prefs.getStringSet("learned", Collections.emptySet()));
         loadReviews();achievements.addAll(prefs.getStringSet("learning_achievements",Collections.emptySet()));
+        deepSaved.addAll(prefs.getStringSet("deep_saved",Collections.emptySet()));quizMissed.addAll(prefs.getStringSet("quiz_missed",Collections.emptySet()));
+        quizAnswered=prefs.getInt("quiz_answered",0);quizCorrect=prefs.getInt("quiz_correct",0);
         catalog=new CatalogRepository(this);
         loadCatalog();
         cursor=cards.isEmpty()?0:Math.min(Math.max(0,prefs.getInt("cursor",0)),cards.size()-1);
@@ -412,19 +421,35 @@ public final class MainActivity extends Activity {
         b.setContentDescription(tr(name));b.setClickable(!rated);b.setFocusable(true);b.setEnabled(!rated);if(!rated)b.setOnClickListener(v->rate(card,value));
         LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,dp(56),1);if(r.getChildCount()>0)lp.leftMargin=dp(6);r.addView(b,lp);
     }
+    TextView iconAction(String key,String text,int color,Runnable click){
+        TextView v=label(text,13,color,true);v.setGravity(Gravity.CENTER_VERTICAL);v.setMinHeight(dp(48));v.setPadding(dp(9),dp(5),dp(9),dp(5));
+        android.graphics.drawable.Drawable icon=new PremiumIcon(key,color,dp(20));icon.setBounds(0,0,dp(20),dp(20));v.setCompoundDrawablesRelative(icon,null,null,null);v.setCompoundDrawablePadding(dp(7));
+        v.setContentDescription(text);v.setClickable(true);v.setFocusable(true);v.setOnClickListener(w->click.run());v.setBackground(shape(PANEL,EDGE,12));return v;
+    }
+    void audioHeading(LinearLayout p,String heading,String german,int top){
+        LinearLayout r=row();TextView h=label(heading,12,GOLD,true);r.addView(h,new LinearLayout.LayoutParams(0,-2,1));
+        if(!german.trim().isEmpty()){ImageButton audio=iconButton("speaker",tr("Almanca seslendir")+" · "+heading,()->speak(german),true);audio.setBackground(shape(BG,0,24));r.addView(audio,new LinearLayout.LayoutParams(dp(48),dp(48)));}
+        add(p,r,top);
+    }
+    void audioDetail(LinearLayout p,String heading,String display,String german){if(display.trim().isEmpty())return;audioHeading(p,heading,german,9);add(p,label(display,15,WHITE,false),0);}
+    void audioExample(LinearLayout p,String heading,String text,int top){audioHeading(p,heading,originalSentence(text),top);exampleLine(p,text);}
+    void studyActions(LinearLayout p,JSONObject card){LinearLayout r=row();
+        TextView deep=iconAction("book",tr("Derin öğren"),WHITE,()->openDeep(card)),quiz=iconAction("quiz",tr("Mini quiz"),GOLD,()->openQuiz(Collections.singletonList(card),true));
+        LinearLayout.LayoutParams a=new LinearLayout.LayoutParams(0,-2,1),b=new LinearLayout.LayoutParams(0,-2,1);b.leftMargin=dp(8);r.addView(deep,a);r.addView(quiz,b);add(p,r,9);}
     void renderAnswerDetails(){
         if(answerDetails==null||activeCard==null)return;LinearLayout p=answerDetails;p.removeAllViews();
-        if(!revealed){TextView hint=label(tr("Önce anlamı hatırlamayı dene."),12,MUTED,false);hint.setGravity(Gravity.CENTER);add(p,hint,12);return;}
+        if(!revealed){TextView hint=label(tr("Önce anlamı hatırlamayı dene."),12,MUTED,false);hint.setGravity(Gravity.CENTER);add(p,hint,12);studyActions(p,activeCard);return;}
         JSONObject card=activeCard;divider(p,6);
         if(!locale.translated(card))add(p,label(tr("Bu kartın çevirisi hazırlanıyor. Almanca açıklamayı kullanabilirsin."),12,MUTED,false),8);
         ArrayList<String> lines=new ArrayList<>();for(String line:locale.example(card).split("\\n+"))if(!line.trim().isEmpty())lines.add(line.trim());
         // The reference uses the second existing example; keep both available, without changing source text.
         int primary=lines.size()>1?1:0;
-        if(!lines.isEmpty()){add(p,label(tr("Örnek cümle").toUpperCase(Locale.forLanguageTag(locale.language)),10,MUTED,true),13);exampleLine(p,lines.get(primary));}
+        if(!lines.isEmpty())audioExample(p,tr("Örnek cümle").toUpperCase(Locale.forLanguageTag(locale.language)),lines.get(primary),5);
         divider(p,14);
-        if(!locale.language.equals("de"))detail(p,tr("Almanca açıklama"),val(card,"explanation"));
-        detail(p,tr("Eş / yakın anlamlılar"),locale.synonyms(card));detail(p,tr("Kolokasyon"),val(card,"coll"));
-        for(int i=0;i<lines.size();i++)if(i!=primary){add(p,label(tr("Örnek"),12,GOLD,true),12);exampleLine(p,lines.get(i));}
+        if(!locale.language.equals("de"))audioDetail(p,tr("Almanca açıklama"),val(card,"explanation"),val(card,"explanation"));
+        audioDetail(p,tr("Eş / yakın anlamlılar"),locale.synonyms(card),germanOnly(val(card,"syn")));audioDetail(p,tr("Kolokasyon"),val(card,"coll"),germanOnly(val(card,"coll")));
+        for(int i=0;i<lines.size();i++)if(i!=primary)audioExample(p,tr("Örnek"),lines.get(i),9);
+        studyActions(p,card);
     }
     void exampleLine(LinearLayout p,String text){
         int split=text.indexOf(" = ");add(p,label(split<0?text:text.substring(0,split),14,WHITE,false),5);
@@ -475,5 +500,89 @@ public final class MainActivity extends Activity {
         add(content,label(tr("Bu cihazdaki önizleme ilerlemesi. Canlı kullanıcı hesabına aktarılmaz."),13,MUTED,false),14);
         add(content,action(tr("Önizleme ilerlemesini sıfırla"),false,()->dialog().setTitle(tr("Yerel önizlemeyi sıfırla?")).setMessage(tr("Canlı hesabınız etkilenmez.")).setNegativeButton(tr("İptal"),null).setPositiveButton(tr("Sıfırla"),(d,w)->{learned.clear();reviews.clear();lastGrades.clear();achievements.clear();practiceDays.clear();todayCards.clear();practiceDate="";clearFeedback();prefs.edit().remove("aurora_day").remove("aurora_days").remove("aurora_today_cards").remove("learning_achievements").apply();cursor=0;saveReviews();save();render();}).show()),16);
     }
-    void coach(){LinearLayout p=panel();title(p,tr("Koç"));add(p,label(tr("Günlük kelime tekrarı"),25,WHITE,true),12);add(p,label(tr("Her kelimenin anlamını hatırla, örneği sesli oku ve eş anlamlıları kullanarak kendi cümleni kur."),17,WHITE,false),10);add(p,label(tr("AI koç, sınav modülleri ve kullanıcı hesapları bu yerel önizlemede henüz bağlantılı değil."),15,MUTED,false),12);add(p,action(tr("Kart çalışmasına geç"),true,()->go(1)),15);}
+    void closeStudy(){if(tts!=null)tts.stop();if(studyDialog!=null){AlertDialog d=studyDialog;studyDialog=null;d.dismiss();}}
+    void openStudy(String heading,java.util.function.Consumer<LinearLayout> fill){
+        closeStudy();LinearLayout body=column();body.setPadding(dp(18),dp(12),dp(18),dp(18));body.setBackgroundColor(BG);
+        ScrollView sc=new ScrollView(this);sc.addView(body);fill.accept(body);
+        AlertDialog d=dialog().setTitle(heading).setView(sc).setNegativeButton(tr("Geri"),null).create();studyDialog=d;
+        d.setOnDismissListener(x->{if(studyDialog==d){studyDialog=null;if(tts!=null)tts.stop();}});d.show();
+    }
+    void openDeep(JSONObject card){
+        openStudy(tr("Derin öğren"),p->{
+            audioHeading(p,wordType(card).isEmpty()?tr("Kart"):wordType(card),val(card,"word"),0);
+            add(p,label(val(card,"word"),25,WHITE,true),0);add(p,label(locale.meaning(card),19,light?0xff3d5982:0xffa9c9ff,false),5);
+            audioDetail(p,tr("Almanca açıklama"),val(card,"explanation"),val(card,"explanation"));
+            audioDetail(p,tr("Eş / yakın anlamlılar"),locale.synonyms(card),germanOnly(val(card,"syn")));
+            audioDetail(p,tr("Kolokasyon"),val(card,"coll"),germanOnly(val(card,"coll")));
+            for(String line:exampleLines(card))audioExample(p,tr("Örnek cümle"),line,9);
+            divider(p,14);add(p,label(tr("Kendi cümleni kur"),14,GOLD,true),12);
+            EditText own=new EditText(this);own.setTextColor(WHITE);own.setHintTextColor(MUTED);own.setHint(tr("Kendi cümleni kur"));own.setTextSize(15);own.setMinLines(2);own.setMaxLines(5);own.setBackground(shape(PANEL,EDGE,12));own.setPadding(dp(12),dp(9),dp(12),dp(9));String id=val(card,"id");own.setText(prefs.getString("own_sentence_"+id,""));add(p,own,8);
+            add(p,iconAction("check",tr("Kaydet"),WHITE,()->{prefs.edit().putString("own_sentence_"+id,own.getText().toString().trim()).apply();Toast.makeText(this,tr("Kaydedildi"),Toast.LENGTH_SHORT).show();}),8);
+            add(p,label(tr("Cümle otomatik olarak değerlendirilmez."),12,MUTED,false),5);
+            TextView mark=iconAction("bookmark",tr(deepSaved.contains(id)?"Çalışma listemden çıkar":"Çalışma listeme ekle"),GOLD,()->{if(!deepSaved.add(id))deepSaved.remove(id);prefs.edit().putStringSet("deep_saved",new HashSet<>(deepSaved)).apply();openDeep(card);});add(p,mark,12);
+            add(p,iconAction("quiz",tr("Mini quiz"),WHITE,()->openQuiz(Collections.singletonList(card),true)),8);
+        });
+    }
+    static final class QuizQuestion {
+        final String prompt,answer,audio,kind,id; final ArrayList<String> options;
+        QuizQuestion(String p,String a,String au,String k,String id,ArrayList<String> o){prompt=p;answer=a;audio=au;kind=k;this.id=id;options=o;}
+    }
+    final Random quizRandom=new Random();
+    String quizValue(JSONObject c,int type){switch(type){case 0:return locale.meaning(c).trim();case 3:return val(c,"coll").trim();default:return val(c,"word").trim();}}
+    QuizQuestion question(JSONObject card,int type){
+        String id=val(card,"id"),word=val(card,"word"),meaning=locale.meaning(card),answer=quizValue(card,type),prompt="",audio="",kind="";
+        if(type==0){prompt=word;kind="Doğru anlamı seç";}
+        else if(type==1){prompt=meaning;kind="Doğru Almanca ifadeyi seç";}
+        else if(type==2){if(!ttsReady)return null;audio=word;kind="Dinle ve seç";}
+        else if(type==3){prompt=word;kind="Uygun kelime birlikteliğini seç";}
+        else if(type==4){prompt=val(card,"explanation");kind="Doğru Almanca ifadeyi seç";}
+        else if(type==5){
+            String stem=word.replaceFirst("^(der|die|das) ","");if(stem.length()<3||stem.contains("/")||stem.contains(" "))return null;
+            for(String line:exampleLines(card)){String de=originalSentence(line);java.util.regex.Matcher m=java.util.regex.Pattern.compile("(?iu)(?<![\\p{L}])"+java.util.regex.Pattern.quote(stem)+"(?![\\p{L}])").matcher(de);if(m.find()){prompt=de.substring(0,m.start())+"_____ "+de.substring(m.end()).trim();break;}}
+            if(prompt.isEmpty())return null;kind="Boşluğu doldur";
+        }
+        if(answer.isEmpty()||(prompt.isEmpty()&&audio.isEmpty()))return null;
+        ArrayList<JSONObject> pool=new ArrayList<>(cards);Collections.shuffle(pool,quizRandom);LinkedHashSet<String> choices=new LinkedHashSet<>();choices.add(answer);
+        for(JSONObject c:pool){if(val(c,"id").equals(id)||val(c,"word").equalsIgnoreCase(word)||locale.meaning(c).equalsIgnoreCase(meaning))continue;String value=quizValue(c,type);if(value.isEmpty()||value.equalsIgnoreCase(answer))continue;
+            if(type==3&&(value.toLowerCase(Locale.ROOT).contains(word.replaceFirst("^(der|die|das) ","").toLowerCase(Locale.ROOT))||answer.toLowerCase(Locale.ROOT).contains(value.toLowerCase(Locale.ROOT))))continue;
+            boolean duplicate=false;for(String x:choices)if(x.equalsIgnoreCase(value))duplicate=true;if(duplicate)continue;choices.add(value);if(choices.size()==4)break;}
+        if(choices.size()<4)return null;ArrayList<String> opts=new ArrayList<>(choices);Collections.shuffle(opts,quizRandom);return new QuizQuestion(prompt,answer,audio,kind,id,opts);
+    }
+    void openQuiz(List<JSONObject> source,boolean single){
+        if(source.isEmpty()){Toast.makeText(this,tr("Bu grupta henüz kart yok."),Toast.LENGTH_SHORT).show();return;}
+        ArrayList<QuizQuestion> qs=new ArrayList<>();ArrayList<JSONObject> pool=new ArrayList<>(source);
+        if(single){for(int type:new int[]{0,1,2,5,3}){QuizQuestion q=question(pool.get(0),type);if(q!=null)qs.add(q);}if(qs.size()<3){QuizQuestion q=question(pool.get(0),4);if(q!=null)qs.add(q);}}
+        else{Collections.shuffle(pool,quizRandom);int n=0;for(JSONObject card:pool){int type=n%3;QuizQuestion q=question(card,type);if(q==null)q=question(card,0);if(q!=null){qs.add(q);n++;}if(qs.size()==10)break;}}
+        if(qs.isEmpty()){Toast.makeText(this,tr("Bu grupta henüz kart yok."),Toast.LENGTH_SHORT).show();return;}showQuestion(qs,0,0);
+    }
+    void showQuestion(ArrayList<QuizQuestion> qs,int index,int score){
+        if(index==qs.size()){openStudy(tr("Quiz sonucu"),p->{add(p,label(score+" / "+qs.size(),36,GOLD,true),5);add(p,label(tr("Doğru cevap"),15,MUTED,false),5);add(p,iconAction("check",tr("Bitti"),WHITE,()->{closeStudy();if(page==4)render();}),12);});return;}
+        QuizQuestion q=qs.get(index);openStudy(tr("Mini quiz"),p->{
+            add(p,label((index+1)+" / "+qs.size()+" · "+tr(q.kind),13,GOLD,true),0);
+            if(!q.prompt.isEmpty())add(p,label(q.prompt,22,WHITE,true),12);
+            if(!q.audio.isEmpty())add(p,iconAction("speaker",tr("Almanca seslendir"),WHITE,()->speak(q.audio)),12);
+            LinearLayout options=column();add(p,options,10);LinearLayout result=column();add(p,result,6);boolean[] locked={false};
+            ArrayList<TextView> buttons=new ArrayList<>();for(String option:q.options){TextView b=iconAction("circle",option,WHITE,()->{});b.setTypeface(Typeface.DEFAULT,Typeface.NORMAL);b.setTextSize(15);b.setOnClickListener(v->{
+                if(locked[0])return;locked[0]=true;boolean right=option.equals(q.answer);quizAnswered++;if(right){quizCorrect++;quizMissed.remove(q.id);}else quizMissed.add(q.id);
+                prefs.edit().putInt("quiz_answered",quizAnswered).putInt("quiz_correct",quizCorrect).putStringSet("quiz_missed",new HashSet<>(quizMissed)).apply();
+                for(int j=0;j<buttons.size();j++){TextView x=buttons.get(j);boolean correct=q.options.get(j).equals(q.answer);x.setEnabled(false);x.setBackground(shape(correct?0xff83d6b3:x==b?0xffe6ad9c:PANEL,EDGE,12));if(correct||x==b)x.setTextColor(INK);}
+                add(result,label(tr(right?"Doğru!":"Doğru cevap")+" · "+q.answer,15,right?(light?0xff24684d:MINT):GOLD,true),8);
+                add(result,iconAction("right",tr("Devam et"),WHITE,()->showQuestion(qs,index+1,score+(right?1:0))),10);
+            });buttons.add(b);add(options,b,7);}
+        });
+    }
+    List<JSONObject> quizPool(int mode){
+        ArrayList<JSONObject> list=new ArrayList<>();for(JSONObject c:cards){String id=val(c,"id");ReviewScheduler.Rating g=lastGrades.get(id);
+            if(mode==0||mode==1&&(g==ReviewScheduler.Rating.AGAIN||g==ReviewScheduler.Rating.HARD)||mode==2&&todayCards.contains(id)||mode==3&&g==ReviewScheduler.Rating.EASY||mode==4&&quizMissed.contains(id)||mode==5&&deepSaved.contains(id)||mode==6&&val(c,"category").equals("TestDaF & bağlaçlar")||mode==7&&val(c,"category").equals("Grafik & istatistik"))list.add(c);}
+        return list;
+    }
+    void coachAction(LinearLayout p,String icon,String text,int mode){List<JSONObject> pool=quizPool(mode);TextView b=iconAction(icon,tr(text)+" · "+pool.size(),WHITE,()->openQuiz(pool,false));add(p,b,8);}
+    void deepCenter(){List<JSONObject> pool=quizPool(5);openStudy(tr("Derin öğren"),p->{add(p,label(tr("Çalışma listem")+" · "+pool.size(),18,WHITE,true),0);if(pool.isEmpty())add(p,label(tr("Bu grupta henüz kart yok."),14,MUTED,false),12);for(JSONObject c:pool)add(p,iconAction("book",val(c,"word"),WHITE,()->openDeep(c)),6);});}
+    void coach(){
+        syncDay();LinearLayout p=panel();title(p,tr("Quiz merkezi"));add(p,label(quizCorrect+" / "+quizAnswered+" · "+tr("Doğru cevap"),24,GOLD,true),8);
+        coachAction(p,"quiz","Karışık quiz",0);coachAction(p,"hard","Zorlandığım kelimeler",1);coachAction(p,"calendar","Bugünkü çalışma",2);coachAction(p,"spark","Kolay kelimeler",3);coachAction(p,"again","Yanlış cevaplar",4);coachAction(p,"book","Akademik kelimeler ve ifadeler",6);coachAction(p,"chart","Grafik & istatistik",7);
+        LinearLayout d=panel();title(d,tr("Derin öğren"));add(d,iconAction("bookmark",tr("Çalışma listem")+" · "+deepSaved.size(),GOLD,this::deepCenter),10);add(d,iconAction("book",tr("Kart çalışmasına geç"),WHITE,()->go(1)),8);
+        add(content,label(tr("AI koç, sınav modülleri ve kullanıcı hesapları bu yerel önizlemede henüz bağlantılı değil."),12,MUTED,false),14);
+    }
+
 }

@@ -23,6 +23,10 @@ final class PremiumIcon extends Drawable {
  case "speaker":line(c,3,9,7,9,12,5,12,19,7,15,3,15,3,9);c.drawArc(10,7,19,17,-65,130,false,p);c.drawArc(10,3,24,21,-62,124,false,p);break;
  case "again":c.drawArc(4,4,20,20,-140,300,false,p);line(c,3,4,3,11,10,11);break;
  case "hard":line(c,4,9,8,6,14,10,20,7);line(c,4,16,8,13,14,17,20,14);break;
+ case "quiz":c.drawRoundRect(4,3,20,21,3,3,p);c.drawArc(9,6,15,12,190,245,false,p);line(c,12,12,12,14);circle(c,12,17,.4f);break;
+ case "bookmark":line(c,6,3,18,3,18,21,12,17,6,21,6,3);break;
+ case "calendar":c.drawRoundRect(3,5,21,21,2,2,p);line(c,3,10,21,10);line(c,7,3,7,7);line(c,17,3,17,7);break;
+ case "circle":circle(c,12,12,7);break;
  case "check":line(c,4,12,9,17,20,6);break;
  }c.restore();}
  @Override public int getIntrinsicWidth(){return size;}@Override public int getIntrinsicHeight(){return size;}
