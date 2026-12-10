@@ -84,3 +84,21 @@ jobs:
           path: catalog-backup/
           retention-days: 7
           if-no-files-found: error
+      - name: Validate version-specific public policy source pages
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for name in ['privacy.html','delete-account.html']:
+              p=Path('kelime')/name
+              s=p.read_text(encoding='utf-8')
+              assert '0.0.0.0.1' in s and 'Native Android' in s and 'cloud synchronisation' in s
+              print('Verified policy source:',name)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DeutschNivo-policy-pages
+          path: |
+            kelime/privacy.html
+            kelime/delete-account.html
+          retention-days: 7
+          if-no-files-found: error
