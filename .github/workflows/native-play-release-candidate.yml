@@ -53,7 +53,7 @@ jobs:
           UPLOAD_STORE_PASSWORD: ${{ secrets.DEUTSCHFLOW_UPLOAD_STORE_PASSWORD }}
           UPLOAD_KEY_ALIAS: ${{ secrets.DEUTSCHFLOW_UPLOAD_KEY_ALIAS }}
           UPLOAD_KEY_PASSWORD: ${{ secrets.DEUTSCHFLOW_UPLOAD_KEY_PASSWORD }}
-          UPLOAD_CERT_SHA256: ${{ secrets.DEUTSCHFLOW_UPLOAD_CERT_SHA256 }}
+          UPLOAD_CERT_SHA256: '5ef8dc26ea68bc120edfcf3e3268fa0638f6fc5bc866a83eeac463518583ec13'
         run: |
           set -euo pipefail
           AAB=native-android-preview/app/build/outputs/bundle/release/app-release.aab
