@@ -47,10 +47,49 @@ jobs:
           grep -q 'android.permission.INTERNET' /tmp/preview-badging.txt
           ! grep -E 'android.permission.ACCESS_NETWORK_STATE|android.permission.READ_CONTACTS|android.permission.ACCESS_FINE_LOCATION' /tmp/preview-badging.txt
           python3 -c 'import zipfile; z=zipfile.ZipFile("native-android-preview/app/build/outputs/apk/debug/app-debug.apk"); assert all(f"assets/vocabulary-{i}.json" in z.namelist() for i in range(1,7))'
+      - name: Sign installable preview with persistent test key
+        id: preview_sign
+        env:
+          DN_PREVIEW_KEYSTORE_B64: ${{ secrets.DN_PREVIEW_KEYSTORE_B64 }}
+          DN_PREVIEW_STORE_PASSWORD: ${{ secrets.DN_PREVIEW_STORE_PASSWORD }}
+          DN_PREVIEW_CERT_SHA256: ${{ secrets.DN_PREVIEW_CERT_SHA256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "ready=false" >> "$GITHUB_OUTPUT"
+          if [[ -z "$DN_PREVIEW_KEYSTORE_B64" && -z "$DN_PREVIEW_STORE_PASSWORD" && -z "$DN_PREVIEW_CERT_SHA256" ]]; then
+            echo "::notice::Persistent preview signing is not configured. No installable test APK will be distributed."
+            exit 0
+          fi
+          if [[ -z "$DN_PREVIEW_KEYSTORE_B64" || -z "$DN_PREVIEW_STORE_PASSWORD" || -z "$DN_PREVIEW_CERT_SHA256" ]]; then
+            echo "::error::Preview signing secrets are incomplete."
+            exit 1
+          fi
+          umask 077
+          KEY="$(mktemp "$RUNNER_TEMP/preview-key.XXXXXX")"
+          trap 'rm -f "$KEY"' EXIT
+          printf '%s' "$DN_PREVIEW_KEYSTORE_B64" | base64 --decode > "$KEY"
+          SIGNER="$ANDROID_HOME/build-tools/36.0.0/apksigner"
+          APK=native-android-preview/app/build/outputs/apk/debug/app-debug.apk
+          OUT="$RUNNER_TEMP/deutschnivo-installable"
+          mkdir -p "$OUT"
+          VERSION=$("$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p" | head -n1)
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          "$SIGNER" sign --ks "$KEY" --ks-type PKCS12 --ks-key-alias deutschnivo-preview --ks-pass env:DN_PREVIEW_STORE_PASSWORD --key-pass env:DN_PREVIEW_STORE_PASSWORD --v4-signing-enabled false --out "$OUT/DeutschNivo-$VERSION.apk" "$APK"
+          "$SIGNER" verify --verbose --print-certs "$OUT/DeutschNivo-$VERSION.apk" > "$RUNNER_TEMP/preview-certificate.txt"
+          ACTUAL=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/preview-certificate.txt" | tr '[:upper:]' '[:lower:]')
+          EXPECTED=$(printf '%s' "$DN_PREVIEW_CERT_SHA256" | tr -d ':' | tr '[:upper:]' '[:lower:]')
+          [[ "$EXPECTED" =~ ^[0-9a-f]{64}$ && "$ACTUAL" == "$EXPECTED" ]] || { echo "::error::Preview signing certificate does not match the pinned fingerprint."; exit 1; }
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: steps.preview_sign.outputs.ready == 'true'
+        with:
+          name: deutschnivo-native-preview-installable
+          path: ${{ runner.temp }}/deutschnivo-installable/*.apk
+          if-no-files-found: error
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         with:
-          name: deutschnivo-native-preview-debug-only
-          path: |
-            native-android-preview/app/build/outputs/apk/debug/app-debug.apk
-            native-android-preview/app/build/reports/lint-results-debug.html
+          name: native-preview-lint-report
+          path: native-android-preview/app/build/reports/lint-results-debug.html
           retention-days: 7
