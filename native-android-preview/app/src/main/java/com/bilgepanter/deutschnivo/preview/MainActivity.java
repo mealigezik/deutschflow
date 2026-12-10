@@ -348,12 +348,12 @@ public final class MainActivity extends Activity {
     }
     void study(){
         if(cards.isEmpty()){add(content,label(tr("Yerel kelime kataloğu yüklenemedi."),20,WHITE,true),20);return;}
-        activeCard=cards.get(cursor);faceColors=AuroraPalette.colors(val(activeCard,"category"));
+        activeCard=cards.get(cursor);faceColors=AuroraPalette.cardColors(cursor,cards.size());
         int screenWidth=getResources().getConfiguration().screenWidthDp, screenHeight=getResources().getConfiguration().screenHeightDp;
         cardHeight=Math.max(150,Math.min(250,Math.min(Math.round((screenWidth-48)*.687f),screenHeight-465)));
         content.setPadding(dp(22),dp(12),dp(22),dp(18));daily(content);
         LinearLayout meta=row();meta.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-        LinearLayout info=column();if(testdafRoute())add(info,label("TestDaF · B2 / C1",14,light?0xff3d5982:faceColors[2],true),0);
+        LinearLayout info=column();if(testdafRoute())add(info,label("TestDaF · B2 / C1",14,light?0xff3d5982:AuroraPalette.colors(val(activeCard,"category"))[2],true),0);
         add(info,label(categoryName(activeCard),12,MUTED,false),3);
         meta.addView(info,new LinearLayout.LayoutParams(0,-2,1));
         LinearLayout guide=column();guide.setGravity(Gravity.END);
@@ -467,7 +467,28 @@ public final class MainActivity extends Activity {
     void cardSwipe(CardGesture.Direction direction){if(flipping)return;switch(direction){case LEFT:move(1);break;case RIGHT:move(-1);break;case UP:showAnswer(true);break;case DOWN:showAnswer(false);break;default:break;}}
     void addChoice(LinearLayout row,Button button,boolean gap){LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);if(gap)lp.leftMargin=dp(8);row.addView(button,lp);}
     void detail(LinearLayout p,String heading,String value){if(value.trim().isEmpty())return;add(p,label(heading,13,GOLD,true),16);add(p,label(value,17,WHITE,false),4);}
-    void move(int delta){if(cards.isEmpty()||flipping)return;clearFeedback();cursor=(cursor+delta+cards.size())%cards.size();revealed=false;save();render();}
+    void move(int delta){
+        if(cards.size()<2||flipping||page!=1)return;
+        final SwipeCardSurface outgoing=activeFace;
+        if(!animate()||outgoing==null||!outgoing.isAttachedToWindow()){advanceCard(delta);return;}
+        flipping=true;
+        final int direction=delta>0?1:-1;
+        final float distance=Math.min(dp(82),outgoing.getWidth()*.30f);
+        outgoing.animate().translationX(-direction*distance).alpha(0f).scaleX(.92f).scaleY(.92f)
+            .setInterpolator(new android.view.animation.AccelerateInterpolator()).setDuration(105)
+            .withEndAction(()->{
+                if(activeFace!=outgoing||page!=1||!outgoing.isAttachedToWindow())return;
+                advanceCard(delta);
+                final SwipeCardSurface incoming=activeFace;
+                if(incoming==null)return;
+                flipping=true;
+                incoming.setTranslationX(direction*distance);incoming.setAlpha(.60f);incoming.setScaleX(.96f);incoming.setScaleY(.96f);
+                incoming.animate().translationX(0).alpha(1f).scaleX(1f).scaleY(1f)
+                    .setInterpolator(new android.view.animation.DecelerateInterpolator()).setDuration(125)
+                    .withEndAction(()->{if(activeFace==incoming)flipping=false;}).start();
+            }).start();
+    }
+    void advanceCard(int delta){clearFeedback();cursor=Math.floorMod(cursor+delta,cards.size());revealed=false;save();render();}
     void save(){prefs.edit().putInt("cursor",cursor).putString("cursor_id",cards.isEmpty()?"":val(cards.get(cursor),"id")).apply();}
     void speak(String word){if(ttsReady)tts.speak(word,TextToSpeech.QUEUE_FLUSH,null,"deutsch-nivo-word");else Toast.makeText(this,tr("Almanca ses desteği bulunamadı."),Toast.LENGTH_SHORT).show();}
     void vocabulary(){
