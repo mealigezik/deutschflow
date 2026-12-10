@@ -1,0 +1,57 @@
+name: DeutschNivo catalog availability and public backup
+on:
+  push:
+    branches: [release/native-0.0.0.0.1]
+    paths:
+      - '.github/workflows/native-catalog-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read public catalog and validate its data contract
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, urllib.request, urllib.parse, hashlib
+          p=pathlib.Path('native-android-preview/app/src/main/assets/public-endpoint.properties')
+          cfg=dict(line.strip().split('=',1) for line in p.read_text().splitlines() if '=' in line and not line.lstrip().startswith('#'))
+          origin=cfg['origin']
+          key=cfg['key']
+          assert origin=='https://cciwxluamfmywgqlsqbw.supabase.co'
+          assert key.startswith('sb_publishable_')
+          rows=[]; last=0
+          for _ in range(101):
+              params=urllib.parse.urlencode(dict(select='id,word,meaning,explanation,syn,coll,example,category,priority,owner_id',owner_id='is.null',id=f'gt.{last}',order='id.asc',limit=200))
+              req=urllib.request.Request(origin+'/rest/v1/deutschakademie_cards?'+params,headers={'apikey':key,'Accept':'application/json'})
+              with urllib.request.urlopen(req,timeout=30) as resp:
+                  assert resp.status==200
+                  chunk=json.load(resp)
+              assert len(chunk)<=200
+              for row in chunk:
+                  assert 'owner_id' in row and row['owner_id'] is None
+                  assert isinstance(row['id'],int) and row['id']>last and row['word'] and row['meaning']
+                  last=row['id']; rows.append(row)
+              if len(chunk)<200: break
+          else: raise RuntimeError('Catalog pagination limit exceeded')
+          assert 0<len(rows)<=20000
+          out=pathlib.Path('catalog-backup');out.mkdir()
+          file=out/'shared-catalog.json'
+          file.write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding='utf-8')
+          (out/'SHA256SUMS.txt').write_text(hashlib.sha256(file.read_bytes()).hexdigest()+'  shared-catalog.json\n')
+          print('Public catalog HTTP test successful:',len(rows),'shared rows; 0 private rows.')
+          PY
+      - name: Check existing hosting without changing DNS or publishing
+        continue-on-error: true
+        run: |
+          for URL in https://deutschnivo.bilgepanter.com/ https://deutschnivo.bilgepanter.com/.well-known/assetlinks.json; do
+            curl --fail --silent --show-error --location --max-time 25 --output /dev/null --write-out '%{http_code} %{url_effective}\n' "$URL"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DeutschNivo-shared-catalog-backup
+          path: catalog-backup/
+          retention-days: 7
+          if-no-files-found: error
