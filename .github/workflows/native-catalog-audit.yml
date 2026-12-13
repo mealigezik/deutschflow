@@ -22,6 +22,13 @@ jobs:
           key=cfg['key']
           assert origin=='https://cciwxluamfmywgqlsqbw.supabase.co'
           assert key.startswith('sb_publishable_')
+          # An explicit anonymous probe must return no private card IDs.
+          probe=urllib.parse.urlencode(dict(select='id',owner_id='not.is.null',limit=1))
+          req=urllib.request.Request(origin+'/rest/v1/deutschakademie_cards?'+probe,headers={'apikey':key,'Accept':'application/json'})
+          with urllib.request.urlopen(req,timeout=30) as resp:
+              assert resp.status==200
+              assert json.load(resp)==[], 'Anonymous private-card visibility detected'
+          print('Anonymous private-row probe: PASS (no visible rows)',flush=True)
           rows=[]; last=0
           for _ in range(101):
               params=urllib.parse.urlencode(dict(select='id,word,meaning,explanation,syn,coll,example,category,priority,owner_id',owner_id='is.null',id=f'gt.{last}',order='id.asc',limit=200))
