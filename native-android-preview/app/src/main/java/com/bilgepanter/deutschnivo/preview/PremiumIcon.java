@@ -16,7 +16,7 @@ final class PremiumIcon extends Drawable {
  case "spark":line(c,12,2,15,9,22,12,15,15,12,22,9,15,2,12,9,9,12,2);break;
  case "globe":circle(c,12,12,9);c.drawOval(8,3,16,21,p);line(c,3,12,21,12);break;
  case "sun":circle(c,12,12,4);for(int i=0;i<8;i++){double a=i*Math.PI/4;line(c,12+(float)Math.cos(a)*7,12+(float)Math.sin(a)*7,12+(float)Math.cos(a)*10,12+(float)Math.sin(a)*10);}break;
- case "moon":c.drawArc(3,3,21,21,55,265,false,p);c.drawArc(10,1,24,17,70,165,false,p);break;
+ case "moon":{Path moon=new Path();moon.moveTo(20.8f,13.2f);moon.cubicTo(20.2f,18.1f,16.3f,21,12,21);moon.cubicTo(7,21,3,17,3,12);moon.cubicTo(3,7.7f,6.1f,3.8f,10.8f,3.2f);moon.cubicTo(9.4f,6.1f,10.1f,9.3f,12.4f,11.6f);moon.cubicTo(14.7f,13.9f,17.9f,14.6f,20.8f,13.2f);moon.close();c.drawPath(moon,p);break;}
  case "account":circle(c,12,7,3.5f);c.drawArc(4,13,20,25,180,180,false,p);break;
  case "left":line(c,15,6,9,12,15,18);break;case "right":line(c,9,6,15,12,9,18);break;
  case "up":line(c,6,15,12,9,18,15);break;case "down":line(c,6,9,12,15,18,9);break;
