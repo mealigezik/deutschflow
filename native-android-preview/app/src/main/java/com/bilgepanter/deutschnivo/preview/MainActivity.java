@@ -124,7 +124,7 @@ public final class MainActivity extends Activity {
         });
         if(android.os.Build.VERSION.SDK_INT>=30) getWindow().setDecorFitsSystemWindows(false);
         setContentView(root); applyTheme(); root.requestApplyInsets();
-        tts=new TextToSpeech(this,status->{if(status==TextToSpeech.SUCCESS && tts!=null) ttsReady=tts.setLanguage(Locale.GERMAN)>=TextToSpeech.LANG_AVAILABLE;});
+        tts=new TextToSpeech(this,status->catalogHandler.post(()->{if(!isDestroyed()&&status==TextToSpeech.SUCCESS&&tts!=null)configureGermanVoice();}));
         render();
     }
     @Override protected void onResume(){
@@ -555,7 +555,36 @@ public final class MainActivity extends Activity {
     }
     void advanceCard(int delta){clearFeedback();cursor=Math.floorMod(cursor+delta,cards.size());revealed=false;save();render();}
     void save(){prefs.edit().putInt("cursor",cursor).putString("cursor_id",cards.isEmpty()?"":val(cards.get(cursor),"id")).apply();}
-    void speak(String word){if(ttsReady)tts.speak(word,TextToSpeech.QUEUE_FLUSH,null,"deutsch-nivo-word");else Toast.makeText(this,tr("Almanca ses desteği bulunamadı."),Toast.LENGTH_SHORT).show();}
+    // Prefer installed, high-quality German voices; never require network speech.
+    void configureGermanVoice(){
+        ttsReady=false;
+        try {
+            if(tts.setLanguage(Locale.GERMANY)<TextToSpeech.LANG_AVAILABLE &&
+               tts.setLanguage(Locale.GERMAN)<TextToSpeech.LANG_AVAILABLE)return;
+            android.speech.tts.Voice best=null;
+            Set<android.speech.tts.Voice> available=tts.getVoices();
+            if(available!=null)for(android.speech.tts.Voice voice:available){
+                if(voice==null||voice.isNetworkConnectionRequired()||!Locale.GERMAN.getLanguage().equals(voice.getLocale().getLanguage()))continue;
+                if(voice.getFeatures()!=null&&voice.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED))continue;
+                if(best==null||compareGermanVoice(voice,best)>0)best=voice;
+            }
+            if(best!=null)tts.setVoice(best);
+            tts.setSpeechRate(.92f);
+            ttsReady=true;
+        }catch(RuntimeException e){android.util.Log.w("DeutschNivoNative","German voice configuration unavailable");}
+    }
+    static int compareGermanVoice(android.speech.tts.Voice a,android.speech.tts.Voice b){
+        int q=Integer.compare(a.getQuality(),b.getQuality());if(q!=0)return q;
+        int country=Boolean.compare("DE".equals(a.getLocale().getCountry()),"DE".equals(b.getLocale().getCountry()));if(country!=0)return country;
+        int latency=Integer.compare(b.getLatency(),a.getLatency());if(latency!=0)return latency;
+        return b.getName().compareTo(a.getName());
+    }
+    void speak(String word){
+        if(!ttsReady||tts==null){Toast.makeText(this,tr("Almanca ses desteği bulunamadı."),Toast.LENGTH_SHORT).show();return;}
+        if(word==null||word.trim().isEmpty())return;
+        if(tts.speak(word,TextToSpeech.QUEUE_FLUSH,null,"deutsch-nivo-word")==TextToSpeech.ERROR)
+            Toast.makeText(this,tr("Almanca ses desteği bulunamadı."),Toast.LENGTH_SHORT).show();
+    }
     void vocabulary(){
         String heading=gradeFilter!=null?gradeTitle(gradeFilter):legacyFilter?tr("Eski değerlendirmeler"):tr("Kelime bankası");
         add(content,label(heading,25,WHITE,true),10);
