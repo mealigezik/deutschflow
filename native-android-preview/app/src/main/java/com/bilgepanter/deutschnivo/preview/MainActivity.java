@@ -29,6 +29,8 @@ public final class MainActivity extends Activity {
     final ArrayList<String> sessionIds=new ArrayList<>();
     String sessionTitle="";
     boolean reverseCards=false, visualHints=true;
+    float germanSpeechRate=.92f;
+    String preferredGermanVoice="";
     final String[] hintKeys={"","mountain","fork","sprout","balance","link","clock","shield","book","home","check"};
     String hintKey(JSONObject card){
         if(card.has("hint_symbol")){String explicit=val(card,"hint_symbol");if(Arrays.asList(hintKeys).contains(explicit))return explicit;}
@@ -157,7 +159,7 @@ public final class MainActivity extends Activity {
     static String csvCell(String text){String trimmed=text.trim();if(!trimmed.isEmpty()&&"=+-@".indexOf(trimmed.charAt(0))>=0||text.startsWith("\t")||text.startsWith("\r")||text.startsWith("\n"))text="'"+text;return "\""+text.replace("\"","\"\"")+"\"";}
     @Override protected void onActivityResult(int requestCode,int resultCode,android.content.Intent data){
         super.onActivityResult(requestCode,resultCode,data);if(requestCode!=EXPORT_PERSONAL||resultCode!=RESULT_OK||data==null||data.getData()==null)return;
-        String[] fields={"word","meaning","meaning_language","explanation","syn","coll","example","cefr_level","hint_symbol","plural","present","preterite","perfect","valency","pos"};StringBuilder csv=new StringBuilder(String.join(",",fields)).append("\r\n");
+        String[] fields={"word","meaning","meaning_language","explanation","syn","coll","example","cefr_level","hint_symbol","plural","present","preterite","perfect","valency","pos"};StringBuilder csv=new StringBuilder(android.text.TextUtils.join(",",fields)).append("\r\n");
         for(JSONObject card:personalCards){for(int i=0;i<fields.length;i++){if(i>0)csv.append(',');csv.append(csvCell(val(card,fields[i])));}csv.append("\r\n");}
         try(OutputStream out=getContentResolver().openOutputStream(data.getData())){if(out==null)throw new IOException("No output");out.write(csv.toString().getBytes(StandardCharsets.UTF_8));Toast.makeText(this,tr("Kaydedildi"),Toast.LENGTH_SHORT).show();}catch(IOException|SecurityException e){Toast.makeText(this,ui("Dışa aktarılamadı","Export fehlgeschlagen","Export failed"),Toast.LENGTH_LONG).show();}
     }
@@ -210,6 +212,16 @@ public final class MainActivity extends Activity {
     final HashSet<String> practiceDays=new HashSet<>(), todayCards=new HashSet<>();
     String practiceDate="", ratedId="";
     ReviewScheduler.Rating feedbackRating=null;
+    final class UndoState {
+        final String id,day;
+        final ReviewScheduler.State state;
+        final ReviewScheduler.Rating grade;
+        final boolean wasLearned;
+        final HashSet<String> days,today,earned;
+        UndoState(String id){this.id=id;day=practiceDate;state=reviews.get(id);grade=lastGrades.get(id);wasLearned=learned.contains(id);days=new HashSet<>(practiceDays);today=new HashSet<>(todayCards);earned=new HashSet<>(achievements);}
+        void restore(){if(state==null)reviews.remove(id);else reviews.put(id,state);if(grade==null)lastGrades.remove(id);else lastGrades.put(id,grade);if(wasLearned)learned.add(id);else learned.remove(id);practiceDate=day;practiceDays.clear();practiceDays.addAll(days);todayCards.clear();todayCards.addAll(today);achievements.clear();achievements.addAll(earned);}
+    }
+    UndoState undoState;
     SwipeCardSurface activeFace;
     LinearLayout answerDetails, ratingsArea; boolean expandedDetails=false; int cardHeight=234;
     int[] faceColors;
@@ -228,7 +240,7 @@ public final class MainActivity extends Activity {
     }
     void toggleTheme(){light=!light;prefs.edit().putBoolean("aurora_light",light).apply();applyTheme();render();}
     AlertDialog.Builder dialog(){return new AlertDialog.Builder(this,light?android.R.style.Theme_Material_Light_Dialog_Alert:android.R.style.Theme_Material_Dialog_Alert);}
-    void clearFeedback(){ratedId="";feedbackRating=null;expandedDetails=false;}
+    void clearFeedback(){ratedId="";feedbackRating=null;expandedDetails=false;undoState=null;}
     void reward(ReviewScheduler.Rating rating){if(haptics&&activeFace!=null)activeFace.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);if(soundEffects&&(rating==ReviewScheduler.Rating.GOOD||rating==ReviewScheduler.Rating.EASY)){try{if(feedbackTone==null)feedbackTone=new android.media.ToneGenerator(android.media.AudioManager.STREAM_MUSIC,30);feedbackTone.startTone(android.media.ToneGenerator.TONE_PROP_ACK,120);}catch(RuntimeException ignored){}}}
     
     final ArrayList<JSONObject> cards = new ArrayList<>();
@@ -294,6 +306,7 @@ public final class MainActivity extends Activity {
         quizAnswered=prefs.getInt("quiz_answered",0);quizCorrect=prefs.getInt("quiz_correct",0);
         catalog=new CatalogRepository(this);
         DAILY_GOAL=prefs.getInt("daily_goal_v1",20);if(!Arrays.asList(10,20,30,50).contains(DAILY_GOAL))DAILY_GOAL=20;
+        preferredGermanVoice=prefs.getString("german_voice_v1","");germanSpeechRate=prefs.getFloat("german_rate_v1",.92f);
         reverseCards=prefs.getBoolean("reverse_cards_v1",false);visualHints=prefs.getBoolean("visual_hints_v1",true);favoriteIds.addAll(prefs.getStringSet("favorite_ids_v1",Collections.emptySet()));loadPersonal();loadCollections();
         loadCatalog();
         cursor=cards.isEmpty()?0:Math.min(Math.max(0,prefs.getInt("cursor",0)),cards.size()-1);
@@ -403,16 +416,20 @@ public final class MainActivity extends Activity {
         startSession(new ArrayList<>(due.subList(0,Math.min(DAILY_GOAL,due.size()))),tr("Bugünkü çalışma"));
     }
     void rate(JSONObject card,ReviewScheduler.Rating rating){
-        String id=val(card,"id");if(id.equals(ratedId)||flipping)return;ReviewScheduler.State old=reviews.get(id);ReviewScheduler.Rating oldGrade=lastGrades.get(id);boolean oldLearned=learned.contains(id);
-        ReviewScheduler.State state=ReviewScheduler.review(old,rating,System.currentTimeMillis());
+        String id=val(card,"id");if(id.equals(ratedId)||flipping)return;
+        syncDay();UndoState before=new UndoState(id);
+        ReviewScheduler.State state=ReviewScheduler.review(before.state,rating,System.currentTimeMillis());
         reviews.put(id,state);lastGrades.put(id,rating);if(rating==ReviewScheduler.Rating.GOOD||rating==ReviewScheduler.Rating.EASY)learned.add(id);else if(rating==ReviewScheduler.Rating.AGAIN)learned.remove(id);
-        if(!saveReviews()){
-            if(old==null)reviews.remove(id);else reviews.put(id,old);if(oldGrade==null)lastGrades.remove(id);else lastGrades.put(id,oldGrade);
-            if(oldLearned)learned.add(id);else learned.remove(id);
-            Toast.makeText(this,tr("İlerleme kaydedilemedi. Yeniden dene."),Toast.LENGTH_LONG).show();return;
-        }
-        recordPractice(id);updateAchievements();ratedId=id;feedbackRating=rating;reward(rating);
-        renderRatings();updateDailyLabel();
+        todayCards.add(id);practiceDays.add(practiceDate);collectAchievements();
+        if(!saveReviews()){before.restore();Toast.makeText(this,tr("İlerleme kaydedilemedi. Yeniden dene."),Toast.LENGTH_LONG).show();return;}
+        undoState=before;ratedId=id;feedbackRating=rating;reward(rating);renderRatings();updateDailyLabel();
+    }
+    void undoRating(){
+        if(undoState==null||activeCard==null||!undoState.id.equals(val(activeCard,"id"))||flipping)return;
+        if(!undoState.day.equals(dayKey(System.currentTimeMillis()))){undoState=null;renderRatings();return;}
+        UndoState after=new UndoState(undoState.id);undoState.restore();
+        if(!saveReviews()){after.restore();Toast.makeText(this,tr("İlerleme kaydedilemedi. Yeniden dene."),Toast.LENGTH_LONG).show();return;}
+        clearFeedback();renderRatings();updateDailyLabel();
     }
     boolean saveReviews(){
         JSONObject all=new JSONObject();
@@ -421,7 +438,7 @@ public final class MainActivity extends Activity {
                 ReviewScheduler.State s=e.getValue();
                 all.put(e.getKey(),new JSONObject().put("due",s.due).put("interval",s.interval).put("last",s.last).put("stability",s.stability).put("difficulty",s.difficulty).put("reviews",s.reviews).put("correct",s.correct).put("lastRating",lastGrades.containsKey(e.getKey())?lastGrades.get(e.getKey()).name():""));
             }
-            return prefs.edit().putString("review_state",all.toString()).putStringSet("learned",new HashSet<>(learned)).commit();
+            return prefs.edit().putString("review_state",all.toString()).putStringSet("learned",new HashSet<>(learned)).putString("aurora_day",practiceDate).putStringSet("aurora_days",new HashSet<>(practiceDays)).putStringSet("aurora_today_cards",new HashSet<>(todayCards)).putStringSet("learning_achievements",new HashSet<>(achievements)).commit();
         }catch(JSONException e){return false;}
     }
     int dp(float d){return Math.round(d*getResources().getDisplayMetrics().density);}
@@ -540,6 +557,7 @@ public final class MainActivity extends Activity {
         add(settings,action(ui("Günlük hedef","Tagesziel","Daily goal")+" · "+DAILY_GOAL,false,this::chooseDailyGoal),8);
         Switch direction=new Switch(this);direction.setText(ui("Ters yönlü kartlar","Umgekehrte Karten","Reverse cards"));direction.setTextColor(WHITE);direction.setChecked(reverseCards);direction.setMinHeight(dp(48));direction.setOnCheckedChangeListener((v,on)->{reverseCards=on;prefs.edit().putBoolean("reverse_cards_v1",on).apply();});add(settings,direction,8);
         hintSetting(settings);
+        add(settings,action(ui("Almanca ses ayarları","Deutsche Stimme","German voice settings"),false,this::voiceSettings),8);
         add(settings,action(privacyLabel(),false,this::openPrivacyPolicy),12);
     }
     private static final String PRIVACY_URL="https://deutschnivo.bilgepanter.com/kelime/privacy.html";
@@ -579,7 +597,8 @@ public final class MainActivity extends Activity {
     int reviewedCount(){int n=0;for(JSONObject c:cards)if(reviews.containsKey(val(c,"id")))n++;return n;}
     int gradeCount(ReviewScheduler.Rating g){int n=0;for(JSONObject c:cards)if(lastGrades.get(val(c,"id"))==g)n++;return n;}
     int unknownGradeCount(){int n=0;for(JSONObject c:cards){String id=val(c,"id");if(reviews.containsKey(id)&&!lastGrades.containsKey(id))n++;}return n;}
-    void updateAchievements(){int before=achievements.size();if(reviewedCount()>0)achievements.add("first");if(todayCards.size()>=DAILY_GOAL)achievements.add("daily");if(streak()>=3)achievements.add("three");if(streak()>=7)achievements.add("seven");if(reviewedCount()>=100)achievements.add("hundred");if(achievements.size()!=before)prefs.edit().putStringSet("learning_achievements",new HashSet<>(achievements)).apply();}
+    void collectAchievements(){if(reviewedCount()>0)achievements.add("first");if(todayCards.size()>=DAILY_GOAL)achievements.add("daily");if(streak()>=3)achievements.add("three");if(streak()>=7)achievements.add("seven");if(reviewedCount()>=100)achievements.add("hundred");}
+    void updateAchievements(){int before=achievements.size();collectAchievements();if(achievements.size()!=before)prefs.edit().putStringSet("learning_achievements",new HashSet<>(achievements)).apply();}
     void practiceSummary(LinearLayout p){daily(p);LinearLayout r=row();
         TextView streakLabel=label(streak()+" "+tr("gün")+" · "+tr("Çalışma serisi"),15,WHITE,true);r.addView(streakLabel,new LinearLayout.LayoutParams(0,-2,1));
         TextView milestone=label(reviewedCount()+" "+tr("Çalışılan kartlar"),14,GOLD,true);milestone.setGravity(Gravity.END);r.addView(milestone,new LinearLayout.LayoutParams(0,-2,1));add(p,r,10);}
@@ -672,6 +691,7 @@ public final class MainActivity extends Activity {
             String message=feedbackRating==ReviewScheduler.Rating.AGAIN?"Bir daha deneyelim.":feedbackRating==ReviewScheduler.Rating.HARD?"İlerliyorsun!":feedbackRating==ReviewScheduler.Rating.GOOD?"İyi hatırladın!":"Harika hatırladın!";
             TextView feedback=label((good?"✓  ":"↻  ")+tr(message),13,light?(good?0xff24684d:0xff805600):(good?MINT:0xffe6ad9c),true);feedback.setGravity(Gravity.CENTER);add(p,feedback,7);
             if(animate()){feedback.setAlpha(.5f);feedback.animate().alpha(1).setDuration(280).start();}
+            if(undoState!=null)add(p,action(ui("Değerlendirmeyi geri al","Bewertung rückgängig","Undo rating"),false,this::undoRating),5);
         }
     }
     void grade(LinearLayout r,String key,String name,ReviewScheduler.Rating value,int color,JSONObject card,boolean rated){
@@ -764,12 +784,27 @@ public final class MainActivity extends Activity {
             if(available!=null)for(android.speech.tts.Voice voice:available){
                 if(voice==null||voice.isNetworkConnectionRequired()||!Locale.GERMAN.getLanguage().equals(voice.getLocale().getLanguage()))continue;
                 if(voice.getFeatures()!=null&&voice.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED))continue;
+                if(voice.getName().equals(preferredGermanVoice)){best=voice;break;}
                 if(best==null||compareGermanVoice(voice,best)>0)best=voice;
             }
             if(best!=null)tts.setVoice(best);
-            tts.setSpeechRate(.92f);
+            tts.setSpeechRate(germanSpeechRate);
             ttsReady=true;
         }catch(RuntimeException e){android.util.Log.w("DeutschNivoNative","German voice configuration unavailable");}
+    }
+    void voiceSettings(){
+        openStudy(ui("Almanca ses ayarları","Deutsche Stimme","German voice settings"),p->{
+            ArrayList<android.speech.tts.Voice> voices=new ArrayList<>();
+            if(ttsReady&&tts!=null){Set<android.speech.tts.Voice> all=tts.getVoices();if(all!=null)for(android.speech.tts.Voice voice:all)if(voice!=null&&!voice.isNetworkConnectionRequired()&&voice.getLocale().getLanguage().equals("de")&&(voice.getFeatures()==null||!voice.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)))voices.add(voice);}
+            voices.sort((a,b)->compareGermanVoice(b,a));
+            ArrayList<String> names=new ArrayList<>();names.add(ui("Otomatik: en iyi cihaz sesi","Automatisch: beste Gerätestimme","Automatic: best device voice"));int selected=0;
+            for(int i=0;i<voices.size();i++){android.speech.tts.Voice voice=voices.get(i);names.add(voice.getName()+" · "+voice.getLocale().toLanguageTag()+" · "+voice.getQuality());if(voice.getName().equals(preferredGermanVoice))selected=i+1;}
+            add(p,action(names.get(selected),false,()->dialog().setTitle(ui("Ses seç","Stimme wählen","Select voice")).setItems(names.toArray(new String[0]),(d,i)->{preferredGermanVoice=i==0?"":voices.get(i-1).getName();prefs.edit().putString("german_voice_v1",preferredGermanVoice).apply();if(tts!=null)configureGermanVoice();voiceSettings();}).show()),8);
+            String[] rates={"0.75×","0.92×","1.00×","1.15×"};float[] values={.75f,.92f,1f,1.15f};
+            add(p,action(ui("Konuşma hızı","Sprechtempo","Speech speed")+" · "+germanSpeechRate,false,()->dialog().setTitle(ui("Konuşma hızı","Sprechtempo","Speech speed")).setItems(rates,(d,i)->{germanSpeechRate=values[i];prefs.edit().putFloat("german_rate_v1",germanSpeechRate).apply();if(ttsReady&&tts!=null)tts.setSpeechRate(germanSpeechRate);voiceSettings();}).show()),8);
+            add(p,action(ui("Örnek sesi dinle","Stimmprobe anhören","Listen to sample"),true,()->speak("Guten Tag! Gemeinsam lernen wir jeden Tag ein bisschen Deutsch.")),8);
+            add(p,label(ui("Ses kalitesi cihazda yüklü Almanca seslere bağlıdır.","Die Qualität hängt von den installierten deutschen Stimmen ab.","Voice quality depends on installed German voices."),12,MUTED,false),10);
+        });
     }
     static int compareGermanVoice(android.speech.tts.Voice a,android.speech.tts.Voice b){
         int q=Integer.compare(a.getQuality(),b.getQuality());if(q!=0)return q;
@@ -825,6 +860,11 @@ public final class MainActivity extends Activity {
         AlertDialog d=dialog().setTitle(heading).setView(sc).setNegativeButton(tr("Geri"),null).create();studyDialog=d;
         d.setOnDismissListener(x->{if(studyDialog==d){studyDialog=null;if(tts!=null)tts.stop();}});d.show();
     }
+    void reportWord(JSONObject card){
+        String id=isPersonal(card)?"":val(card,"id");String text=ui("Kelime: ","Wort: ","Word: ")+val(card,"word")+(id.isEmpty()?"":"\nCard ID: "+id)+"\n\n"+ui("Hata açıklaması:","Fehlerbeschreibung:","Describe the error:");
+        String address="mailto:bilgepanter@gmail.com?subject="+android.net.Uri.encode("DeutschNivo vocabulary feedback")+"&body="+android.net.Uri.encode(text);
+        try{startActivity(new android.content.Intent(android.content.Intent.ACTION_SENDTO,android.net.Uri.parse(address)));}catch(android.content.ActivityNotFoundException e){Toast.makeText(this,ui("E-posta uygulaması bulunamadı","Keine E-Mail-App verfügbar","No email app available"),Toast.LENGTH_LONG).show();}
+    }
     void openDeep(JSONObject card){
         openStudy(tr("Derin öğren"),p->{
             audioHeading(p,wordType(card).isEmpty()?tr("Kart"):wordType(card),val(card,"word"),0);
@@ -841,6 +881,7 @@ public final class MainActivity extends Activity {
             TextView mark=iconAction("bookmark",tr(deepSaved.contains(id)?"Çalışma listemden çıkar":"Çalışma listeme ekle"),GOLD,()->{if(!deepSaved.add(id))deepSaved.remove(id);prefs.edit().putStringSet("deep_saved",new HashSet<>(deepSaved)).apply();openDeep(card);});add(p,mark,12);
             add(p,iconAction("spark",favoriteIds.contains(id)?ui("Favoriden çıkar","Favorit entfernen","Remove favorite"):ui("Favoriye ekle","Als Favorit markieren","Add favorite"),GOLD,()->{toggleFavorite(card);openDeep(card);}),8);
             add(p,action(ui("Koleksiyonlara ekle","Zu Sammlungen hinzufügen","Add to collections"),false,()->editMembership(card)),8);
+            add(p,action(ui("Kelime hatası bildir","Wortfehler melden","Report word error"),false,()->reportWord(card)),8);
             if(isPersonal(card)){add(p,action(ui("Kelimeyi düzenle","Wort bearbeiten","Edit word"),false,()->{closeStudy();editPersonal(card);}),8);add(p,action(ui("Kelimeyi sil","Wort löschen","Delete word"),false,()->confirmDeletePersonal(card)),8);}
             add(p,iconAction("quiz",tr("Mini quiz"),WHITE,()->openQuiz(Collections.singletonList(card),true)),8);
         });
