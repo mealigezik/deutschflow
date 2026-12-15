@@ -48,6 +48,21 @@ public final class MainActivity extends Activity {
             default:return "";
         }
     }
+    static final int REMINDER_PERMISSION=1403;
+    void reminderSetting(LinearLayout p){
+        Switch sw=new Switch(this);sw.setText(ui("Günlük hatırlatma","Tägliche Erinnerung","Daily reminder"));sw.setTextColor(WHITE);sw.setMinHeight(dp(48));sw.setChecked(prefs.getBoolean(StudyReminderReceiver.ENABLED,false)&&StudyReminderReceiver.permitted(this));
+        sw.setOnCheckedChangeListener((v,on)->{
+            if(on&&android.os.Build.VERSION.SDK_INT>=33&&checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)!=android.content.pm.PackageManager.PERMISSION_GRANTED){requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS},REMINDER_PERMISSION);return;}
+            if(on&&!StudyReminderReceiver.permitted(this)){Toast.makeText(this,ui("Bildirim iznini cihaz ayarlarından aç.","Aktiviere Benachrichtigungen in den Geräteeinstellungen.","Enable notifications in device settings."),Toast.LENGTH_LONG).show();sw.setChecked(false);return;}
+            prefs.edit().putBoolean(StudyReminderReceiver.ENABLED,on).apply();StudyReminderReceiver.schedule(this);
+        });add(p,sw,8);
+        int h=prefs.getInt(StudyReminderReceiver.HOUR,19),m=prefs.getInt(StudyReminderReceiver.MINUTE,0);
+        add(p,action(ui("Hatırlatma saati","Erinnerungszeit","Reminder time")+" · "+String.format(Locale.ROOT,"%02d:%02d",h,m),false,()->new android.app.TimePickerDialog(this,(view,hour,minute)->{prefs.edit().putInt(StudyReminderReceiver.HOUR,hour).putInt(StudyReminderReceiver.MINUTE,minute).apply();StudyReminderReceiver.schedule(this);render();},h,m,true).show()),6);
+    }
+    @Override public void onRequestPermissionsResult(int requestCode,String[] permissions,int[] results){
+        super.onRequestPermissionsResult(requestCode,permissions,results);
+        if(requestCode==REMINDER_PERMISSION){prefs.edit().putBoolean(StudyReminderReceiver.ENABLED,results.length>0&&results[0]==android.content.pm.PackageManager.PERMISSION_GRANTED&&StudyReminderReceiver.permitted(this)).apply();StudyReminderReceiver.schedule(this);render();}
+    }
     void hintSetting(LinearLayout p){
         Switch sw=new Switch(this);sw.setText(ui("Görsel ipuçları","Bildhinweise","Visual hints"));sw.setTextColor(WHITE);sw.setChecked(visualHints);sw.setMinHeight(dp(48));sw.setOnCheckedChangeListener((v,on)->{visualHints=on;prefs.edit().putBoolean("visual_hints_v1",on).apply();});add(p,sw,8);
     }
@@ -325,6 +340,7 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onResume(){
         super.onResume();
+        StudyReminderReceiver.schedule(this);
         catalogHandler.removeCallbacks(catalogTick);
         catalogHandler.postDelayed(catalogTick,1500);
     }
@@ -557,6 +573,7 @@ public final class MainActivity extends Activity {
         add(settings,action(ui("Günlük hedef","Tagesziel","Daily goal")+" · "+DAILY_GOAL,false,this::chooseDailyGoal),8);
         Switch direction=new Switch(this);direction.setText(ui("Ters yönlü kartlar","Umgekehrte Karten","Reverse cards"));direction.setTextColor(WHITE);direction.setChecked(reverseCards);direction.setMinHeight(dp(48));direction.setOnCheckedChangeListener((v,on)->{reverseCards=on;prefs.edit().putBoolean("reverse_cards_v1",on).apply();});add(settings,direction,8);
         hintSetting(settings);
+        reminderSetting(settings);
         add(settings,action(ui("Almanca ses ayarları","Deutsche Stimme","German voice settings"),false,this::voiceSettings),8);
         add(settings,action(privacyLabel(),false,this::openPrivacyPolicy),12);
     }
