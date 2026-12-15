@@ -1,0 +1,63 @@
+name: DeutschNivo next-version validation
+on:
+  push:
+    branches: [develop/native-0.0.0.0.2]
+    paths:
+      - 'native-android-preview/**'
+      - '.github/workflows/native-next-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validation:
+    if: github.ref == 'refs/heads/develop/native-0.0.0.0.2'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+      - run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Existing regression tests
+        run: |
+          SRC=native-android-preview/app/src/main/java/com/bilgepanter/deutschnivo/preview
+          TEST=native-android-preview/ci/tests
+          javac -d /tmp/dn-tests "$SRC/ReviewScheduler.java" "$SRC/AuroraPalette.java" "$SRC/CardGesture.java" "$SRC/StudyRoute.java" "$TEST/ReviewSchedulerTest.java" "$TEST/AuroraPaletteTest.java" "$TEST/CardGestureTest.java"
+          java -ea -cp /tmp/dn-tests com.bilgepanter.deutschnivo.preview.ReviewSchedulerTest
+          java -ea -cp /tmp/dn-tests com.bilgepanter.deutschnivo.preview.AuroraPaletteTest
+          java -ea -cp /tmp/dn-tests com.bilgepanter.deutschnivo.preview.CardGestureTest
+      - name: Build isolated debug app and unsigned release; run lint
+        run: gradle -p native-android-preview :app:assembleDebug :app:bundleRelease :app:lintRelease
+      - name: Validate package and release identifiers
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          import zipfile
+          root=Path('native-android-preview/app/build')
+          a='{http://schemas.android.com/apk/res/android}'
+          ms=[(str(p).lower(), ET.parse(p).getroot()) for p in (root/'intermediates').rglob('AndroidManifest.xml') if 'merged' in str(p).lower()]
+          assert any('release' in p and m.get('package')=='com.bilgepanter.deutschnivo' and m.get(a+'versionCode')=='4' and m.get(a+'versionName')=='0.0.0.0.2' for p,m in ms), 'Unexpected release identity'
+          assert any('debug' in p and m.get('package')=='com.bilgepanter.deutschnivo.dev' for p,m in ms), 'Debug package must be isolated'
+          with zipfile.ZipFile(root/'outputs/bundle/release/app-release.aab') as z:
+              assert 'base/manifest/AndroidManifest.xml' in z.namelist()
+              assert all(f'base/assets/vocabulary-{i}.json' in z.namelist() for i in range(1,7))
+          PY
+      - name: Package QA only (no signing secrets and no Play upload)
+        run: |
+          mkdir -p next-qa
+          cp native-android-preview/app/build/outputs/apk/debug/app-debug.apk next-qa/DeutschNivo-next-DEV.apk
+          cp native-android-preview/app/build/outputs/bundle/release/app-release.aab next-qa/DeutschNivo-next-UNSIGNED.aab
+          echo 'Development QA only. Do not publish: pending feature, security and device acceptance checks.' > next-qa/STATUS.txt
+          sha256sum next-qa/*.apk next-qa/*.aab > next-qa/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DeutschNivo-next-QA-only
+          path: next-qa/
+          if-no-files-found: error
+          retention-days: 7
