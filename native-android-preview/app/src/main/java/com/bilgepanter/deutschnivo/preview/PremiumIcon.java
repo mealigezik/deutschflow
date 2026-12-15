@@ -27,6 +27,13 @@ final class PremiumIcon extends Drawable {
  case "bookmark":line(c,6,3,18,3,18,21,12,17,6,21,6,3);break;
  case "calendar":c.drawRoundRect(3,5,21,21,2,2,p);line(c,3,10,21,10);line(c,7,3,7,7);line(c,17,3,17,7);break;
  case "circle":circle(c,12,12,7);break;
+ case "mountain":line(c,2,20,10,7,14,13,17,9,22,20,2,20);line(c,7,12,10,7,13,12);break;
+ case "fork":line(c,12,21,12,13,5,6);line(c,5,6,5,12);line(c,5,6,11,6);line(c,12,13,19,6,13,6);line(c,19,6,19,12);break;
+ case "sprout":{line(c,12,21,12,11);Path leaf=new Path();leaf.moveTo(12,13);leaf.cubicTo(4,13,3,7,3,4);leaf.cubicTo(9,4,12,7,12,13);leaf.moveTo(12,11);leaf.cubicTo(13,5,17,3,21,3);leaf.cubicTo(21,9,17,12,12,11);c.drawPath(leaf,p);break;}
+ case "balance":line(c,12,3,12,21);line(c,7,21,17,21);line(c,3,7,21,7);line(c,6,7,2,16,10,16,6,7);line(c,18,7,14,16,22,16,18,7);break;
+ case "link":{c.save();c.rotate(-42,12,12);c.drawRoundRect(3,8,13,16,4,4,p);c.drawRoundRect(11,8,21,16,4,4,p);c.restore();break;}
+ case "clock":circle(c,12,12,9);line(c,12,6,12,12,16,14);break;
+ case "shield":line(c,12,3,20,6,20,13,17,18,12,21,7,18,4,13,4,6,12,3);line(c,8,12,11,15,16,10);break;
  case "check":line(c,4,12,9,17,20,6);break;
  }c.restore();}
  @Override public int getIntrinsicWidth(){return size;}@Override public int getIntrinsicHeight(){return size;}
