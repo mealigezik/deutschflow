@@ -42,17 +42,21 @@ final class NativeLocale {
         JSONObject row=cards.optJSONObject(card.optString("id"));
         return row!=null&&row.optString("word").equals(card.optString("word"))&&row.optString("source").equals(card.optString("meaning"))?row:null;
     }
+    boolean localCard(JSONObject card){return card.optString("id").startsWith("local:");}
+    String meaningLanguage(JSONObject card){if(!localCard(card))return translated(card)?language:"de";String source=card.optString("meaning_language","tr");if(language.equals(source))return source;return card.optString("explanation").trim().isEmpty()?source:"de";}
     String meaning(JSONObject card){
+        if(localCard(card))return meaningLanguage(card).equals("de")&&!card.optString("meaning_language","tr").equals("de")?card.optString("explanation"):card.optString("meaning");
         if(language.equals("tr"))return card.optString("meaning");
         if(language.equals("de"))return card.optString("explanation");
         JSONObject row=translation(card);
         String s=row==null?"":row.optString("meaning","");
         return s.trim().isEmpty()?card.optString("explanation"):s;
     }
-    boolean translated(JSONObject card){JSONObject row=translation(card);return language.equals("tr")||language.equals("de")||(row!=null&&!row.optString("meaning","").trim().isEmpty());}
+    boolean translated(JSONObject card){if(localCard(card))return language.equals(meaningLanguage(card));JSONObject row=translation(card);return language.equals("tr")||language.equals("de")||(row!=null&&!row.optString("meaning","").trim().isEmpty());}
     String synonyms(JSONObject card){String text=card.optString("syn");return language.equals("tr")?text:text.replaceAll("\\([^)]*\\)","").replaceAll(" +"," ").trim();}
     String example(JSONObject card){
         String original=card.optString("example","");
+        if(localCard(card)){if(language.equals(card.optString("meaning_language","tr")))return original;StringBuilder local=new StringBuilder();for(String line:original.split("\\n")){int split=line.indexOf(" = ");String de=split>=0?line.substring(0,split):line;if(!de.trim().isEmpty()){if(local.length()>0)local.append("\n");local.append(de.trim());}}return local.toString();}
         if(language.equals("tr"))return original;
         JSONObject row=translation(card);
         if(row!=null&&original.equals(row.optString("originalExample"))&&!row.optString("example","").isEmpty())return row.optString("example");
