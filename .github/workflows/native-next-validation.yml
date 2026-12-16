@@ -34,7 +34,7 @@ jobs:
           java -ea -cp /tmp/dn-tests com.bilgepanter.deutschnivo.preview.AuroraPaletteTest
           java -ea -cp /tmp/dn-tests com.bilgepanter.deutschnivo.preview.CardGestureTest
       - name: Build isolated debug app and unsigned release; run lint
-        run: gradle -p native-android-preview :app:assembleDebug :app:bundleRelease :app:lintRelease
+        run: gradle -p native-android-preview :app:assembleDebug :nano:assembleDebug :app:bundleRelease :app:lintRelease
       - name: Validate package and release identifiers
         run: |
           python3 - <<'PY'
@@ -48,14 +48,20 @@ jobs:
           assert any('debug' in p and m.get('package')=='com.bilgepanter.deutschnivo.dev' for p,m in ms), 'Debug package must be isolated'
           with zipfile.ZipFile(root/'outputs/bundle/release/app-release.aab') as z:
               assert 'base/manifest/AndroidManifest.xml' in z.namelist()
+              assert 'nano/manifest/AndroidManifest.xml' in z.namelist()
+              assert any(n.startswith('nano/dex/') and n.endswith('.dex') for n in z.namelist())
+              assert all('base/assets/'+n in z.namelist() for n in ['word-facts.json','native-cloud.json'])
+              assert not any(n.lower().endswith(('.p12','.jks','.keystore','.pem')) for n in z.namelist())
+              assert not any(b'com.google.android.gms.permission.AD_ID' in z.read(n) for n in z.namelist() if n.endswith('/manifest/AndroidManifest.xml'))
               assert all(f'base/assets/vocabulary-{i}.json' in z.namelist() for i in range(1,7))
           PY
       - name: Package QA only (no signing secrets and no Play upload)
         run: |
           mkdir -p next-qa
           cp native-android-preview/app/build/outputs/apk/debug/app-debug.apk next-qa/DeutschNivo-next-DEV.apk
+          cp native-android-preview/nano/build/outputs/apk/debug/nano-debug.apk next-qa/DeutschNivo-next-NANO.apk
           cp native-android-preview/app/build/outputs/bundle/release/app-release.aab next-qa/DeutschNivo-next-UNSIGNED.aab
-          echo 'Development QA only. Do not publish: pending feature, security and device acceptance checks.' > next-qa/STATUS.txt
+          echo 'Install both DEV and NANO APKs together via adb install-multiple on API 26+. Development QA only. Do not publish: pending feature, security and device acceptance checks.' > next-qa/STATUS.txt
           sha256sum next-qa/*.apk next-qa/*.aab > next-qa/SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
