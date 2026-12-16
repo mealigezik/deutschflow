@@ -1,0 +1,58 @@
+package com.bilgepanter.deutschnivo.preview;
+
+import android.app.Instrumentation;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import org.json.JSONObject;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.concurrent.atomic.AtomicReference;
+
+/** Device regression smoke test, only ever allowed on the isolated .dev application. */
+public final class NativeNextSmoke extends Instrumentation {
+    @Override public void onCreate(Bundle args){super.onCreate(args);start();}
+    static void require(boolean value,String label){if(!value)throw new AssertionError(label);}
+    @Override public void onStart(){
+        Bundle result=new Bundle();
+        try{
+            Context context=getTargetContext();
+            require(context.getPackageName().endsWith(".dev"),"Refusing non-dev target");
+            SharedPreferences p=context.getSharedPreferences("native_preview_progress",Context.MODE_PRIVATE);
+            require(p.edit().clear().putBoolean("onboarding_v1_done",true).putString("app_language","tr").putBoolean("aurora_motion",false).putLong("catalog_last_success",System.currentTimeMillis()).commit(),"Seed isolated test data");
+            Intent intent=new Intent(context,MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            MainActivity a=(MainActivity)startActivitySync(intent);waitForIdleSync();
+            AtomicReference<Throwable> failure=new AtomicReference<>();
+            runOnMainSync(()->{
+                try{
+                    require(!a.catalogOrder.isEmpty(),"Bundled catalog");
+                    JSONObject personal=new JSONObject().put("id","local:smoke-test").put("word","die Prüfaufgabe").put("meaning","deneme görevi").put("meaning_language","tr").put("category","personal").put("cefr_level","B2").put("hint_symbol","book");
+                    ArrayList<JSONObject> next=new ArrayList<>(a.personalCards);next.add(personal);
+                    require(a.persistPersonal(next),"Personal card stored");
+                    a.restoreAll("local:smoke-test");
+                    require(a.cards.size()==a.catalogOrder.size()+1,"Personal/shared isolation");
+                    require(a.cardLevel(personal).equals("B2"),"Personal CEFR");
+                    require(a.hintKey(personal).equals("book"),"Personal visual hint");
+                    require(a.validSource(personal,2)&&!a.validSource(personal,1),"Personal source filter");
+                    a.toggleFavorite(personal);require(a.validSource(personal,3),"Favorite filter");
+                    a.go(1);a.rate(personal,ReviewScheduler.Rating.HARD);
+                    require(a.lastGrades.get("local:smoke-test")==ReviewScheduler.Rating.HARD,"Rating persisted");
+                    a.undoRating();require(!a.reviews.containsKey("local:smoke-test"),"Undo new review");
+                    a.rate(personal,ReviewScheduler.Rating.HARD);
+                    a.go(3);a.startGradeCards(ReviewScheduler.Rating.HARD);
+                    require(a.page==1&&a.sessionCount()==1&&a.sessionIds.contains("local:smoke-test"),"Hard cards only");
+                    a.go(3);require(a.sessionIds.isEmpty(),"Session ends");
+                    a.locale.set("ar");a.render();require(a.locale.rtl(),"Arabic RTL");
+                    require(!a.ui("Yeni kelime ekle","Wort hinzufügen","Add word").equals("Add word"),"Arabic new control");
+                    a.locale.set("tr");a.render();
+                    require(a.prefs.getString("personal_cards_v1","").contains("local:smoke-test"),"Local record persisted");
+                    a.finish();
+                }catch(Throwable e){failure.set(e);}
+            });
+            if(failure.get()!=null)throw new AssertionError("Device smoke failed",failure.get());
+            result.putString("stream","\nNATIVE_NEXT_SMOKE_PASS\n");
+            finish(android.app.Activity.RESULT_OK,result);
+        }catch(Throwable e){result.putString("stream","\nNATIVE_NEXT_SMOKE_FAIL: "+e+"\n");finish(android.app.Activity.RESULT_CANCELED,result);}
+    }
+}
