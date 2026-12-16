@@ -62,6 +62,20 @@ public final class NativeNextSmoke extends Instrumentation {
                         }
                     }
                     a.toggleTheme();a.toggleTheme();
+                    require(a.quizPool(1).contains(personal),"Personal quiz");
+                    require(a.normalizePersonal("  FÜR   mich ").equals("für mich"),"Unicode duplicates");
+                    for(String unsafe:new String[]{"=1","+1","-1","@x","　＝1","﻿=1"})
+                        require(MainActivity.csvCell(unsafe).charAt(1)==39,"CSV formula guard");
+                    require(MainActivity.csvCell("größer").charAt(1)=='g',"CSV Unicode");
+                    java.util.LinkedHashMap<String,java.util.HashSet<String>> groups=a.copyCollections();
+                    groups.put("test",new java.util.HashSet<>(java.util.Collections.singleton("local:smoke-test")));
+                    require(a.saveCollections(groups),"Save collection");
+                    require(a.prefs.edit().putString("own_sentence_local:smoke-test","Ein Test.").commit(),"Save sentence");
+                    a.clearFeedback();
+                    ReviewScheduler.State old=a.reviews.get("local:smoke-test");
+                    a.rate(personal,ReviewScheduler.Rating.EASY);
+                    a.undoRating();
+                    require(a.reviews.get("local:smoke-test")==old&&a.lastGrades.get("local:smoke-test")==ReviewScheduler.Rating.HARD,"Undo prior FSRS");
                     JSONObject data=StudySync.capture(a.prefs);
                     require(!data.has("app_language")&&!data.has("catalog_last_success"),"Device fields stay local");
                     SharedPreferences second=context.getSharedPreferences("second_device_test",Context.MODE_PRIVATE);

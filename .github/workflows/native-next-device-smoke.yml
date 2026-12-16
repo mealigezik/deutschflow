@@ -16,6 +16,14 @@ jobs:
     if: github.ref == 'refs/heads/develop/native-0.0.0.0.2'
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - api: 35
+            profile: pixel_6
+          - api: 29
+            profile: pixel_2
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -36,9 +44,9 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 35
+          api-level: ${{ matrix.api }}
           arch: x86_64
-          profile: pixel_6
+          profile: ${{ matrix.profile }}
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           script: |
@@ -50,7 +58,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dn-next-device-result
+          name: dn-next-device-result-${{ matrix.api }}
           path: /tmp/dn-device-result.txt
           if-no-files-found: warn
           retention-days: 7

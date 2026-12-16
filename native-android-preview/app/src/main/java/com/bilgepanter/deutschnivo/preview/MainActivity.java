@@ -169,11 +169,21 @@ public final class MainActivity extends Activity {
             }catch(JSONException e){input.setError(ui("Geçersiz veri","Ungültige Daten","Invalid data"));}
         }));d.show();
     }
-    String normalizePersonal(String value){return value.trim().toLowerCase(Locale.GERMAN).replaceAll("\\s+"," ");}
+    String normalizePersonal(String value){return java.text.Normalizer.normalize(value,java.text.Normalizer.Form.NFC).trim().toLowerCase(Locale.GERMAN).replaceAll("\\s+"," ");}
     void exportPersonal(){
         android.content.Intent intent=new android.content.Intent(android.content.Intent.ACTION_CREATE_DOCUMENT);intent.addCategory(android.content.Intent.CATEGORY_OPENABLE);intent.setType("text/csv");intent.putExtra(android.content.Intent.EXTRA_TITLE,"DeutschNivo-my-words.csv");try{startActivityForResult(intent,EXPORT_PERSONAL);}catch(android.content.ActivityNotFoundException e){Toast.makeText(this,ui("Dosya seçici bulunamadı","Dateiauswahl nicht verfügbar","File picker unavailable"),Toast.LENGTH_LONG).show();}
     }
-    static String csvCell(String text){String trimmed=text.trim();if(!trimmed.isEmpty()&&"=+-@".indexOf(trimmed.charAt(0))>=0||text.startsWith("\t")||text.startsWith("\r")||text.startsWith("\n"))text="'"+text;return "\""+text.replace("\"","\"\"")+"\"";}
+    static String csvCell(String text){
+        String probe=java.text.Normalizer.normalize(text,java.text.Normalizer.Form.NFKC);
+        int i=0;
+        while(i<probe.length()){
+            char c=probe.charAt(i);
+            if(!Character.isWhitespace(c)&&!Character.isSpaceChar(c)&&Character.getType(c)!=Character.FORMAT)break;
+            i++;
+        }
+        if((i<probe.length()&&"=+-@".indexOf(probe.charAt(i))>=0)||text.startsWith("\t")||text.startsWith("\r")||text.startsWith("\n"))text="'"+text;
+        return "\""+text.replace("\"","\"\"")+"\"";
+    }
     @Override protected void onActivityResult(int requestCode,int resultCode,android.content.Intent data){
         super.onActivityResult(requestCode,resultCode,data);if(requestCode!=EXPORT_PERSONAL||resultCode!=RESULT_OK||data==null||data.getData()==null)return;
         String[] fields={"word","meaning","meaning_language","explanation","syn","coll","example","cefr_level","hint_symbol","plural","present","preterite","perfect","valency","pos"};StringBuilder csv=new StringBuilder(android.text.TextUtils.join(",",fields)).append("\r\n");
@@ -929,6 +939,8 @@ public final class MainActivity extends Activity {
         Spinner symbols=new Spinner(this);String[] symbolLabels={ui("Sembol yok","Kein Symbol","No symbol"),"△ · "+ui("Dağ / engel","Berg / Hürde","Mountain / obstacle"),"↗ · "+ui("Karar","Entscheidung","Decision"),"♧ · "+ui("Gelişim","Wachstum","Growth"),"⚖ · "+ui("Denge","Waage","Balance"),"∞ · "+ui("Bağlantı","Verbindung","Connection"),"◷ · "+ui("Zaman","Zeit","Time"),"◇ · "+ui("Koruma","Schutz","Protection"),"▤ · "+ui("Kitap","Buch","Book"),"⌂ · "+ui("Ev","Haus","Home"),"✓ · "+ui("Kontrol","Kontrolle","Check")};symbols.setAdapter(new ArrayAdapter<String>(this,android.R.layout.simple_spinner_dropdown_item,symbolLabels));symbols.setSelection(original==null?0:Math.max(0,Arrays.asList(hintKeys).indexOf(hintKey(original))));add(body,symbols,6);
         String initialLanguage=original==null?locale.language:original.optString("meaning_language",locale.language);
         Spinner meaningLanguage=selection(body,ui("Anlam dili","Sprache der Bedeutung","Meaning language"),NativeLocale.NAMES,Arrays.asList(NativeLocale.CODES).indexOf(initialLanguage));
+        if(accountSession!=null)add(body,action("AI · QA",false,()->
+                CloudAccount.suggest(this,fields,keys,meaningLanguage)),8);
         add(body,action(ui("Ortak katalogdan doldur","Aus dem gemeinsamen Wortschatz ausfüllen","Fill from shared vocabulary"),false,()->{
             JSONObject match=exactSharedWord(fields[0].getText().toString());
             if(match==null){Toast.makeText(this,ui("Tek bir kesin eşleşme bulunamadı.","Kein eindeutiger Treffer gefunden.","No unique exact match found."),Toast.LENGTH_LONG).show();return;}

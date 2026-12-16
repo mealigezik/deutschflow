@@ -90,4 +90,32 @@ final class CloudAccount {
             }
         });
     }
+    static void suggest(MainActivity a,EditText[] fields,String[] keys,Spinner language){
+        NativeCloudClient.Session session=a.accountSession;
+        if(session==null||session!=current||!a.getPackageName().endsWith(".dev"))return;
+        String word=fields[0].getText().toString().trim();
+        if(word.isEmpty()||word.length()>80){notifyUser(a,"Enter one German word or expression");return;}
+        int index=language.getSelectedItemPosition();
+        if(index<0)return;
+        a.dialog().setTitle("AI · QA").setMessage("Send only this entry and target language to the suggestion service? Avoid personal data. Check suggestions before saving. Maximum 5 requests per day.")
+        .setNegativeButton(android.R.string.cancel,null)
+        .setPositiveButton(android.R.string.ok,(d,i)->a.worker.execute(()->{
+            try{
+                JSONObject input=new JSONObject().put("word",word).put("language",NativeLocale.CODES[index]);
+                JSONObject response=new JSONObject(new NativeCloudClient(a).request(
+                        "/functions/v1/word-suggestion","POST",session.accessToken,input));
+                a.runOnUiThread(()->{
+                    if(a.isDestroyed()||a.isFinishing()||session!=current||!fields[0].isAttachedToWindow()
+                            ||!word.equals(fields[0].getText().toString().trim())||index!=language.getSelectedItemPosition())return;
+                    for(int n=1;n<=5;n++){
+                        String value=response.optString(keys[n],"").trim();
+                        if(fields[n].length()==0&&value.length()<=450)fields[n].setText(value);
+                    }
+                    notifyUser(a,"Review suggestions before saving");
+                });
+            }catch(Exception ignored){
+                a.runOnUiThread(()->{if(!a.isDestroyed()&&session==current)notifyUser(a,"Suggestions unavailable. You can enter the fields manually.");});
+            }
+        })).show();
+    }
 }

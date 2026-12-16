@@ -39,7 +39,7 @@ final class NativeCloudClient {
     }
     static final class Conflict extends IOException {Conflict(){super("Cloud revision changed");}}
     String request(String path,String method,String token,JSONObject body) throws IOException {
-        if(!path.startsWith("/auth/v1/")&&!path.startsWith("/rest/v1/"))throw new IOException("Invalid endpoint");
+        if(!path.startsWith("/auth/v1/")&&!path.startsWith("/rest/v1/")&&!path.equals("/functions/v1/word-suggestion"))throw new IOException("Invalid endpoint");
         HttpsURLConnection c=(HttpsURLConnection)new URL(ORIGIN+path).openConnection();
         c.setRequestMethod(method);c.setInstanceFollowRedirects(false);c.setConnectTimeout(12000);c.setReadTimeout(12000);
         c.setRequestProperty("apikey",key);c.setRequestProperty("Accept","application/json");
