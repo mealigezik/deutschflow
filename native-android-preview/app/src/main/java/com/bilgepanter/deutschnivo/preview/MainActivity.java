@@ -178,7 +178,8 @@ public final class MainActivity extends Activity {
         for(JSONObject card:personalCards){for(int i=0;i<fields.length;i++){if(i>0)csv.append(',');csv.append(csvCell(val(card,fields[i])));}csv.append("\r\n");}
         try(OutputStream out=getContentResolver().openOutputStream(data.getData())){if(out==null)throw new IOException("No output");out.write(csv.toString().getBytes(StandardCharsets.UTF_8));Toast.makeText(this,tr("Kaydedildi"),Toast.LENGTH_SHORT).show();}catch(IOException|SecurityException e){Toast.makeText(this,ui("Dışa aktarılamadı","Export fehlgeschlagen","Export failed"),Toast.LENGTH_LONG).show();}
     }
-    String ui(String turkish,String german,String english){return locale.language.equals("tr")?turkish:locale.language.equals("de")?german:english;}
+    String ui(String turkish,String german,String english){return locale.extra(turkish,german,english);}
+    JSONObject exactSharedWord(String word){String q=normalizePersonal(word);if(q.isEmpty())return null;JSONObject found=null;for(JSONObject card:catalogOrder){if(normalizePersonal(val(card,"word")).equals(q)){if(found!=null)return null;found=card;}}return found;}
     String cardLevel(JSONObject card){
         String value=card.optString("cefr_level",card.optString("level","")).trim().toUpperCase(Locale.ROOT);
         return value.matches("A[12]|B[12]|C[12]")?value:"";
@@ -638,6 +639,7 @@ public final class MainActivity extends Activity {
     }
     void study(){
         if(cards.isEmpty()){add(content,label(tr("Yerel kelime kataloğu yüklenemedi."),20,WHITE,true),20);return;}
+        if(!sessionIds.isEmpty())add(content,action(ui("Oturumdan çık","Lernsitzung verlassen","Exit session"),false,this::endSession),0);
         activeCard=cards.get(cursor);faceColors=AuroraPalette.cardColors(cursor,cards.size());
         int screenWidth=getResources().getConfiguration().screenWidthDp, screenHeight=getResources().getConfiguration().screenHeightDp;
         cardHeight=Math.max(150,Math.min(250,Math.min(Math.round((screenWidth-48)*.687f),screenHeight-465)));
@@ -735,7 +737,7 @@ public final class MainActivity extends Activity {
         LinearLayout.LayoutParams a=new LinearLayout.LayoutParams(0,-2,1),b=new LinearLayout.LayoutParams(0,-2,1);b.leftMargin=dp(8);r.addView(deep,a);r.addView(quiz,b);add(p,r,9);}
     void renderAnswerDetails(){
         if(answerDetails==null||activeCard==null)return;LinearLayout p=answerDetails;p.removeAllViews();
-        if(!revealed){TextView hint=label(tr("Önce anlamı hatırlamayı dene."),12,MUTED,false);hint.setGravity(Gravity.CENTER);add(p,hint,12);studyActions(p,activeCard);return;}
+        if(!revealed){TextView hint=label(reverseCards?ui("Önce Almanca kelimeyi hatırlamayı dene.","Versuche zuerst, das deutsche Wort zu erinnern.","Try to recall the German word first."):tr("Önce anlamı hatırlamayı dene."),12,MUTED,false);hint.setGravity(Gravity.CENTER);add(p,hint,12);studyActions(p,activeCard);return;}
         JSONObject card=activeCard;divider(p,6);
         if(!locale.translated(card))add(p,label(isPersonal(card)?ui("Bu kişisel kartın anlamı başka bir dilde kayıtlı.","Die Bedeutung ist in einer anderen Sprache gespeichert.","This personal word has a meaning saved in another language."):tr("Bu kartın çevirisi hazırlanıyor. Almanca açıklamayı kullanabilirsin."),12,MUTED,false),8);
         ArrayList<String> lines=new ArrayList<>();for(String line:locale.example(card).split("\\n+"))if(!line.trim().isEmpty())lines.add(line.trim());
@@ -916,8 +918,22 @@ public final class MainActivity extends Activity {
         Spinner levels=new Spinner(this);String[] choices={"?","A1","A2","B1","B2","C1","C2"};levels.setAdapter(new ArrayAdapter<String>(this,android.R.layout.simple_spinner_dropdown_item,choices));int n=original==null?0:Arrays.asList(choices).indexOf(cardLevel(original));levels.setSelection(Math.max(0,n));add(body,levels,6);
         add(body,label(ui("Hatırlatıcı sembol","Merkbild","Memory symbol"),13,MUTED,true),10);
         Spinner symbols=new Spinner(this);String[] symbolLabels={ui("Sembol yok","Kein Symbol","No symbol"),"△ · "+ui("Dağ / engel","Berg / Hürde","Mountain / obstacle"),"↗ · "+ui("Karar","Entscheidung","Decision"),"♧ · "+ui("Gelişim","Wachstum","Growth"),"⚖ · "+ui("Denge","Waage","Balance"),"∞ · "+ui("Bağlantı","Verbindung","Connection"),"◷ · "+ui("Zaman","Zeit","Time"),"◇ · "+ui("Koruma","Schutz","Protection"),"▤ · "+ui("Kitap","Buch","Book"),"⌂ · "+ui("Ev","Haus","Home"),"✓ · "+ui("Kontrol","Kontrolle","Check")};symbols.setAdapter(new ArrayAdapter<String>(this,android.R.layout.simple_spinner_dropdown_item,symbolLabels));symbols.setSelection(original==null?0:Math.max(0,Arrays.asList(hintKeys).indexOf(hintKey(original))));add(body,symbols,6);
-        String language=original==null?locale.language:original.optString("meaning_language",locale.language);
-        add(body,label(ui("Anlam dili: ","Sprache der Bedeutung: ","Meaning language: ")+NativeLocale.name(language),12,MUTED,false),6);
+        String initialLanguage=original==null?locale.language:original.optString("meaning_language",locale.language);
+        Spinner meaningLanguage=selection(body,ui("Anlam dili","Sprache der Bedeutung","Meaning language"),NativeLocale.NAMES,Arrays.asList(NativeLocale.CODES).indexOf(initialLanguage));
+        add(body,action(ui("Ortak katalogdan doldur","Aus dem gemeinsamen Wortschatz ausfüllen","Fill from shared vocabulary"),false,()->{
+            JSONObject match=exactSharedWord(fields[0].getText().toString());
+            if(match==null){Toast.makeText(this,ui("Tek bir kesin eşleşme bulunamadı.","Kein eindeutiger Treffer gefunden.","No unique exact match found."),Toast.LENGTH_LONG).show();return;}
+            String sourceLanguage=NativeLocale.CODES[meaningLanguage.getSelectedItemPosition()];
+            if(fields[1].getText().toString().trim().isEmpty()){
+                if(sourceLanguage.equals("tr"))fields[1].setText(val(match,"meaning"));
+                else if(sourceLanguage.equals("de"))fields[1].setText(val(match,"explanation"));
+                else if(sourceLanguage.equals(locale.language)&&locale.translated(match))fields[1].setText(locale.meaning(match));
+            }
+            for(int i=2;i<keys.length;i++){if(fields[i].getText().toString().trim().isEmpty()){String value=val(match,keys[i]);if(keys[i].equals("example")&&!sourceLanguage.equals("tr")){StringBuilder german=new StringBuilder();for(String line:value.split("\\n")){String sentence=originalSentence(line);if(!sentence.isEmpty()){if(german.length()>0)german.append("\n");german.append(sentence);}}value=german.toString();}fields[i].setText(value);}}
+            int li=Arrays.asList(choices).indexOf(cardLevel(match));if(li>0&&levels.getSelectedItemPosition()==0)levels.setSelection(li);
+            int hi=Arrays.asList(hintKeys).indexOf(hintKey(match));if(hi>0&&symbols.getSelectedItemPosition()==0)symbols.setSelection(hi);
+            Toast.makeText(this,ui("Katalog bilgileri eklendi. Kaydetmeden önce kontrol et.","Wortschatzdaten ergänzt. Vor dem Speichern prüfen.","Catalog fields filled. Review before saving."),Toast.LENGTH_LONG).show();
+        }),8);
         AlertDialog d=dialog().setTitle(original==null?ui("Yeni kelime","Neues Wort","New word"):ui("Kelimeyi düzenle","Wort bearbeiten","Edit word")).setView(sc).setNegativeButton(tr("İptal"),null).setPositiveButton(tr("Kaydet"),null).create();d.setOnShowListener(v->d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(btn->{
             String word=fields[0].getText().toString().trim(),meaning=fields[1].getText().toString().trim();
             if(word.isEmpty()){fields[0].setError(ui("Zorunlu","Erforderlich","Required"));return;}if(meaning.isEmpty()){fields[1].setError(ui("Zorunlu","Erforderlich","Required"));return;}
@@ -925,7 +941,7 @@ public final class MainActivity extends Activity {
             String normalized=word.toLowerCase(Locale.GERMAN).replaceAll("\\s+"," ");
             for(JSONObject old:personalCards)if(!id.equals(val(old,"id"))&&normalized.equals(val(old,"word").trim().toLowerCase(Locale.GERMAN).replaceAll("\\s+"," "))){fields[0].setError(ui("Kelime zaten kayıtlı","Wort bereits gespeichert","Word already saved"));return;}
             try{
-                JSONObject row=new JSONObject();row.put("id",id);row.put("meaning_language",language);row.put("category","personal");row.put("cefr_level",choices[levels.getSelectedItemPosition()].equals("?")?"":choices[levels.getSelectedItemPosition()]);row.put("hint_symbol",hintKeys[symbols.getSelectedItemPosition()]);
+                JSONObject row=new JSONObject();row.put("id",id);row.put("meaning_language",NativeLocale.CODES[meaningLanguage.getSelectedItemPosition()]);row.put("category","personal");row.put("cefr_level",choices[levels.getSelectedItemPosition()].equals("?")?"":choices[levels.getSelectedItemPosition()]);row.put("hint_symbol",hintKeys[symbols.getSelectedItemPosition()]);
                 for(int i=0;i<keys.length;i++)row.put(keys[i],fields[i].getText().toString().trim());
                 ArrayList<JSONObject> next=new ArrayList<>(personalCards);next.removeIf(old->id.equals(val(old,"id")));next.add(row);
                 if(!persistPersonal(next)){Toast.makeText(this,ui("Kaydedilemedi","Speichern fehlgeschlagen","Save failed"),Toast.LENGTH_LONG).show();return;}
@@ -994,7 +1010,7 @@ public final class MainActivity extends Activity {
             if(mode==0||mode==1&&(g==ReviewScheduler.Rating.AGAIN||g==ReviewScheduler.Rating.HARD)||mode==2&&todayCards.contains(id)||mode==3&&g==ReviewScheduler.Rating.EASY||mode==4&&quizMissed.contains(id)||mode==5&&deepSaved.contains(id)||mode==6&&val(c,"category").equals("TestDaF & bağlaçlar")||mode==7&&val(c,"category").equals("Grafik & istatistik"))list.add(c);}
         return list;
     }
-    void coachAction(LinearLayout p,String icon,String text,int mode){List<JSONObject> pool=quizPool(mode);TextView b=iconAction(icon,tr(text)+" · "+pool.size(),WHITE,()->openQuiz(pool,false));add(p,b,8);}
+    void coachAction(LinearLayout p,String icon,String text,int mode){List<JSONObject> pool=quizPool(mode);TextView b=iconAction(icon,tr(text)+" · "+pool.size(),WHITE,()->{if(mode==1||mode==2||mode==3||mode==5)startSession(pool,tr(text));else openQuiz(pool,false);});add(p,b,8);}
     void deepCenter(){List<JSONObject> pool=quizPool(5);openStudy(tr("Derin öğren"),p->{add(p,label(tr("Çalışma listem")+" · "+pool.size(),18,WHITE,true),0);if(pool.isEmpty())add(p,label(tr("Bu grupta henüz kart yok."),14,MUTED,false),12);for(JSONObject c:pool)add(p,iconAction("book",val(c,"word"),WHITE,()->openDeep(c)),6);});}
     void coach(){
         syncDay();LinearLayout p=panel();title(p,tr("Quiz merkezi"));add(p,label(quizCorrect+" / "+quizAnswered+" · "+tr("Doğru cevap"),24,GOLD,true),8);
