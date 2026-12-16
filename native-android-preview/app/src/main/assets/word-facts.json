@@ -5690,8 +5690,8 @@
   },
   "861": {
     "word": "reine Folge / Konsequenz",
-    "meaning": "yalnızca sonuç; doğrudan sonuç",
     "topic": "Grammatik",
-    "pos": "Nominalphrase"
+    "pos": "Nominalphrase",
+    "meaning_sha": "56d21316bf7ee256bfd8511290276bc468fe3cd7a14e0c7ba1a66ae9073730e6"
   }
 }
