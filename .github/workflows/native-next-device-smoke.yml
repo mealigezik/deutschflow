@@ -39,6 +39,15 @@ jobs:
           gradle-version: '8.13'
       - name: Build isolated APKs
         run: gradle -p native-android-preview :app:assembleDebug :nano:assembleDebug :app:assembleDebugAndroidTest
+      - name: Build instrumentation without optional AI dependencies on legacy Android
+        if: matrix.api < 26
+        run: |
+          cp native-android-preview/app/build/outputs/apk/debug/app-debug.apk /tmp/dn-real-split-base.apk
+          gradle -p native-android-preview -PdnBaseOnlyTest :app:clean :app:assembleDebugAndroidTest
+          cp /tmp/dn-real-split-base.apk native-android-preview/app/build/outputs/apk/debug/app-debug.apk
+          SDK_TOOLS="$ANDROID_HOME/build-tools/36.0.0"
+          "$SDK_TOOLS/aapt" dump xmltree native-android-preview/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk AndroidManifest.xml > /tmp/legacy-test-manifest.txt
+          ! grep -q 'MlKitInitProvider' /tmp/legacy-test-manifest.txt
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules

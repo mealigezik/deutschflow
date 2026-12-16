@@ -1,6 +1,6 @@
 plugins { id 'com.android.application' }
 android {
-    dynamicFeatures = [':nano']
+    dynamicFeatures = providers.gradleProperty('dnBaseOnlyTest').isPresent() ? [] : [':nano']
     namespace 'com.bilgepanter.deutschnivo.preview'
     compileSdk 36
     defaultConfig {

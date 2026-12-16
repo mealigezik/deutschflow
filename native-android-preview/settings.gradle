@@ -5,4 +5,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = 'DeutschNivoNativePreview'
 include ':app'
-include ':nano'
+if (!providers.gradleProperty('dnBaseOnlyTest').isPresent()) include ':nano'
