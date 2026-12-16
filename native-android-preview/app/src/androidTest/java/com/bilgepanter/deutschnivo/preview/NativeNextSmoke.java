@@ -22,6 +22,14 @@ public final class NativeNextSmoke extends Instrumentation {
         try{
             Context context=getTargetContext();
             require(context.getPackageName().endsWith(".dev"),"Refusing non-dev target");
+            require(SessionVault.clear(context),"Clear isolated session");
+            NativeCloudClient.Session fake=new NativeCloudClient.Session("synthetic-access","11111111-1111-4111-8111-111111111111");
+            fake.setRefresh("synthetic-refresh",123456L);
+            require(SessionVault.save(context,fake),"Encrypted session round trip save");
+            NativeCloudClient.Session loaded=SessionVault.load(context);
+            require(loaded!=null&&loaded.uid.equals(fake.uid)&&loaded.refreshToken.equals("synthetic-refresh"),"Encrypted session round trip");
+            require(!context.getSharedPreferences(SessionVault.PREF,0).getAll().toString().contains("synthetic-refresh"),"No plaintext token");
+            require(SessionVault.clear(context)&&SessionVault.load(context)==null,"Local signout clears envelope");
             SharedPreferences p=context.getSharedPreferences("native_preview_progress",Context.MODE_PRIVATE);
             require(p.edit().clear().putBoolean("onboarding_v1_done",true).putString("app_language","tr").putBoolean("aurora_motion",false).putLong("catalog_last_success",System.currentTimeMillis()).commit(),"Seed isolated test data");
             Intent intent=new Intent(context,MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);

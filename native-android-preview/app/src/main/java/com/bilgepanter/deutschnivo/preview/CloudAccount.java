@@ -11,10 +11,12 @@ import java.security.*;
 import java.nio.charset.StandardCharsets;
 import org.json.JSONObject;
 
-/** Account profiles use an in-memory session. Process death always returns to guest mode. */
+/** Account profiles remain separate. Credentials are encrypted by Android Keystore. */
 final class CloudAccount {
     static final String CALLBACK="https://deutschnivo.bilgepanter.com/android/oauth/callback";
     static volatile NativeCloudClient.Session current;
+    static boolean restored;
+    static synchronized void restore(Activity a){if(!restored){restored=true;current=SessionVault.load(a);}}
     static String verifier;
     static long expires;
     static String encode(byte[] bytes){
@@ -38,7 +40,11 @@ final class CloudAccount {
         }catch(Exception ignored){verifier=null;notifyUser(a,a.locale.cloud("unavailable"));}
     }
     static void switchTo(Activity activity,NativeCloudClient.Session session){
-        current=session;verifier=null;
+        synchronized(CloudAccount.class){
+            if(session==null){if(!SessionVault.clear(activity)){Toast.makeText(activity,"Unable to clear local session",Toast.LENGTH_LONG).show();return;}}
+            else if(current!=session&&!SessionVault.save(activity,session)){Toast.makeText(activity,"Session available until app closes",Toast.LENGTH_LONG).show();}
+            current=session;restored=true;verifier=null;
+        }
         if(session!=null){
             SharedPreferences account=activity.getSharedPreferences(file(session),0);
             if(!account.contains("onboarding_v1_done")){
@@ -75,9 +81,19 @@ final class CloudAccount {
         final int request=++a.syncRequest;
         a.worker.execute(()->{
             try{
+                NativeCloudClient api=new NativeCloudClient(a);
+                if(session.expiresAt<=System.currentTimeMillis()+60000L){
+                    NativeCloudClient.Session fresh=api.renew(session);
+                    synchronized(CloudAccount.class){
+                        if(current!=session)throw new java.io.IOException("Account changed");
+                        session.accessToken=fresh.accessToken;session.setRefresh(fresh.refreshToken,fresh.expiresAt);
+                        if(!SessionVault.save(a,session))throw new java.io.IOException("Session storage failed");
+                    }
+                }
+                if(current!=session)throw new java.io.IOException("Account changed");
                 JSONObject snapshot=StudySync.capture(prefs);
                 String local=StudySync.canonical(snapshot);
-                StudySync.Result result=StudySync.exchange(new NativeCloudClient(a),session,snapshot,
+                StudySync.Result result=StudySync.exchange(api,session,snapshot,
                         prefs.getString(StudySync.BASE,"{}"),prefs.getLong(StudySync.REV,0));
                 a.runOnUiThread(()->{
                     a.syncBusy=false;

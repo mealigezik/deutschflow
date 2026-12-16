@@ -22,8 +22,7 @@ public final class GoogleReturn extends Activity {
                 NativeCloudClient api=new NativeCloudClient(this);
                 JSONObject body=new JSONObject().put("auth_code",code).put("code_verifier",verifier);
                 JSONObject reply=new JSONObject(api.request("/auth/v1/token?grant_type=pkce","POST",null,body));
-                NativeCloudClient.Session verified=api.verifySession(reply.getString("access_token"));
-                if(!verified.uid.equals(reply.getJSONObject("user").getString("id")))throw new SecurityException();
+                NativeCloudClient.Session verified=api.fromAuthReply(reply);
                 runOnUiThread(()->{
                     if(!isFinishing()&&!isDestroyed()&&CloudAccount.current==null)CloudAccount.switchTo(this,verified);
                 });

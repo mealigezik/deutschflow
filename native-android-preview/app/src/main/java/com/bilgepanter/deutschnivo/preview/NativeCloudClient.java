@@ -26,12 +26,15 @@ final class NativeCloudClient {
         State(long revision,JSONObject payload){this.revision=revision;this.payload=payload;}
     }
     static final class Session {
-        final String accessToken,uid;
+        volatile String accessToken,refreshToken="";
+        final String uid;
+        volatile long expiresAt=0;
         Session(String accessToken,String uid){
             if(accessToken==null||accessToken.isEmpty()||accessToken.indexOf('\r')>=0||accessToken.indexOf('\n')>=0)throw new IllegalArgumentException("Invalid access token");
             this.accessToken=accessToken;
             this.uid=UUID.fromString(uid).toString();
         }
+        void setRefresh(String token,long expiry){if(token==null||token.isEmpty()||token.length()>8192||token.indexOf('\r')>=0||token.indexOf('\n')>=0)throw new IllegalArgumentException("Invalid refresh token");refreshToken=token;expiresAt=expiry;}
     }
     static final class Conflict extends IOException {Conflict(){super("Cloud revision changed");}}
     String request(String path,String method,String token,JSONObject body) throws IOException {
@@ -52,6 +55,20 @@ final class NativeCloudClient {
         if(accessToken==null||accessToken.isEmpty()||accessToken.indexOf('\r')>=0||accessToken.indexOf('\n')>=0)throw new IOException("Invalid session");
         JSONObject user=new JSONObject(request("/auth/v1/user","GET",accessToken,null));
         return new Session(accessToken,user.getString("id"));
+    }
+    Session fromAuthReply(JSONObject reply)throws IOException,JSONException{
+        Session verified=verifySession(reply.getString("access_token"));
+        if(!verified.uid.equals(reply.getJSONObject("user").getString("id")))throw new SecurityException("Account mismatch");
+        long seconds=reply.optLong("expires_in",3600);
+        if(seconds<1||seconds>604800)throw new IOException("Invalid token lifetime");
+        verified.setRefresh(reply.getString("refresh_token"),System.currentTimeMillis()+seconds*1000L);
+        return verified;
+    }
+    Session renew(Session session)throws IOException,JSONException{
+        if(session.refreshToken.isEmpty())throw new IOException("Sign-in required");
+        Session fresh=fromAuthReply(new JSONObject(request("/auth/v1/token?grant_type=refresh_token","POST",null,new JSONObject().put("refresh_token",session.refreshToken))));
+        if(!session.uid.equals(fresh.uid))throw new SecurityException("Account mismatch");
+        return fresh;
     }
     State read(Session session) throws IOException,JSONException {
         JSONArray rows=new JSONArray(request("/rest/v1/deutschnivo_native_state_v1?select=user_id,revision,payload&user_id=eq."+session.uid,"GET",session.accessToken,null));

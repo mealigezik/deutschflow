@@ -322,7 +322,7 @@ public final class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        accountSession=CloudAccount.current;
+        CloudAccount.restore(this);accountSession=CloudAccount.current;
         prefs=getSharedPreferences(CloudAccount.file(accountSession),MODE_PRIVATE);
         if(state!=null&&!CloudAccount.file(accountSession).equals(state.getString("scope")))state=null;
         light=prefs.getBoolean("aurora_light",false);motion=prefs.getBoolean("aurora_motion",true);haptics=prefs.getBoolean("aurora_haptics",false);soundEffects=prefs.getBoolean("aurora_sound",false);loadPractice();
