@@ -105,7 +105,7 @@ final class CatalogRepository {
             JSONObject fact=facts.optJSONObject(Integer.toString(id));
             if(fact!=null && clean.getString("word").equals(fact.optString("word"))
                     && meaningMatches(fact,clean.getString("meaning"))){
-                for(String key:new String[]{"cefr_level","topic","pos","plural","present","preterite","perfect","valency","hint_symbol"})
+                for(String key:new String[]{"cefr_level","cefr_source","topic","pos","plural","present","preterite","perfect","valency","hint_symbol"})
                     if(fact.has(key))clean.put(key,fact.getString(key));
             }
             if(!rejected)result.add(clean);
