@@ -557,7 +557,7 @@ public final class MainActivity extends Activity {
         }else{
             add(p,label(tr("Hesabım"),28,WHITE,true),10);add(p,label(tr("Misafir / yerel profil"),20,GOLD,true),12);
             add(p,label(tr("Google hesabı bağlı değil"),16,WHITE,true),12);
-            add(p,label(tr("Google girişi ve bulut eşitlemesi bu önizlemede henüz kullanılamıyor. Kayıtlar yalnızca bu cihazda saklanır."),15,MUTED,false),8);
+            if(!getPackageName().endsWith(".dev"))add(p,label(tr("Google girişi ve bulut eşitlemesi bu önizlemede henüz kullanılamıyor. Kayıtlar yalnızca bu cihazda saklanır."),15,MUTED,false),8);
             add(p,action(tr("Bu cihazda devam et"),true,this::finishProfile),18);
             add(p,action(tr("Geri"),false,()->{setupStep=1;render();}),8);
         }
@@ -575,7 +575,7 @@ public final class MainActivity extends Activity {
     void account(){
         LinearLayout p=panel();title(p,tr("Hesabım"));if(accountSession==null){add(p,label(tr("Misafir / yerel profil"),24,WHITE,true),12);
         add(p,label(tr("Google hesabı bağlı değil"),16,GOLD,true),10);
-        add(p,label(tr("Google girişi ve bulut eşitlemesi bu önizlemede henüz kullanılamıyor. Kayıtlar yalnızca bu cihazda saklanır."),15,MUTED,false),8);
+        if(!getPackageName().endsWith(".dev"))add(p,label(tr("Google girişi ve bulut eşitlemesi bu önizlemede henüz kullanılamıyor. Kayıtlar yalnızca bu cihazda saklanır."),15,MUTED,false),8);
         }else add(p,label("Google · QA",18,GOLD,true),10);
         if(getPackageName().endsWith(".dev"))CloudAccount.controls(this,p);
         LinearLayout q=panel();title(q,tr("Öğrenme profilin"));titleField(q,tr("Arayüz dili"));add(q,label(NativeLocale.name(locale.language),20,WHITE,true),5);
@@ -818,14 +818,13 @@ public final class MainActivity extends Activity {
             android.speech.tts.Voice best=null;
             Set<android.speech.tts.Voice> available=tts.getVoices();
             if(available!=null)for(android.speech.tts.Voice voice:available){
-                if(voice==null||voice.isNetworkConnectionRequired()||!Locale.GERMAN.getLanguage().equals(voice.getLocale().getLanguage()))continue;
-                if(voice.getFeatures()!=null&&voice.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED))continue;
+                if(!usableGermanVoice(voice))continue;
                 if(voice.getName().equals(preferredGermanVoice)){best=voice;break;}
                 if(best==null||compareGermanVoice(voice,best)>0)best=voice;
             }
             if(best==null||tts.setVoice(best)!=TextToSpeech.SUCCESS)return;
             android.speech.tts.Voice selected=tts.getVoice();
-            if(selected==null||selected.isNetworkConnectionRequired()||!"de".equals(selected.getLocale().getLanguage()))return;
+            if(!usableGermanVoice(selected))return;
             tts.setSpeechRate(germanSpeechRate);
             ttsReady=true;
         }catch(RuntimeException e){android.util.Log.w("DeutschNivoNative","German voice configuration unavailable");}
@@ -833,7 +832,10 @@ public final class MainActivity extends Activity {
     void voiceSettings(){
         openStudy(ui("Almanca ses ayarları","Deutsche Stimme","German voice settings"),p->{
             ArrayList<android.speech.tts.Voice> voices=new ArrayList<>();
-            if(ttsReady&&tts!=null){Set<android.speech.tts.Voice> all=tts.getVoices();if(all!=null)for(android.speech.tts.Voice voice:all)if(voice!=null&&!voice.isNetworkConnectionRequired()&&voice.getLocale().getLanguage().equals("de")&&(voice.getFeatures()==null||!voice.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)))voices.add(voice);}
+            if(tts!=null)try{
+                Set<android.speech.tts.Voice> all=tts.getVoices();
+                if(all!=null)for(android.speech.tts.Voice voice:all)if(usableGermanVoice(voice))voices.add(voice);
+            }catch(RuntimeException ignored){voices.clear();}
             voices.sort((a,b)->compareGermanVoice(b,a));
             ArrayList<String> names=new ArrayList<>();names.add(ui("Otomatik: en iyi cihaz sesi","Automatisch: beste Gerätestimme","Automatic: best device voice"));int selected=0;
             for(int i=0;i<voices.size();i++){android.speech.tts.Voice voice=voices.get(i);names.add(voice.getName()+" · "+voice.getLocale().toLanguageTag()+" · "+voice.getQuality());if(voice.getName().equals(preferredGermanVoice))selected=i+1;}
@@ -843,6 +845,11 @@ public final class MainActivity extends Activity {
             add(p,action(ui("Örnek sesi dinle","Stimmprobe anhören","Listen to sample"),true,()->speak("Guten Tag! Gemeinsam lernen wir jeden Tag ein bisschen Deutsch.")),8);
             add(p,label(ui("Ses kalitesi cihazda yüklü Almanca seslere bağlıdır.","Die Qualität hängt von den installierten deutschen Stimmen ab.","Voice quality depends on installed German voices."),12,MUTED,false),10);
         });
+    }
+    static boolean usableGermanVoice(android.speech.tts.Voice voice){
+        return voice!=null&&!voice.isNetworkConnectionRequired()&&voice.getLocale()!=null&&
+                "de".equals(voice.getLocale().getLanguage())&&(voice.getFeatures()==null||
+                !voice.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED));
     }
     static int compareGermanVoice(android.speech.tts.Voice a,android.speech.tts.Voice b){
         int q=Integer.compare(a.getQuality(),b.getQuality());if(q!=0)return q;

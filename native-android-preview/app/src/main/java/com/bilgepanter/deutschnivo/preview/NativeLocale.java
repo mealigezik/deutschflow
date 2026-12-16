@@ -12,11 +12,15 @@ final class NativeLocale {
     static final String[] FLAGS={"🇬🇧","🇩🇪","🇹🇷","🇸🇦","🇧🇬","🇪🇸","🇮🇷","🇫🇷","🇮🇳","🇰🇷","🇵🇱","🇵🇹","🇷🇴","🇷🇺","🇺🇦","🇨🇳"};
     final Context context; final JSONObject core, nativeStrings, english;
     private JSONObject pack=new JSONObject();
-    final JSONObject extraStrings;
+    final JSONObject extraStrings, cloudStrings;
+    String cloud(String key){
+        String value=lookup(cloudStrings.optJSONObject(language),key);
+        return value.isEmpty()?lookup(cloudStrings.optJSONObject("en"),key):value;
+    }
     String language="en";
     NativeLocale(Context c){
         context=c;
-        core=read("native-core.json");nativeStrings=read("native-ui.json");english=read("translations/en.json").optJSONObject("ui");extraStrings=read("native-next-ui.json");
+        cloudStrings=read("native-cloud.json");core=read("native-core.json");nativeStrings=read("native-ui.json");english=read("translations/en.json").optJSONObject("ui");extraStrings=read("native-next-ui.json");
     }
     static boolean supports(String code){return Arrays.asList(CODES).contains(code);}
     static String name(String code){int i=Arrays.asList(CODES).indexOf(code);return NAMES[i<0?0:i];}

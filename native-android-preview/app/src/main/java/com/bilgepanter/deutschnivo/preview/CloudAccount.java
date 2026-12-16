@@ -35,7 +35,7 @@ final class CloudAccount {
                 .appendQueryParameter("prompt","select_account").appendQueryParameter("code_challenge",challenge)
                 .appendQueryParameter("code_challenge_method","s256").build();
             a.startActivity(new Intent(Intent.ACTION_VIEW,url));
-        }catch(Exception ignored){verifier=null;notifyUser(a,"Google sign-in unavailable");}
+        }catch(Exception ignored){verifier=null;notifyUser(a,a.locale.cloud("unavailable"));}
     }
     static void switchTo(Activity activity,NativeCloudClient.Session session){
         current=session;verifier=null;
@@ -53,12 +53,12 @@ final class CloudAccount {
             a.add(panel,a.action("Google · QA",false,()->login(a)),10);
             return;
         }
-        a.add(panel,a.action("Sync · QA",false,()->a.dialog().setTitle("Sync")
-            .setMessage("Sync your personal cards, sentences, collections and study history with this Google account via Supabase?")
+        a.add(panel,a.action(a.locale.cloud("sync")+" · QA",false,()->a.dialog().setTitle(a.locale.cloud("sync"))
+            .setMessage(a.locale.cloud("syncConsent"))
             .setNegativeButton(android.R.string.cancel,null)
             .setPositiveButton(android.R.string.ok,(d,i)->sync(a,session)).show()),10);
-        a.add(panel,a.action("Sign out",false,()->switchTo(a,null)),10);
-        a.add(panel,a.action("Request account deletion",false,()->a.startActivity(new Intent(Intent.ACTION_VIEW,
+        a.add(panel,a.action(a.locale.cloud("out"),false,()->switchTo(a,null)),10);
+        a.add(panel,a.action(a.locale.cloud("delete"),false,()->a.startActivity(new Intent(Intent.ACTION_VIEW,
                 Uri.parse("https://deutschnivo.bilgepanter.com/kelime/delete-account.html")))),10);
     }
     static void sync(MainActivity a,NativeCloudClient.Session session){
@@ -75,17 +75,17 @@ final class CloudAccount {
                     a.syncBusy=false;
                     if(current!=session||a.isFinishing()||a.isDestroyed())return;
                     try{
-                        if(!local.equals(StudySync.canonical(StudySync.capture(prefs)))){notifyUser(a,"Local changes pending");return;}
+                        if(!local.equals(StudySync.canonical(StudySync.capture(prefs)))){notifyUser(a,a.locale.cloud("pending"));return;}
                         if(!StudySync.install(prefs,result.data,result.revision))throw new java.io.IOException();
-                        notifyUser(a,"Sync OK");
+                        notifyUser(a,a.locale.cloud("sync")+" ✓");
                         if(result.action==StudySync.Action.PULL)switchTo(a,session);
-                    }catch(Exception ignored){notifyUser(a,"Sync incomplete");}
+                    }catch(Exception ignored){notifyUser(a,a.locale.cloud("pending"));}
                 });
             }catch(Exception error){
                 a.runOnUiThread(()->{
                     a.syncBusy=false;
                     if(current==session&&!a.isFinishing()&&!a.isDestroyed())
-                        notifyUser(a,error instanceof NativeCloudClient.Conflict?"Conflict: both versions preserved":"Sync pending. Retry after reconnecting or signing in again.");
+                        notifyUser(a,error instanceof NativeCloudClient.Conflict?a.locale.cloud("conflict"):a.locale.cloud("pending"));
                 });
             }
         });
@@ -94,10 +94,10 @@ final class CloudAccount {
         NativeCloudClient.Session session=a.accountSession;
         if(session==null||session!=current||!a.getPackageName().endsWith(".dev"))return;
         String word=fields[0].getText().toString().trim();
-        if(word.isEmpty()||word.length()>80){notifyUser(a,"Enter one German word or expression");return;}
+        if(word.isEmpty()||word.length()>80){notifyUser(a,a.locale.cloud("word"));return;}
         int index=language.getSelectedItemPosition();
         if(index<0)return;
-        a.dialog().setTitle("AI · QA").setMessage("Send only this entry and target language to the suggestion service? Avoid personal data. Check suggestions before saving. Maximum 5 requests per day.")
+        a.dialog().setTitle("AI · QA").setMessage(a.locale.cloud("aiConsent"))
         .setNegativeButton(android.R.string.cancel,null)
         .setPositiveButton(android.R.string.ok,(d,i)->a.worker.execute(()->{
             try{
@@ -111,10 +111,10 @@ final class CloudAccount {
                         String value=response.optString(keys[n],"").trim();
                         if(fields[n].length()==0&&value.length()<=450)fields[n].setText(value);
                     }
-                    notifyUser(a,"Review suggestions before saving");
+                    notifyUser(a,a.locale.cloud("review"));
                 });
             }catch(Exception ignored){
-                a.runOnUiThread(()->{if(!a.isDestroyed()&&session==current)notifyUser(a,"Suggestions unavailable. You can enter the fields manually.");});
+                a.runOnUiThread(()->{if(!a.isDestroyed()&&session==current)notifyUser(a,a.locale.cloud("unavailable"));});
             }
         })).show();
     }

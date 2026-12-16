@@ -12,7 +12,7 @@ import java.util.*;
 public final class StudyReminderReceiver extends BroadcastReceiver {
     static final String ENABLED="reminder_enabled_v1",HOUR="reminder_hour_v1",MINUTE="reminder_minute_v1";
     private static final String ACTION="com.bilgepanter.deutschnivo.STUDY_REMINDER",CHANNEL="study_reminders";
-    static SharedPreferences prefs(Context context){return context.getSharedPreferences("native_preview_progress",Context.MODE_PRIVATE);}
+    static SharedPreferences prefs(Context context){return context.getSharedPreferences(CloudAccount.file(CloudAccount.current),Context.MODE_PRIVATE);}
     static PendingIntent alarmIntent(Context context){return PendingIntent.getBroadcast(context,2401,new Intent(context,StudyReminderReceiver.class).setAction(ACTION),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);}
     static boolean permitted(Context context){
         NotificationManager manager=(NotificationManager)context.getSystemService(Context.NOTIFICATION_SERVICE);
@@ -32,10 +32,12 @@ public final class StudyReminderReceiver extends BroadcastReceiver {
             String day=new SimpleDateFormat("yyyy-MM-dd",Locale.ROOT).format(new Date());
             boolean done=day.equals(p.getString("aurora_day",""))&&p.getStringSet("aurora_today_cards",Collections.emptySet()).size()>=p.getInt("daily_goal_v1",20);
             if(!done){
-                String language=p.getString("app_language","en"),body=language.equals("tr")?"Bugünkü Almanca çalışman hazır.":language.equals("de")?"Deine heutige Deutschübung ist bereit.":"Your daily German practice is ready.";
+                NativeLocale locale=new NativeLocale(context);
+                locale.set(p.getString("app_language","en"));
+                String body=locale.cloud("reminder");
                 NotificationManager manager=(NotificationManager)context.getSystemService(Context.NOTIFICATION_SERVICE);
                 if(manager!=null){
-                    if(Build.VERSION.SDK_INT>=26)manager.createNotificationChannel(new NotificationChannel(CHANNEL,"Study reminders",NotificationManager.IMPORTANCE_DEFAULT));
+                    if(Build.VERSION.SDK_INT>=26)manager.createNotificationChannel(new NotificationChannel(CHANNEL,locale.extra("Günlük hatırlatma","Tägliche Erinnerung","Daily reminder"),NotificationManager.IMPORTANCE_DEFAULT));
                     PendingIntent open=PendingIntent.getActivity(context,2402,new Intent(context,MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
                     Notification.Builder builder=Build.VERSION.SDK_INT>=26?new Notification.Builder(context,CHANNEL):new Notification.Builder(context);
                     try{manager.notify(2403,builder.setSmallIcon(R.drawable.header_symbol).setContentTitle("DeutschNivo").setContentText(body).setContentIntent(open).setAutoCancel(true).build());}catch(SecurityException ignored){}

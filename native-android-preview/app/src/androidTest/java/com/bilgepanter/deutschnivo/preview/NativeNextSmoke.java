@@ -1,6 +1,9 @@
 package com.bilgepanter.deutschnivo.preview;
 
 import android.app.Instrumentation;
+import android.speech.tts.Voice;
+import java.util.Locale;
+import java.util.Collections;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -26,6 +29,12 @@ public final class NativeNextSmoke extends Instrumentation {
             AtomicReference<Throwable> failure=new AtomicReference<>();
             runOnMainSync(()->{
                 try{
+                    Voice local=new Voice("test-de",Locale.GERMANY,Voice.QUALITY_HIGH,Voice.LATENCY_LOW,false,Collections.emptySet());
+                    Voice other=new Voice("test-at",new Locale("de","AT"),Voice.QUALITY_HIGH,Voice.LATENCY_LOW,false,Collections.emptySet());
+                    require(MainActivity.usableGermanVoice(local)&&MainActivity.compareGermanVoice(local,other)>0,"de-DE tie break");
+                    require(!MainActivity.usableGermanVoice(new Voice("network",Locale.GERMANY,500,100,true,Collections.emptySet())),"No network TTS");
+                    require(!MainActivity.usableGermanVoice(new Voice("missing",Locale.GERMANY,500,100,false,
+                            Collections.singleton(android.speech.tts.TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED))),"Missing TTS");
                     require(!a.catalogOrder.isEmpty(),"Bundled catalog");
                     JSONObject personal=new JSONObject().put("id","local:smoke-test").put("word","die Prüfaufgabe").put("meaning","deneme görevi").put("meaning_language","tr").put("category","personal").put("cefr_level","B2").put("hint_symbol","book");
                     ArrayList<JSONObject> next=new ArrayList<>(a.personalCards);next.add(personal);
@@ -50,6 +59,7 @@ public final class NativeNextSmoke extends Instrumentation {
                     a.restoreAll("local:smoke-test");
                     for(String code:NativeLocale.CODES){
                         a.locale.set(code);
+                        require(a.locale.cloudStrings.getJSONObject(code).length()==11,"Cloud and reminder translations");
                         boolean rtl=code.equals("fa")||code.equals("ar");
                         a.go(1);
                         require(a.root.getLayoutDirection()==(rtl?1:0),"Layout "+code);
