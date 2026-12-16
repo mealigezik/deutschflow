@@ -12,10 +12,11 @@ final class NativeLocale {
     static final String[] FLAGS={"🇬🇧","🇩🇪","🇹🇷","🇸🇦","🇧🇬","🇪🇸","🇮🇷","🇫🇷","🇮🇳","🇰🇷","🇵🇱","🇵🇹","🇷🇴","🇷🇺","🇺🇦","🇨🇳"};
     final Context context; final JSONObject core, nativeStrings, english;
     private JSONObject pack=new JSONObject();
+    final JSONObject extraStrings;
     String language="en";
     NativeLocale(Context c){
         context=c;
-        core=read("native-core.json");nativeStrings=read("native-ui.json");english=read("translations/en.json").optJSONObject("ui");
+        core=read("native-core.json");nativeStrings=read("native-ui.json");english=read("translations/en.json").optJSONObject("ui");extraStrings=read("native-next-ui.json");
     }
     static boolean supports(String code){return Arrays.asList(CODES).contains(code);}
     static String name(String code){int i=Arrays.asList(CODES).indexOf(code);return NAMES[i<0?0:i];}
@@ -36,6 +37,15 @@ final class NativeLocale {
         if(s.isEmpty())s=lookup(nativeStrings.optJSONObject("en"),key);
         if(s.isEmpty())s=lookup(english,key);
         return s.isEmpty()?"—":s.trim();
+    }
+    String extra(String turkish,String german,String englishText){
+        if(language.equals("tr"))return turkish;
+        if(language.equals("de"))return german;
+        String s=lookup(extraStrings.optJSONObject(language),englishText);
+        if(s.isEmpty())s=lookup(nativeStrings.optJSONObject(language),turkish);
+        if(s.isEmpty())s=lookup(core.optJSONObject(language),turkish);
+        if(s.isEmpty())s=lookup(pack.optJSONObject("ui"),turkish);
+        return s.isEmpty()?englishText:s;
     }
     private JSONObject translation(JSONObject card){
         JSONObject cards=pack.optJSONObject("cards");if(cards==null)return null;
