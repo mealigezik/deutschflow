@@ -709,8 +709,7 @@
     "cefr_source": "estimated",
     "present": "fälscht",
     "preterite": "fälschte",
-    "perfect": "hat gefälscht",
-    "hint_symbol": "shield"
+    "perfect": "hat gefälscht"
   },
   "79": {
     "word": "das Statussymbol",
@@ -916,8 +915,7 @@
     "topic": "Alltag",
     "cefr_level": "B2",
     "cefr_source": "estimated",
-    "plural": "die Rückgänge",
-    "hint_symbol": "sprout"
+    "plural": "die Rückgänge"
   },
   "102": {
     "word": "Spaß machen",
