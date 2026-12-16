@@ -23,6 +23,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.13'
+      - name: Next feature and locale static checks
+        run: python3 native-android-preview/ci/native-next-ui-audit.py
       - name: Existing regression tests
         run: |
           SRC=native-android-preview/app/src/main/java/com/bilgepanter/deutschnivo/preview
