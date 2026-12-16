@@ -8,6 +8,7 @@ android {
         targetSdk 36
         versionCode 4
         versionName '0.0.0.0.2'
+        testInstrumentationRunner 'com.bilgepanter.deutschnivo.preview.NativeNextSmoke'
     }
     buildTypes {
         debug {
