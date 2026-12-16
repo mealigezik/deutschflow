@@ -1,0 +1,52 @@
+name: DeutschNivo live release prerequisites
+on:
+  push:
+    branches: [develop/native-0.0.0.0.2]
+    paths:
+      - '.github/workflows/native-live-release-check.yml'
+      - 'kelime/privacy.html'
+      - 'kelime/delete-account.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-endpoints:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check public website and App Links without authentication
+        run: |
+          python3 - <<'PY'
+          import json,urllib.request,urllib.error,hashlib
+          from pathlib import Path
+          base='https://deutschnivo.bilgepanter.com'
+          fingerprint='BF:26:24:ED:03:6B:DB:C0:0C:14:01:13:D5:F0:85:0A:39:36:A8:A7:28:5E:BB:E5:0C:BF:9D:14:56:5A:91:BB'
+          def get(path):
+              req=urllib.request.Request(base+path,headers={'User-Agent':'DeutschNivo release verification'})
+              with urllib.request.urlopen(req,timeout=20) as r:
+                  return r.status,r.read(1000000),r.geturl()
+          ok=True
+          try:
+              status,data,url=get('/.well-known/assetlinks.json')
+              entries=json.loads(data)
+              match=any(e.get('target',{}).get('package_name')=='com.bilgepanter.deutschnivo' and fingerprint in e.get('target',{}).get('sha256_cert_fingerprints',[]) and 'delegate_permission/common.handle_all_urls' in e.get('relation',[]) for e in entries)
+              print('App Links fingerprint:', 'PASS' if status==200 and match and url==base+'/.well-known/assetlinks.json' else 'FAIL')
+              ok=ok and status==200 and match and url==base+'/.well-known/assetlinks.json'
+          except Exception as e:
+              print('App Links check failed:',type(e).__name__);ok=False
+          for name in ['privacy.html','delete-account.html']:
+              try:
+                  status,data,url=get('/kelime/'+name)
+                  match=hashlib.sha256(data).digest()==hashlib.sha256(Path('kelime',name).read_bytes()).digest()
+                  print(name,'HTTP',status,'next-version document match:',match)
+                  ok=ok and status==200 and match
+              except Exception as e:
+                  print(name,type(e).__name__);ok=False
+          try:
+              status,data,url=get('/android/oauth/callback')
+              print('OAuth fallback HTTP',status,'path',url.split('?')[0])
+              ok=ok and status==200 and 'DeutschNivo' in data.decode('utf-8',errors='replace')
+          except Exception as e:
+              print('OAuth fallback:',type(e).__name__);ok=False
+          if not ok: raise SystemExit('Live publication prerequisites not yet satisfied')
+          PY
