@@ -62,6 +62,22 @@ public final class NativeNextSmoke extends Instrumentation {
                         }
                     }
                     a.toggleTheme();a.toggleTheme();
+                    JSONObject data=StudySync.capture(a.prefs);
+                    require(!data.has("app_language")&&!data.has("catalog_last_success"),"Device fields stay local");
+                    SharedPreferences second=context.getSharedPreferences("second_device_test",Context.MODE_PRIVATE);
+                    require(StudySync.install(second,data,1),"Second store");
+                    String same=StudySync.canonical(StudySync.capture(second));
+                    require(same.equals(StudySync.canonical(data)),"Cross-store round trip");
+                    require(StudySync.decide("{}",same,"{}")==StudySync.Action.PUSH,"First push");
+                    require(StudySync.decide("{}","{}",same)==StudySync.Action.PULL,"First pull");
+                    require(StudySync.decide("{}",same,same)==StudySync.Action.ACK,"Retry after lost ACK");
+                    require(StudySync.decide(same,"{}","other")==StudySync.Action.CONFLICT,"Concurrent delete");
+                    try{
+                        StudySync.install(second,new JSONObject().put("app_language","xx"),2);
+                        throw new AssertionError("Invalid import accepted");
+                    }catch(org.json.JSONException expected){
+                        require(same.equals(StudySync.canonical(StudySync.capture(second))),"Invalid import left store intact");
+                    }
                     a.locale.set("tr");a.render();
                     require(a.prefs.getString("personal_cards_v1","").contains("local:smoke-test"),"Local record persisted");
                     a.finish();
@@ -70,6 +86,6 @@ public final class NativeNextSmoke extends Instrumentation {
             if(failure.get()!=null)throw new AssertionError("Device smoke failed",failure.get());
             result.putString("stream","\nNATIVE_NEXT_SMOKE_PASS\n");
             finish(android.app.Activity.RESULT_OK,result);
-        }catch(Throwable e){result.putString("stream","\nNATIVE_NEXT_SMOKE_FAIL: "+e+"\n");finish(android.app.Activity.RESULT_CANCELED,result);}
+        }catch(Throwable e){result.putString("stream","\nNATIVE_NEXT_SMOKE_FAIL: "+e+" "+e.getCause()+"\n");finish(android.app.Activity.RESULT_CANCELED,result);}
     }
 }

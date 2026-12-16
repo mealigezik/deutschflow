@@ -22,6 +22,8 @@ import java.util.*;
 
 /** Native Android views. Shared-catalog refresh only; learning progress stays on this device. */
 public final class MainActivity extends Activity {
+    NativeCloudClient.Session accountSession;
+    boolean syncBusy;
     int BG=0xff111925, PANEL=0xff1b2636, EDGE=0xff354358, GOLD=0xfff9bb19, WHITE=0xfff8fafc, MUTED=0xffa6b3c6;
     static final int BRAND=0xfff9bb19, INK=0xff142235, MINT=0xff69ddb0;
     boolean light=false, motion=true, haptics=false, soundEffects=false, flipping=false;
@@ -309,7 +311,9 @@ public final class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        prefs=getSharedPreferences("native_preview_progress", MODE_PRIVATE);
+        accountSession=getPackageName().endsWith(".dev")?CloudAccount.current:null;
+        prefs=getSharedPreferences(CloudAccount.file(accountSession),MODE_PRIVATE);
+        if(state!=null&&!CloudAccount.file(accountSession).equals(state.getString("scope")))state=null;
         light=prefs.getBoolean("aurora_light",false);motion=prefs.getBoolean("aurora_motion",true);haptics=prefs.getBoolean("aurora_haptics",false);soundEffects=prefs.getBoolean("aurora_sound",false);loadPractice();
         locale=new NativeLocale(this);
         locale.set(prefs.getString("app_language","en"));
@@ -346,7 +350,7 @@ public final class MainActivity extends Activity {
         catalogHandler.postDelayed(catalogTick,1500);
     }
     @Override protected void onPause(){catalogHandler.removeCallbacks(catalogTick);super.onPause();}
-    @Override protected void onSaveInstanceState(Bundle out){super.onSaveInstanceState(out);out.putInt("page",page);out.putString("search",search);out.putBoolean("revealed",revealed);out.putInt("setupStep",setupStep);out.putBoolean("editingProfile",editingProfile);out.putString("language",locale.language);out.putString("level",level);out.putString("goal",goal);}
+    @Override protected void onSaveInstanceState(Bundle out){super.onSaveInstanceState(out);out.putString("scope",CloudAccount.file(accountSession));out.putInt("page",page);out.putString("search",search);out.putBoolean("revealed",revealed);out.putInt("setupStep",setupStep);out.putBoolean("editingProfile",editingProfile);out.putString("language",locale.language);out.putString("level",level);out.putString("goal",goal);}
     @Override protected void onDestroy(){catalogHandler.removeCallbacksAndMessages(null);worker.shutdownNow();if(feedbackTone!=null){feedbackTone.release();feedbackTone=null;}if(tts!=null){tts.stop();tts.shutdown();}super.onDestroy();}
     private void loadCatalog(){
         try { catalogOrder.addAll(catalog.load()); orderRoute(""); }
@@ -559,9 +563,11 @@ public final class MainActivity extends Activity {
         String current=editingProfile&&!cards.isEmpty()?val(cards.get(cursor),"id"):"";orderRoute(current);save();setupStep=-1;page=editingProfile?5:0;editingProfile=false;render();
     }
     void account(){
-        LinearLayout p=panel();title(p,tr("Hesabım"));add(p,label(tr("Misafir / yerel profil"),24,WHITE,true),12);
+        LinearLayout p=panel();title(p,tr("Hesabım"));if(accountSession==null){add(p,label(tr("Misafir / yerel profil"),24,WHITE,true),12);
         add(p,label(tr("Google hesabı bağlı değil"),16,GOLD,true),10);
         add(p,label(tr("Google girişi ve bulut eşitlemesi bu önizlemede henüz kullanılamıyor. Kayıtlar yalnızca bu cihazda saklanır."),15,MUTED,false),8);
+        }else add(p,label("Google · QA",18,GOLD,true),10);
+        if(getPackageName().endsWith(".dev"))CloudAccount.controls(this,p);
         LinearLayout q=panel();title(q,tr("Öğrenme profilin"));titleField(q,tr("Arayüz dili"));add(q,label(NativeLocale.name(locale.language),20,WHITE,true),5);
         add(q,languageButton(false),10);
         titleField(q,tr("Almanca seviyen"));add(q,label(levelName(),24,WHITE,true),5);
@@ -872,8 +878,8 @@ public final class MainActivity extends Activity {
         for(int i=0;i<4;i++){final ReviewScheduler.Rating g=gradeValues[i];TextView b=label(tr(gradeNames[i])+"   ·   "+gradeCount(g)+"  ›",17,light?INK:gradeColors[i],true);b.setGravity(Gravity.CENTER_VERTICAL);b.setMinHeight(dp(48));b.setPadding(dp(12),dp(8),dp(12),dp(8));b.setBackground(shape(light?gradeColors[i]:BG,gradeColors[i],12));b.setContentDescription(tr(gradeNames[i]));b.setClickable(true);b.setFocusable(true);b.setOnClickListener(v->startGradeCards(g));add(ratings,b,8);}
         if(unknownGradeCount()>0)add(ratings,action(tr("Eski değerlendirmeler")+" · "+unknownGradeCount(),false,()->openGradeFilter(null,true)),10);
         achievementPanel();
-        add(content,label(tr("Bu cihazdaki önizleme ilerlemesi. Canlı kullanıcı hesabına aktarılmaz."),13,MUTED,false),14);
-        add(content,action(tr("Önizleme ilerlemesini sıfırla"),false,()->dialog().setTitle(tr("Yerel önizlemeyi sıfırla?")).setMessage(tr("Canlı hesabınız etkilenmez.")).setNegativeButton(tr("İptal"),null).setPositiveButton(tr("Sıfırla"),(d,w)->{learned.clear();reviews.clear();lastGrades.clear();achievements.clear();practiceDays.clear();todayCards.clear();practiceDate="";clearFeedback();prefs.edit().remove("aurora_day").remove("aurora_days").remove("aurora_today_cards").remove("learning_achievements").apply();cursor=0;saveReviews();save();render();}).show()),16);
+        if(accountSession==null)add(content,label(tr("Bu cihazdaki önizleme ilerlemesi. Canlı kullanıcı hesabına aktarılmaz."),13,MUTED,false),14);
+        if(accountSession==null)add(content,action(tr("Önizleme ilerlemesini sıfırla"),false,()->dialog().setTitle(tr("Yerel önizlemeyi sıfırla?")).setMessage(tr("Canlı hesabınız etkilenmez.")).setNegativeButton(tr("İptal"),null).setPositiveButton(tr("Sıfırla"),(d,w)->{learned.clear();reviews.clear();lastGrades.clear();achievements.clear();practiceDays.clear();todayCards.clear();practiceDate="";clearFeedback();prefs.edit().remove("aurora_day").remove("aurora_days").remove("aurora_today_cards").remove("learning_achievements").apply();cursor=0;saveReviews();save();render();}).show()),16);
     }
     void closeStudy(){if(tts!=null)tts.stop();if(studyDialog!=null){AlertDialog d=studyDialog;studyDialog=null;d.dismiss();}}
     void openStudy(String heading,java.util.function.Consumer<LinearLayout> fill){
