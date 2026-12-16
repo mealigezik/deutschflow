@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          xmlns:tools="http://schemas.android.com/tools">
+    <!-- The test APK is not a feature APK. On API 24/25 the conditional
+         nano module is absent, so its initialization provider must not
+         be merged into the instrumentation APK. Production feature
+         initialization remains unchanged. -->
+    <application>
+        <provider android:name="com.google.mlkit.common.internal.MlKitInitProvider"
+                  tools:node="remove" />
+    </application>
+</manifest>
