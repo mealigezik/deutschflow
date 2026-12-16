@@ -108,6 +108,9 @@ final class CatalogRepository {
                 for(String key:new String[]{"cefr_level","cefr_source","topic","pos","plural","present","preterite","perfect","valency","hint_symbol"})
                     if(fact.has(key))clean.put(key,fact.getString(key));
             }
+            if(!clean.optString("cefr_level").matches("[ABC][12]")){
+                clean.put("cefr_level",CefrEstimate.level(clean.getString("word"),clean.optString("category")));clean.put("cefr_source","estimated");
+            }
             if(!rejected)result.add(clean);
         }
         return result;

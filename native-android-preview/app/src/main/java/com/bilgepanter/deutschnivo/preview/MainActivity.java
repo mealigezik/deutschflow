@@ -161,7 +161,7 @@ public final class MainActivity extends Activity {
             String[] lines=input.getText().toString().split("\\r?\\n");ArrayList<JSONObject> next=new ArrayList<>(personalCards);HashSet<String> seen=new HashSet<>();for(JSONObject old:next)seen.add(normalizePersonal(val(old,"word")));int added=0,duplicates=0;
             try{for(int i=0;i<lines.length;i++){String line=lines[i].trim();if(line.isEmpty())continue;String[] pair=line.contains("\t")?line.split("\t",2):line.split("\\s+=\\s+",2);
                     if(pair.length!=2||pair[0].trim().isEmpty()||pair[1].trim().isEmpty()||pair[0].trim().length()>250||pair[1].trim().length()>250||added>=200){input.setError(ui("Geçersiz satır: ","Ungültige Zeile: ","Invalid line: ")+(i+1));return;}
-                    String word=pair[0].trim();if(!seen.add(normalizePersonal(word))){duplicates++;continue;}JSONObject card=new JSONObject().put("id","local:"+UUID.randomUUID()).put("word",word).put("meaning",pair[1].trim()).put("meaning_language",locale.language).put("category","personal");next.add(card);added++;
+                    String word=pair[0].trim();if(!seen.add(normalizePersonal(word))){duplicates++;continue;}JSONObject card=new JSONObject().put("id","local:"+UUID.randomUUID()).put("word",word).put("meaning",pair[1].trim()).put("meaning_language",locale.language).put("category","personal").put("cefr_level",CefrEstimate.level(word,"personal")).put("cefr_source","estimated");next.add(card);added++;
                 }
                 if(added==0){input.setError(ui("Yeni kelime yok","Keine neuen Wörter","No new words"));return;}final int count=added,dupes=duplicates;
                 dialog().setTitle(ui("Toplu eklemeyi onayla","Import bestätigen","Confirm import")).setMessage(count+" "+ui("yeni kelime","neue Wörter","new words")+" · "+dupes+" "+ui("mükerrer atlandı","Duplikate übersprungen","duplicates skipped")).setNegativeButton(tr("İptal"),null).setPositiveButton(tr("Kaydet"),(q,w)->{
@@ -187,7 +187,7 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onActivityResult(int requestCode,int resultCode,android.content.Intent data){
         super.onActivityResult(requestCode,resultCode,data);if(requestCode!=EXPORT_PERSONAL||resultCode!=RESULT_OK||data==null||data.getData()==null)return;
-        String[] fields={"word","meaning","meaning_language","explanation","syn","coll","example","cefr_level","hint_symbol","plural","present","preterite","perfect","valency","pos"};StringBuilder csv=new StringBuilder(android.text.TextUtils.join(",",fields)).append("\r\n");
+        String[] fields={"word","meaning","meaning_language","explanation","syn","coll","example","cefr_level","cefr_source","hint_symbol","plural","present","preterite","perfect","valency","pos"};StringBuilder csv=new StringBuilder(android.text.TextUtils.join(",",fields)).append("\r\n");
         for(JSONObject card:personalCards){for(int i=0;i<fields.length;i++){if(i>0)csv.append(',');csv.append(csvCell(val(card,fields[i])));}csv.append("\r\n");}
         try(OutputStream out=getContentResolver().openOutputStream(data.getData())){if(out==null)throw new IOException("No output");out.write(csv.toString().getBytes(StandardCharsets.UTF_8));Toast.makeText(this,tr("Kaydedildi"),Toast.LENGTH_SHORT).show();}catch(IOException|SecurityException e){Toast.makeText(this,ui("Dışa aktarılamadı","Export fehlgeschlagen","Export failed"),Toast.LENGTH_LONG).show();}
     }
@@ -957,7 +957,7 @@ public final class MainActivity extends Activity {
                 else if(sourceLanguage.equals(locale.language)&&locale.translated(match))fields[1].setText(locale.meaning(match));
             }
             for(int i=2;i<keys.length;i++){if(fields[i].getText().toString().trim().isEmpty()){String value=val(match,keys[i]);if(keys[i].equals("example")&&!sourceLanguage.equals("tr")){StringBuilder german=new StringBuilder();for(String line:value.split("\\n")){String sentence=originalSentence(line);if(!sentence.isEmpty()){if(german.length()>0)german.append("\n");german.append(sentence);}}value=german.toString();}fields[i].setText(value);}}
-            int li=Arrays.asList(choices).indexOf(cardLevel(match));if(li>0&&levels.getSelectedItemPosition()==0)levels.setSelection(li);
+            // Leave automatic levels in estimate mode; a user may explicitly choose a level.
             int hi=Arrays.asList(hintKeys).indexOf(hintKey(match));if(hi>0&&symbols.getSelectedItemPosition()==0)symbols.setSelection(hi);
             Toast.makeText(this,ui("Katalog bilgileri eklendi. Kaydetmeden önce kontrol et.","Wortschatzdaten ergänzt. Vor dem Speichern prüfen.","Catalog fields filled. Review before saving."),Toast.LENGTH_LONG).show();
         }),8);
@@ -968,7 +968,7 @@ public final class MainActivity extends Activity {
             String normalized=word.toLowerCase(Locale.GERMAN).replaceAll("\\s+"," ");
             for(JSONObject old:personalCards)if(!id.equals(val(old,"id"))&&normalized.equals(val(old,"word").trim().toLowerCase(Locale.GERMAN).replaceAll("\\s+"," "))){fields[0].setError(ui("Kelime zaten kayıtlı","Wort bereits gespeichert","Word already saved"));return;}
             try{
-                JSONObject row=new JSONObject();row.put("id",id);row.put("meaning_language",NativeLocale.CODES[meaningLanguage.getSelectedItemPosition()]);row.put("category","personal");row.put("cefr_level",choices[levels.getSelectedItemPosition()].equals("?")?"":choices[levels.getSelectedItemPosition()]);row.put("hint_symbol",hintKeys[symbols.getSelectedItemPosition()]);
+                JSONObject row=new JSONObject();row.put("id",id);row.put("meaning_language",NativeLocale.CODES[meaningLanguage.getSelectedItemPosition()]);row.put("category","personal");String chosenLevel=choices[levels.getSelectedItemPosition()];boolean automatic=chosenLevel.equals("?");if(automatic)chosenLevel=CefrEstimate.level(word,"personal");row.put("cefr_level",chosenLevel);row.put("cefr_source",automatic||original!=null&&"estimated".equals(original.optString("cefr_source"))&&chosenLevel.equals(cardLevel(original))?"estimated":"user");row.put("hint_symbol",hintKeys[symbols.getSelectedItemPosition()]);
                 for(int i=0;i<keys.length;i++)row.put(keys[i],fields[i].getText().toString().trim());
                 ArrayList<JSONObject> next=new ArrayList<>(personalCards);next.removeIf(old->id.equals(val(old,"id")));next.add(row);
                 if(!persistPersonal(next)){Toast.makeText(this,ui("Kaydedilemedi","Speichern fehlgeschlagen","Save failed"),Toast.LENGTH_LONG).show();return;}

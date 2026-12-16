@@ -29,10 +29,11 @@ jobs:
         run: |
           SRC=native-android-preview/app/src/main/java/com/bilgepanter/deutschnivo/preview
           TEST=native-android-preview/ci/tests
-          javac -d /tmp/dn-tests "$SRC/ReviewScheduler.java" "$SRC/AuroraPalette.java" "$SRC/CardGesture.java" "$SRC/StudyRoute.java" "$TEST/ReviewSchedulerTest.java" "$TEST/AuroraPaletteTest.java" "$TEST/CardGestureTest.java"
+          javac -d /tmp/dn-tests "$SRC/ReviewScheduler.java" "$SRC/AuroraPalette.java" "$SRC/CardGesture.java" "$SRC/StudyRoute.java" "$TEST/ReviewSchedulerTest.java" "$TEST/AuroraPaletteTest.java" "$TEST/CardGestureTest.java" "$SRC/CefrEstimate.java" "$TEST/CefrEstimateTest.java"
           java -ea -cp /tmp/dn-tests com.bilgepanter.deutschnivo.preview.ReviewSchedulerTest
           java -ea -cp /tmp/dn-tests com.bilgepanter.deutschnivo.preview.AuroraPaletteTest
           java -ea -cp /tmp/dn-tests com.bilgepanter.deutschnivo.preview.CardGestureTest
+          java -ea -cp /tmp/dn-tests com.bilgepanter.deutschnivo.preview.CefrEstimateTest
       - name: Build isolated debug app and unsigned release; run lint
         run: gradle -p native-android-preview :app:assembleDebug :nano:assembleDebug :app:bundleRelease :app:lintRelease
       - name: Validate package and release identifiers
