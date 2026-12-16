@@ -45,3 +45,5 @@ tasks.register('bundleLocales', Sync) {
     doLast { assert new File(destinationDir, 'translations').listFiles().count { it.name.endsWith('.json') } == 14 }
 }
 tasks.named('preBuild').configure { dependsOn 'bundleCatalog', 'bundleBrand', 'bundleLocales' }
+// The base manifest linker also resolves metadata from conditional feature manifests.
+dependencies { implementation 'com.google.android.gms:play-services-basement:18.7.1' }

@@ -462,5 +462,2128 @@
     "preterite": "erfand",
     "perfect": "hat erfunden",
     "valency": "Akkusativ"
+  },
+  "3": {
+    "word": "die Abschaffung",
+    "meaning": "kaldırılma, ilga",
+    "pos": "Nomen"
+  },
+  "4": {
+    "word": "die Auswirkung",
+    "meaning": "etki, sonuç (çoğul: die Auswirkungen)",
+    "pos": "Nomen"
+  },
+  "9": {
+    "word": "die Maßnahme",
+    "meaning": "Önlem, tedbir",
+    "pos": "Nomen"
+  },
+  "11": {
+    "word": "das Subjekt",
+    "meaning": "Özne",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "12": {
+    "word": "das Ufer",
+    "meaning": "Kıyı",
+    "pos": "Nomen",
+    "plural": "die Ufer",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "19": {
+    "word": "das Objekt",
+    "meaning": "Nesne",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "26": {
+    "word": "die Übersicht",
+    "meaning": "genel bakış; genel plan",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "27": {
+    "word": "der Innenhof",
+    "meaning": "iç avlu; bina bloklarının arasındaki avlu",
+    "pos": "Nomen",
+    "topic": "Alltag",
+    "hint_symbol": "home"
+  },
+  "30": {
+    "word": "die Überlebensstrategie",
+    "meaning": "hayatta kalma stratejisi",
+    "pos": "Nomen"
+  },
+  "33": {
+    "word": "der Schadstoff",
+    "meaning": "zararlı madde; kirletici",
+    "pos": "Nomen",
+    "topic": "Technik"
+  },
+  "37": {
+    "word": "die Einschränkung",
+    "meaning": "kısıtlama, sınırlama; engel",
+    "pos": "Nomen"
+  },
+  "41": {
+    "word": "das Kindergartenkind",
+    "meaning": "anaokulu çocuğu",
+    "pos": "Nomen",
+    "topic": "Alltag"
+  },
+  "43": {
+    "word": "das Abwasser",
+    "meaning": "atık su",
+    "pos": "Nomen",
+    "topic": "Technik"
+  },
+  "44": {
+    "word": "der Meeresboden",
+    "meaning": "deniz tabanı",
+    "pos": "Nomen"
+  },
+  "45": {
+    "word": "die Geschmackssache",
+    "meaning": "zevk meselesi",
+    "pos": "Nomen",
+    "topic": "Alltag"
+  },
+  "52": {
+    "word": "die Nachhaltigkeit",
+    "meaning": "sürdürülebilirlik",
+    "pos": "Nomen"
+  },
+  "53": {
+    "word": "die Aufnahmebestätigung",
+    "meaning": "kabul onayı; kabul belgesi",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "58": {
+    "word": "die Anlagerung",
+    "meaning": "tutunma; birikme",
+    "pos": "Nomen",
+    "topic": "Technik"
+  },
+  "59": {
+    "word": "das Sprechtraining",
+    "meaning": "konuşma alıştırması/eğitimi",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "60": {
+    "word": "das Abzeichen",
+    "meaning": "rozet, arma, işaret",
+    "pos": "Nomen"
+  },
+  "66": {
+    "word": "die Kommunikationsfähigkeit",
+    "meaning": "iletişim becerisi",
+    "pos": "Nomen"
+  },
+  "70": {
+    "word": "die Teilnahmebescheinigung",
+    "meaning": "katılım belgesi",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "72": {
+    "word": "das Redemittel",
+    "meaning": "konuşma/yazma kalıbı; ifade aracı",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "73": {
+    "word": "das Doping",
+    "meaning": "sporda performansı artırmak için yasaklı madde veya yöntem kullanımı",
+    "pos": "Nomen",
+    "topic": "Gesundheit"
+  },
+  "74": {
+    "word": "die Nahrungskette",
+    "meaning": "besin zinciri",
+    "pos": "Nomen"
+  },
+  "76": {
+    "word": "das Grundwissen",
+    "meaning": "temel bilgi",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "79": {
+    "word": "das Statussymbol",
+    "meaning": "statü sembolü",
+    "pos": "Nomen"
+  },
+  "80": {
+    "word": "das Faktenwissen",
+    "meaning": "olgusal bilgi; somut bilgi",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "83": {
+    "word": "das Sandstrahlen",
+    "meaning": "kumlama işlemi",
+    "pos": "Nomen",
+    "topic": "Technik"
+  },
+  "85": {
+    "word": "die Miesmuschel",
+    "meaning": "midye (kara midye, Mytilus türleri)",
+    "pos": "Nomen"
+  },
+  "86": {
+    "word": "die Ablagerung",
+    "meaning": "birikme; çökelme",
+    "pos": "Nomen",
+    "topic": "Technik"
+  },
+  "87": {
+    "word": "der Eintrag",
+    "meaning": "giriş; taşınma; çevreye karışma",
+    "pos": "Nomen"
+  },
+  "89": {
+    "word": "die Klage",
+    "meaning": "şikâyet; dava",
+    "pos": "Nomen"
+  },
+  "98": {
+    "word": "der Schaulustige",
+    "meaning": "olay seyretmeye meraklı kişi",
+    "pos": "Nomen"
+  },
+  "99": {
+    "word": "der Laufstall",
+    "meaning": "bebek oyun parkı, çevrili oyun alanı",
+    "pos": "Nomen"
+  },
+  "101": {
+    "word": "der Rückgang",
+    "meaning": "azalma; düşüş",
+    "pos": "Nomen"
+  },
+  "103": {
+    "word": "der Luxus",
+    "meaning": "lüks",
+    "pos": "Nomen"
+  },
+  "111": {
+    "word": "das Plastikpellet",
+    "meaning": "plastik granül",
+    "pos": "Nomen",
+    "topic": "Technik"
+  },
+  "115": {
+    "word": "die Ladung",
+    "meaning": "yük, kargo; elektriksel yük",
+    "pos": "Nomen"
+  },
+  "120": {
+    "word": "das Engagement",
+    "meaning": "özveri, aktif katılım, bağlılık",
+    "pos": "Nomen"
+  },
+  "122": {
+    "word": "das Gruppenlernen",
+    "meaning": "grup hâlinde öğrenme",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "123": {
+    "word": "die Modalpartikel",
+    "meaning": "modal parçacık; konuşanın tutumunu yansıtan sözcük",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "129": {
+    "word": "die Glätte",
+    "meaning": "buzlanma; kayganlık",
+    "pos": "Nomen"
+  },
+  "133": {
+    "word": "das Stilmittel",
+    "meaning": "anlatım aracı, üslup aracı",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "135": {
+    "word": "die Übelkeit",
+    "meaning": "mide bulantısı",
+    "pos": "Nomen",
+    "topic": "Gesundheit"
+  },
+  "137": {
+    "word": "die Sonneneinstrahlung",
+    "meaning": "güneş ışınımı",
+    "pos": "Nomen"
+  },
+  "142": {
+    "word": "das Tutorium",
+    "meaning": "üniversitede destek/alıştırma dersi",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "143": {
+    "word": "das Kunststoffprodukt",
+    "meaning": "plastik ürün",
+    "pos": "Nomen",
+    "topic": "Technik"
+  },
+  "145": {
+    "word": "die Traube",
+    "meaning": "üzüm; insan kalabalığı/kümesi",
+    "pos": "Nomen"
+  },
+  "147": {
+    "word": "die Erzieherin",
+    "meaning": "kadın okul öncesi eğitimci",
+    "pos": "Nomen"
+  },
+  "151": {
+    "word": "die Versorgung",
+    "meaning": "tedarik; ihtiyaçların karşılanması",
+    "pos": "Nomen",
+    "topic": "Gesundheit"
+  },
+  "154": {
+    "word": "das Strichmännchen",
+    "meaning": "çöp adam; çizgilerden oluşan basit insan çizimi",
+    "pos": "Nomen"
+  },
+  "155": {
+    "word": "die Gruppenarbeit",
+    "meaning": "grup çalışması",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "160": {
+    "word": "die Lernmethode",
+    "meaning": "öğrenme yöntemi",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "165": {
+    "word": "die Kursbestätigung",
+    "meaning": "kurs teyidi; kurs onay belgesi",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "166": {
+    "word": "die Prognose",
+    "meaning": "tahmin; öngörü",
+    "pos": "Nomen"
+  },
+  "173": {
+    "word": "der Abschnitt",
+    "meaning": "bölüm, kısım",
+    "pos": "Nomen",
+    "plural": "die Abschnitte",
+    "topic": "Studium",
+    "cefr_level": "B1"
+  },
+  "177": {
+    "word": "die Fachliteratur",
+    "meaning": "uzmanlık literatürü",
+    "pos": "Nomen",
+    "topic": "Studium",
+    "hint_symbol": "book"
+  },
+  "180": {
+    "word": "die Ausrede",
+    "meaning": "bahane",
+    "pos": "Nomen"
+  },
+  "184": {
+    "word": "der Überblick",
+    "meaning": "genel bakış",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "192": {
+    "word": "die Adaption",
+    "meaning": "uyarlama; yeni koşullara uyum sağlama",
+    "pos": "Nomen"
+  },
+  "196": {
+    "word": "der Nachwuchs",
+    "meaning": "çocuk, bebek; yeni nesil; genç yetenekler; hayvan yavruları",
+    "pos": "Nomen",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "209": {
+    "word": "der Aspekt",
+    "meaning": "yön; boyut; bakış açısı; bir konunun belirli noktası",
+    "pos": "Nomen"
+  },
+  "210": {
+    "word": "der Beweis",
+    "meaning": "kanıt, ispat (çoğul: die Beweise)",
+    "pos": "Nomen",
+    "plural": "die Beweise",
+    "topic": "Studium",
+    "hint_symbol": "check",
+    "cefr_level": "B1"
+  },
+  "213": {
+    "word": "der Anhänger",
+    "meaning": "taraftar, destekçi; römork; kolye ucu",
+    "pos": "Nomen"
+  },
+  "217": {
+    "word": "das Anliegen",
+    "meaning": "talep; istek; önemli mesele; amaç",
+    "pos": "Nomen"
+  },
+  "219": {
+    "word": "die Todesstrafe",
+    "meaning": "idam cezası",
+    "pos": "Nomen"
+  },
+  "227": {
+    "word": "das Wimmelbild",
+    "meaning": "ayrıntılarla dolu kalabalık resim",
+    "pos": "Nomen"
+  },
+  "228": {
+    "word": "das Wimmelbuch",
+    "meaning": "ayrıntılı arama-bulma resimleri içeren kitap",
+    "pos": "Nomen"
+  },
+  "229": {
+    "word": "die Gründe",
+    "meaning": "nedenler, gerekçeler (tekil: der Grund)",
+    "pos": "Nomen"
+  },
+  "230": {
+    "word": "die Vermutung",
+    "meaning": "varsayım, tahmin",
+    "pos": "Nomen"
+  },
+  "231": {
+    "word": "die Prophezeiung",
+    "meaning": "kehanet",
+    "pos": "Nomen"
+  },
+  "232": {
+    "word": "die Kundenbetreuung",
+    "meaning": "müşteri hizmetleri, müşteriyle ilgilenme",
+    "pos": "Nomen"
+  },
+  "233": {
+    "word": "die Kundenbindung",
+    "meaning": "müşteri bağlılığı",
+    "pos": "Nomen"
+  },
+  "238": {
+    "word": "der Studiengang",
+    "meaning": "üniversitedeki eğitim programı/bölüm",
+    "pos": "Nomen",
+    "topic": "Studium",
+    "hint_symbol": "book"
+  },
+  "239": {
+    "word": "der Abschluss",
+    "meaning": "mezuniyet, diploma; bitiş",
+    "pos": "Nomen",
+    "plural": "die Abschlüsse",
+    "topic": "Studium",
+    "cefr_level": "B1"
+  },
+  "240": {
+    "word": "die Robotik",
+    "meaning": "robotik",
+    "pos": "Nomen",
+    "topic": "Technik"
+  },
+  "241": {
+    "word": "die Medizintechnik",
+    "meaning": "tıbbi cihazlar ve teknoloji",
+    "pos": "Nomen",
+    "topic": "Technik"
+  },
+  "242": {
+    "word": "die Plasmaphysik",
+    "meaning": "plazma fiziği",
+    "pos": "Nomen",
+    "topic": "Technik"
+  },
+  "243": {
+    "word": "die Informatik",
+    "meaning": "bilgisayar bilimleri",
+    "pos": "Nomen",
+    "topic": "Technik"
+  },
+  "244": {
+    "word": "die Elektrotechnik",
+    "meaning": "elektrik mühendisliği",
+    "pos": "Nomen",
+    "topic": "Technik"
+  },
+  "245": {
+    "word": "das Wirtschaftsingenieurwesen",
+    "meaning": "endüstri mühendisliği (teknik ve ekonomi birleşimi)",
+    "pos": "Nomen",
+    "topic": "Technik"
+  },
+  "246": {
+    "word": "das Bauingenieurwesen",
+    "meaning": "inşaat mühendisliği",
+    "pos": "Nomen",
+    "topic": "Technik"
+  },
+  "248": {
+    "word": "der Wiederholerkurs",
+    "meaning": "tekrar kursu",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "249": {
+    "word": "die Sprachkenntnisse",
+    "meaning": "dil bilgisi ve becerisi",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "250": {
+    "word": "die Einstellungszusage",
+    "meaning": "işe alım taahhüdü",
+    "pos": "Nomen"
+  },
+  "251": {
+    "word": "die Lernplattform",
+    "meaning": "öğrenme platformu",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "252": {
+    "word": "die Zugangsdaten",
+    "meaning": "giriş bilgileri",
+    "pos": "Nomen"
+  },
+  "253": {
+    "word": "das Präsenztreffen",
+    "meaning": "yüz yüze buluşma",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "256": {
+    "word": "das Fernstudium",
+    "meaning": "uzaktan üniversite eğitimi",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "257": {
+    "word": "das Sabbatical",
+    "meaning": "uzun süreli mesleki izin, kariyer molası",
+    "pos": "Nomen"
+  },
+  "258": {
+    "word": "das Homeoffice",
+    "meaning": "evden çalışma",
+    "pos": "Nomen"
+  },
+  "259": {
+    "word": "die Überschrift",
+    "meaning": "başlık",
+    "pos": "Nomen",
+    "plural": "die Überschriften",
+    "topic": "Studium",
+    "hint_symbol": "book",
+    "cefr_level": "B1"
+  },
+  "261": {
+    "word": "der Wegfall",
+    "meaning": "ortadan kalkma, kaldırılma",
+    "pos": "Nomen"
+  },
+  "262": {
+    "word": "die Generalisierung",
+    "meaning": "genelleme",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "263": {
+    "word": "die Darstellung",
+    "meaning": "sunum, gösterim, betimleme",
+    "pos": "Nomen",
+    "plural": "die Darstellungen",
+    "topic": "Studium",
+    "cefr_level": "B1"
+  },
+  "264": {
+    "word": "der Prozentsatz",
+    "meaning": "yüzdelik oran",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "266": {
+    "word": "die Wirkung",
+    "meaning": "etki",
+    "pos": "Nomen",
+    "plural": "die Wirkungen",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "275": {
+    "word": "das Ungleichgewicht",
+    "meaning": "dengesizlik",
+    "pos": "Nomen"
+  },
+  "278": {
+    "word": "das Kreisdiagramm",
+    "meaning": "pasta grafik",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "279": {
+    "word": "das Säulendiagramm",
+    "meaning": "dikey sütun grafiği",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "280": {
+    "word": "das Balkendiagramm",
+    "meaning": "yatay çubuk grafiği",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "281": {
+    "word": "das Kurvendiagramm",
+    "meaning": "çizgi grafiği",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "282": {
+    "word": "die Hauptaussage",
+    "meaning": "temel bulgu, ana ifade",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "283": {
+    "word": "die Nebenaussage",
+    "meaning": "ikincil bilgi",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "284": {
+    "word": "der Anteil",
+    "meaning": "pay, oran",
+    "pos": "Nomen",
+    "topic": "Studium"
+  },
+  "285": {
+    "word": "die Anzahl",
+    "meaning": "adet, sayı",
+    "pos": "Nomen",
+    "topic": "Studium",
+    "cefr_level": "B1"
+  },
+  "294": {
+    "word": "die Neuzulassung",
+    "meaning": "yeni tescil (araç)",
+    "pos": "Nomen"
+  },
+  "310": {
+    "word": "das Ganze",
+    "meaning": "bütün",
+    "pos": "Nomen"
+  },
+  "311": {
+    "word": "das Segment",
+    "meaning": "dilim, bölüm",
+    "pos": "Nomen"
+  },
+  "313": {
+    "word": "die Eissorte",
+    "meaning": "dondurma çeşidi",
+    "pos": "Nomen"
+  },
+  "323": {
+    "word": "die Täuschung",
+    "meaning": "aldatma, yanıltma",
+    "pos": "Nomen"
+  },
+  "324": {
+    "word": "der Betrug",
+    "meaning": "hile, dolandırıcılık",
+    "pos": "Nomen"
+  },
+  "325": {
+    "word": "der Selbstschutz",
+    "meaning": "kendini koruma",
+    "pos": "Nomen"
+  },
+  "326": {
+    "word": "die Fortpflanzung",
+    "meaning": "üreme",
+    "pos": "Nomen"
+  },
+  "334": {
+    "word": "die Unwahrheit",
+    "meaning": "gerçeğe aykırı ifade, yalan",
+    "pos": "Nomen"
+  },
+  "335": {
+    "word": "die Notlüge",
+    "meaning": "zor durumda söylenen beyaz yalan",
+    "pos": "Nomen"
+  },
+  "339": {
+    "word": "das Opossum",
+    "meaning": "opossum (keseli hayvan)",
+    "pos": "Nomen"
+  },
+  "340": {
+    "word": "der Brüllaffe",
+    "meaning": "uluyan maymun",
+    "pos": "Nomen"
+  },
+  "341": {
+    "word": "der Futterruf",
+    "meaning": "yem çağrısı",
+    "pos": "Nomen"
+  },
+  "342": {
+    "word": "die Henne",
+    "meaning": "dişi tavuk",
+    "pos": "Nomen"
+  },
+  "343": {
+    "word": "der Hahn",
+    "meaning": "horoz",
+    "pos": "Nomen"
+  },
+  "366": {
+    "word": "das Mikroplastik",
+    "meaning": "mikroplastik",
+    "pos": "Nomen"
+  },
+  "367": {
+    "word": "die Verstädterung",
+    "meaning": "kentleşme",
+    "pos": "Nomen"
+  },
+  "368": {
+    "word": "die Landwirtschaft",
+    "meaning": "tarım",
+    "pos": "Nomen",
+    "topic": "Technik",
+    "hint_symbol": "sprout",
+    "cefr_level": "B1"
+  },
+  "371": {
+    "word": "die Beleuchtung",
+    "meaning": "aydınlatma",
+    "pos": "Nomen"
+  },
+  "372": {
+    "word": "der Ersatz",
+    "meaning": "yedek, ikame",
+    "pos": "Nomen"
+  },
+  "373": {
+    "word": "der Gemeinschaftsgarten",
+    "meaning": "ortak topluluk bahçesi",
+    "pos": "Nomen"
+  },
+  "374": {
+    "word": "die Anonymität",
+    "meaning": "anonimlik, kimliğin bilinmemesi",
+    "pos": "Nomen"
+  },
+  "375": {
+    "word": "die Mitgliedschaft",
+    "meaning": "üyelik",
+    "pos": "Nomen"
+  },
+  "377": {
+    "word": "der Beitrag",
+    "meaning": "katkı; aidat; yazı",
+    "pos": "Nomen",
+    "plural": "die Beiträge",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "378": {
+    "word": "die Lebensqualität",
+    "meaning": "yaşam kalitesi",
+    "pos": "Nomen"
+  },
+  "379": {
+    "word": "das Bauprojekt",
+    "meaning": "inşaat projesi",
+    "pos": "Nomen"
+  },
+  "380": {
+    "word": "das Hochhaus",
+    "meaning": "çok katlı yüksek bina",
+    "pos": "Nomen"
+  },
+  "381": {
+    "word": "das Bürogebäude",
+    "meaning": "ofis binası",
+    "pos": "Nomen"
+  },
+  "382": {
+    "word": "der Abriss",
+    "meaning": "yıkım",
+    "pos": "Nomen"
+  },
+  "384": {
+    "word": "die Fassade",
+    "meaning": "binanın dış cephesi",
+    "pos": "Nomen"
+  },
+  "385": {
+    "word": "die Ebene",
+    "meaning": "düzlem, kat, seviye",
+    "pos": "Nomen"
+  },
+  "386": {
+    "word": "die Panoramaterrasse",
+    "meaning": "geniş manzaralı teras",
+    "pos": "Nomen"
+  },
+  "388": {
+    "word": "die Stadtentwicklung",
+    "meaning": "kentsel gelişim",
+    "pos": "Nomen"
+  },
+  "395": {
+    "word": "die Brachfläche",
+    "meaning": "kullanılmayan boş arazi",
+    "pos": "Nomen"
+  },
+  "400": {
+    "word": "der Landverbrauch",
+    "meaning": "arazi tüketimi",
+    "pos": "Nomen"
+  },
+  "401": {
+    "word": "das Wachstum",
+    "meaning": "büyüme",
+    "pos": "Nomen"
+  },
+  "405": {
+    "word": "die Landflucht",
+    "meaning": "kırsaldan şehre göç",
+    "pos": "Nomen"
+  },
+  "406": {
+    "word": "die Bruchzahl",
+    "meaning": "kesirli sayı",
+    "pos": "Nomen"
+  },
+  "407": {
+    "word": "der Zähler",
+    "meaning": "pay (kesirde)",
+    "pos": "Nomen"
+  },
+  "408": {
+    "word": "der Nenner",
+    "meaning": "payda (kesirde)",
+    "pos": "Nomen"
+  },
+  "409": {
+    "word": "das Flussdiagramm",
+    "meaning": "akış şeması",
+    "pos": "Nomen"
+  },
+  "410": {
+    "word": "die Schwebebahn",
+    "meaning": "asılı tren",
+    "pos": "Nomen"
+  },
+  "411": {
+    "word": "der Lernstoff",
+    "meaning": "öğrenilecek ders içeriği",
+    "pos": "Nomen"
+  },
+  "421": {
+    "word": "die Lernumgebung",
+    "meaning": "çalışma ortamı",
+    "pos": "Nomen"
+  },
+  "423": {
+    "word": "das Schlüsselwort",
+    "meaning": "anahtar kelime",
+    "pos": "Nomen"
+  },
+  "425": {
+    "word": "das Symbol",
+    "meaning": "simge, sembol",
+    "pos": "Nomen",
+    "plural": "die Symbole",
+    "topic": "Studium",
+    "cefr_level": "B1"
+  },
+  "426": {
+    "word": "der Pfeil",
+    "meaning": "ok işareti",
+    "pos": "Nomen"
+  },
+  "427": {
+    "word": "die Arbeitsweise",
+    "meaning": "çalışma yöntemi",
+    "pos": "Nomen"
+  },
+  "428": {
+    "word": "das Zeitmanagement",
+    "meaning": "zaman yönetimi",
+    "pos": "Nomen"
+  },
+  "429": {
+    "word": "die Lerngruppe",
+    "meaning": "öğrenme grubu",
+    "pos": "Nomen"
+  },
+  "430": {
+    "word": "die Abkürzung",
+    "meaning": "kısaltma",
+    "pos": "Nomen"
+  },
+  "489": {
+    "word": "die Wohnsituation",
+    "meaning": "barınma durumu",
+    "pos": "Nomen"
+  },
+  "490": {
+    "word": "die Wohnform",
+    "meaning": "barınma biçimi",
+    "pos": "Nomen"
+  },
+  "491": {
+    "word": "der Wohnraum",
+    "meaning": "yaşam/konut alanı",
+    "pos": "Nomen"
+  },
+  "492": {
+    "word": "das Studentenwohnheim",
+    "meaning": "öğrenci yurdu",
+    "pos": "Nomen"
+  },
+  "493": {
+    "word": "der Nebenjob",
+    "meaning": "ek iş",
+    "pos": "Nomen"
+  },
+  "495": {
+    "word": "das Heimatland",
+    "meaning": "memleket, ana vatan",
+    "pos": "Nomen"
+  },
+  "497": {
+    "word": "der Notizzettel",
+    "meaning": "not kâğıdı",
+    "pos": "Nomen"
+  },
+  "498": {
+    "word": "der Studienabschluss",
+    "meaning": "üniversite mezuniyeti",
+    "pos": "Nomen"
+  },
+  "499": {
+    "word": "die Bescheinigung",
+    "meaning": "belge, tasdik",
+    "pos": "Nomen"
+  },
+  "500": {
+    "word": "das Stipendium",
+    "meaning": "burs",
+    "pos": "Nomen"
+  },
+  "502": {
+    "word": "die Weiterbildung",
+    "meaning": "mesleki gelişim eğitimi",
+    "pos": "Nomen",
+    "plural": "die Weiterbildungen",
+    "topic": "Studium",
+    "hint_symbol": "book",
+    "cefr_level": "B1"
+  },
+  "503": {
+    "word": "die Umschulung",
+    "meaning": "meslek değiştirme eğitimi",
+    "pos": "Nomen"
+  },
+  "504": {
+    "word": "der Bildungsgutschein",
+    "meaning": "eğitim kuponu, eğitim finansmanı belgesi",
+    "pos": "Nomen"
+  },
+  "505": {
+    "word": "das Vermittlungsbudget",
+    "meaning": "işe yerleştirme destek bütçesi",
+    "pos": "Nomen"
+  },
+  "506": {
+    "word": "das Vermittlungsgespräch",
+    "meaning": "işe yerleştirme danışmanlık görüşmesi",
+    "pos": "Nomen"
+  },
+  "507": {
+    "word": "der Berufssprachkurs",
+    "meaning": "mesleki dil kursu",
+    "pos": "Nomen"
+  },
+  "508": {
+    "word": "die Fördermöglichkeit",
+    "meaning": "destek/finansman olanağı",
+    "pos": "Nomen"
+  },
+  "509": {
+    "word": "die Systemadministration",
+    "meaning": "sistem yönetimi",
+    "pos": "Nomen"
+  },
+  "512": {
+    "word": "die Einleitung",
+    "meaning": "giriş bölümü",
+    "pos": "Nomen",
+    "plural": "die Einleitungen",
+    "topic": "Studium",
+    "hint_symbol": "book",
+    "cefr_level": "B1"
+  },
+  "513": {
+    "word": "die Stellungnahme",
+    "meaning": "görüş bildirme",
+    "pos": "Nomen"
+  },
+  "514": {
+    "word": "der Konnektor",
+    "meaning": "bağlaç, bağlayıcı ifade",
+    "pos": "Nomen"
+  },
+  "516": {
+    "word": "der Satzakzent",
+    "meaning": "cümle vurgusu",
+    "pos": "Nomen"
+  },
+  "517": {
+    "word": "die Vokallänge",
+    "meaning": "ünlü sesin uzunluğu",
+    "pos": "Nomen"
+  },
+  "518": {
+    "word": "die Ameise",
+    "meaning": "karınca",
+    "pos": "Nomen"
+  },
+  "519": {
+    "word": "die Sommerferien",
+    "meaning": "yaz tatili",
+    "pos": "Nomen"
+  },
+  "521": {
+    "word": "der Adventskalender",
+    "meaning": "Noel geri sayım takvimi",
+    "pos": "Nomen"
+  },
+  "522": {
+    "word": "die Kurzgeschichte",
+    "meaning": "Kısa hikâye, kısa öykü",
+    "pos": "Nomen"
+  },
+  "527": {
+    "word": "die Antithese",
+    "meaning": "karşı tez",
+    "pos": "Nomen"
+  },
+  "528": {
+    "word": "die Hypothese",
+    "meaning": "hipotez, sınanabilir varsayım",
+    "pos": "Nomen"
+  },
+  "529": {
+    "word": "die These",
+    "meaning": "tez, sav",
+    "pos": "Nomen"
+  },
+  "530": {
+    "word": "die Krankheit",
+    "meaning": "hastalık",
+    "pos": "Nomen",
+    "plural": "die Krankheiten",
+    "topic": "Gesundheit",
+    "cefr_level": "A2"
+  },
+  "531": {
+    "word": "der Patient",
+    "meaning": "hasta, sağlık hizmeti alan kişi",
+    "pos": "Nomen",
+    "plural": "die Patienten",
+    "topic": "Gesundheit",
+    "cefr_level": "B1"
+  },
+  "532": {
+    "word": "der Kranke",
+    "meaning": "hasta olan kişi",
+    "pos": "Nomen",
+    "plural": "die Kranken",
+    "topic": "Gesundheit",
+    "cefr_level": "B1"
+  },
+  "535": {
+    "word": "der Oberbegriff",
+    "meaning": "üst kavram, kapsayıcı kavram",
+    "pos": "Nomen"
+  },
+  "543": {
+    "word": "die Eventlocation",
+    "meaning": "etkinlik mekânı, organizasyon alanı",
+    "pos": "Nomen"
+  },
+  "544": {
+    "word": "die Internetseite",
+    "meaning": "internet sayfası, web sayfası",
+    "pos": "Nomen"
+  },
+  "545": {
+    "word": "der Bericht",
+    "meaning": "rapor, haber, bilgilendirici anlatım",
+    "pos": "Nomen",
+    "plural": "die Berichte",
+    "topic": "Studium",
+    "hint_symbol": "book",
+    "cefr_level": "B1"
+  },
+  "546": {
+    "word": "die Geschäftsidee",
+    "meaning": "iş fikri, ticari girişim fikri",
+    "pos": "Nomen"
+  },
+  "547": {
+    "word": "der Maurer",
+    "meaning": "duvar ustası",
+    "pos": "Nomen"
+  },
+  "549": {
+    "word": "der Schnickschnack",
+    "meaning": "Gereksiz ıvır zıvır, süs püs, lüzumsuz ayrıntılar",
+    "pos": "Nomen"
+  },
+  "550": {
+    "word": "das Gedöns",
+    "meaning": "Ivır zıvır, gereksiz şeyler, boş telaş, tantana",
+    "pos": "Nomen"
+  },
+  "551": {
+    "word": "der Nippes",
+    "meaning": "Biblo, küçük süs eşyaları, dekoratif ıvır zıvır",
+    "pos": "Nomen"
+  },
+  "552": {
+    "word": "die Einführung",
+    "meaning": "Giriş, tanıtım, uygulamaya koyma",
+    "pos": "Nomen",
+    "plural": "die Einführungen",
+    "topic": "Studium",
+    "cefr_level": "B1"
+  },
+  "554": {
+    "word": "die Anschaffung",
+    "meaning": "Satın alma, edinme, temin etme",
+    "pos": "Nomen"
+  },
+  "555": {
+    "word": "die Intention",
+    "meaning": "Niyet, amaç, maksat",
+    "pos": "Nomen"
+  },
+  "558": {
+    "word": "das Ausdehnungsgefäß",
+    "meaning": "Genleşme tankı, genleşme kabı",
+    "pos": "Nomen"
+  },
+  "560": {
+    "word": "die Digitalisierung",
+    "meaning": "dijitalleşme",
+    "pos": "Nomen"
+  },
+  "569": {
+    "word": "der Musikinteressierte",
+    "meaning": "müzikle ilgilenen kişi",
+    "pos": "Nomen"
+  },
+  "571": {
+    "word": "die Art",
+    "meaning": "tür, biçim, yöntem",
+    "pos": "Nomen",
+    "plural": "die Arten",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "583": {
+    "word": "der Dozent",
+    "meaning": "öğretim görevlisi, eğitmen",
+    "pos": "Nomen"
+  },
+  "606": {
+    "word": "die Begründung",
+    "meaning": "gerekçe",
+    "pos": "Nomen",
+    "plural": "die Begründungen",
+    "topic": "Studium",
+    "cefr_level": "B1"
+  },
+  "635": {
+    "word": "die Begrüßung",
+    "meaning": "selamlama",
+    "pos": "Nomen"
+  },
+  "636": {
+    "word": "die Gliederung",
+    "meaning": "bölümlere ayırma, taslak",
+    "pos": "Nomen"
+  },
+  "637": {
+    "word": "die Überleitung",
+    "meaning": "geçiş ifadesi",
+    "pos": "Nomen"
+  },
+  "638": {
+    "word": "der Schluss",
+    "meaning": "sonuç, kapanış",
+    "pos": "Nomen",
+    "plural": "die Schlüsse",
+    "topic": "Studium",
+    "cefr_level": "A2"
+  },
+  "647": {
+    "word": "das Passiv",
+    "meaning": "edilgen çatı",
+    "pos": "Nomen"
+  },
+  "649": {
+    "word": "der Bau",
+    "meaning": "inşaat, yapı",
+    "pos": "Nomen",
+    "topic": "Technik",
+    "hint_symbol": "home",
+    "cefr_level": "B1"
+  },
+  "650": {
+    "word": "der Glasturm",
+    "meaning": "cam kule",
+    "pos": "Nomen"
+  },
+  "651": {
+    "word": "der Steinturm",
+    "meaning": "taş kule",
+    "pos": "Nomen"
+  },
+  "666": {
+    "word": "die Vorbereitung",
+    "meaning": "hazırlık",
+    "pos": "Nomen",
+    "plural": "die Vorbereitungen",
+    "topic": "Studium",
+    "cefr_level": "B1"
+  },
+  "676": {
+    "word": "die Ansicht",
+    "meaning": "görüş",
+    "pos": "Nomen"
+  },
+  "697": {
+    "word": "die Rückverweisung",
+    "meaning": "önceki ifadeye gönderme",
+    "pos": "Nomen"
+  },
+  "698": {
+    "word": "die Wiederaufnahme",
+    "meaning": "yeniden ele alma",
+    "pos": "Nomen"
+  },
+  "699": {
+    "word": "die Erreichbarkeit",
+    "meaning": "ulaşılabilirlik",
+    "pos": "Nomen"
+  },
+  "700": {
+    "word": "die Kehrseite",
+    "meaning": "olumsuz taraf",
+    "pos": "Nomen"
+  },
+  "701": {
+    "word": "die Benachrichtigung",
+    "meaning": "bildirim",
+    "pos": "Nomen"
+  },
+  "706": {
+    "word": "der Verzicht",
+    "meaning": "vazgeçme",
+    "pos": "Nomen"
+  },
+  "707": {
+    "word": "die Medienkompetenz",
+    "meaning": "medya okuryazarlığı",
+    "pos": "Nomen"
+  },
+  "708": {
+    "word": "die Aufmerksamkeit",
+    "meaning": "dikkat",
+    "pos": "Nomen"
+  },
+  "713": {
+    "word": "der Eindruck",
+    "meaning": "izlenim",
+    "pos": "Nomen",
+    "plural": "die Eindrücke",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "714": {
+    "word": "das Phänomen",
+    "meaning": "olgu",
+    "pos": "Nomen"
+  },
+  "715": {
+    "word": "der Begriff",
+    "meaning": "kavram, terim",
+    "pos": "Nomen"
+  },
+  "716": {
+    "word": "die Lebensweise",
+    "meaning": "yaşam biçimi",
+    "pos": "Nomen"
+  },
+  "718": {
+    "word": "das Schlagwort",
+    "meaning": "popüler kavram, slogan",
+    "pos": "Nomen"
+  },
+  "732": {
+    "word": "der Unterbegriff",
+    "meaning": "alt kavram",
+    "pos": "Nomen"
+  },
+  "739": {
+    "word": "die Vernetzung",
+    "meaning": "ağ üzerinden bağlantı kurma",
+    "pos": "Nomen"
+  },
+  "740": {
+    "word": "der Verbrauch",
+    "meaning": "tüketim",
+    "pos": "Nomen"
+  },
+  "741": {
+    "word": "der Einbruch",
+    "meaning": "hırsızlık amacıyla zorla girme",
+    "pos": "Nomen",
+    "plural": "die Einbrüche",
+    "topic": "Alltag",
+    "hint_symbol": "shield",
+    "cefr_level": "B1"
+  },
+  "742": {
+    "word": "der Brand",
+    "meaning": "yangın",
+    "pos": "Nomen"
+  },
+  "744": {
+    "word": "die Anschaffungskosten",
+    "meaning": "edinme maliyetleri",
+    "pos": "Nomen"
+  },
+  "745": {
+    "word": "die Bequemlichkeit",
+    "meaning": "rahatlık, konfor",
+    "pos": "Nomen"
+  },
+  "747": {
+    "word": "die Datensicherheit",
+    "meaning": "veri güvenliği",
+    "pos": "Nomen"
+  },
+  "758": {
+    "word": "das Eis",
+    "meaning": "dondurma, buz",
+    "pos": "Nomen",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "759": {
+    "word": "die Eiswaffel",
+    "meaning": "dondurma külahı",
+    "pos": "Nomen"
+  },
+  "768": {
+    "word": "die Schnecke",
+    "meaning": "salyangoz",
+    "pos": "Nomen"
+  },
+  "769": {
+    "word": "das Schneckenhaus",
+    "meaning": "salyangoz kabuğu",
+    "pos": "Nomen"
+  },
+  "778": {
+    "word": "der Gastgeber",
+    "meaning": "ev sahibi, ağırlayan kişi",
+    "pos": "Nomen"
+  },
+  "779": {
+    "word": "die Gastgeberin",
+    "meaning": "kadın ev sahibi",
+    "pos": "Nomen"
+  },
+  "780": {
+    "word": "das Anwesen",
+    "meaning": "büyük mülk, malikâne",
+    "pos": "Nomen"
+  },
+  "788": {
+    "word": "der Täter",
+    "meaning": "fail, suçu işleyen kişi",
+    "pos": "Nomen",
+    "plural": "die Täter",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "792": {
+    "word": "die Spezialausrüstung",
+    "meaning": "özel donanım",
+    "pos": "Nomen"
+  },
+  "793": {
+    "word": "die Zugangskarte",
+    "meaning": "giriş kartı",
+    "pos": "Nomen"
+  },
+  "796": {
+    "word": "die Sicherheitsvorkehrung",
+    "meaning": "güvenlik önlemi",
+    "pos": "Nomen"
+  },
+  "797": {
+    "word": "der Ermittlungsschritt",
+    "meaning": "soruşturma adımı",
+    "pos": "Nomen"
+  },
+  "799": {
+    "word": "die Absicht",
+    "meaning": "niyet, amaç",
+    "pos": "Nomen",
+    "plural": "die Absichten",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "800": {
+    "word": "die Argumentation",
+    "meaning": "argümantasyon, gerekçelendirme",
+    "pos": "Nomen"
+  },
+  "801": {
+    "word": "der Veranstaltungsort",
+    "meaning": "etkinlik mekânı",
+    "pos": "Nomen"
+  },
+  "802": {
+    "word": "das Hörspiel",
+    "meaning": "sesli oyun, radyo tiyatrosu",
+    "pos": "Nomen"
+  },
+  "803": {
+    "word": "die Inhaltsangabe",
+    "meaning": "içerik özeti",
+    "pos": "Nomen"
+  },
+  "804": {
+    "word": "die Zeitersparnis",
+    "meaning": "zaman tasarrufu",
+    "pos": "Nomen"
+  },
+  "805": {
+    "word": "der Datenschutz",
+    "meaning": "verilerin korunması",
+    "pos": "Nomen"
+  },
+  "813": {
+    "word": "der Dutt",
+    "meaning": "saç topuzu",
+    "pos": "Nomen"
+  },
+  "814": {
+    "word": "der Sessel",
+    "meaning": "tekli koltuk, berjer",
+    "pos": "Nomen",
+    "plural": "die Sessel",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "815": {
+    "word": "der Kapuzenpullover",
+    "meaning": "kapüşonlu kazak",
+    "pos": "Nomen"
+  },
+  "817": {
+    "word": "der Hausschuh",
+    "meaning": "ev terliği",
+    "pos": "Nomen"
+  },
+  "32": {
+    "word": "dienen",
+    "meaning": "hizmet etmek; bir amaca hizmet etmek; işe yaramak",
+    "pos": "Verb",
+    "present": "dient",
+    "preterite": "diente",
+    "perfect": "hat gedient",
+    "valency": "Dativ · zu + Dativ",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "35": {
+    "word": "Bescheid geben",
+    "meaning": "haber vermek; bilgi vermek",
+    "pos": "Verb",
+    "present": "gibt Bescheid",
+    "preterite": "gab Bescheid",
+    "perfect": "hat Bescheid gegeben",
+    "valency": "Dativ",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "36": {
+    "word": "klagen",
+    "meaning": "şikâyet etmek; yakınmak",
+    "pos": "Verb",
+    "present": "klagt",
+    "preterite": "klagte",
+    "perfect": "hat geklagt",
+    "valency": "über + Akkusativ",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "40": {
+    "word": "informieren",
+    "meaning": "bilgilendirmek; bilgi vermek",
+    "pos": "Verb",
+    "present": "informiert",
+    "preterite": "informierte",
+    "perfect": "hat informiert",
+    "valency": "jemanden über + Akkusativ informieren",
+    "topic": "Alltag",
+    "cefr_level": "A2"
+  },
+  "48": {
+    "word": "lügen",
+    "meaning": "yalan söylemek",
+    "pos": "Verb",
+    "present": "lügt",
+    "preterite": "log",
+    "perfect": "hat gelogen",
+    "topic": "Alltag",
+    "cefr_level": "A2"
+  },
+  "57": {
+    "word": "betrügen",
+    "meaning": "aldatmak; hile yapmak; dolandırmak; ilişkide sadakatsizlik etmek",
+    "pos": "Verb",
+    "present": "betrügt",
+    "preterite": "betrog",
+    "perfect": "hat betrogen",
+    "valency": "Akkusativ",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "82": {
+    "word": "sich konzentrieren",
+    "meaning": "konsantre olmak; odaklanmak",
+    "pos": "Verb",
+    "present": "konzentriert sich",
+    "preterite": "konzentrierte sich",
+    "perfect": "hat sich konzentriert",
+    "valency": "auf + Akkusativ",
+    "topic": "Studium",
+    "cefr_level": "B1"
+  },
+  "90": {
+    "word": "reduzieren",
+    "meaning": "azaltmak; düşürmek",
+    "pos": "Verb",
+    "present": "reduziert",
+    "preterite": "reduzierte",
+    "perfect": "hat reduziert",
+    "valency": "Akkusativ",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "148": {
+    "word": "ausfallen",
+    "meaning": "iptal olmak; devre dışı kalmak/bozulmak; (saç vb.) dökülmek; (sonuç) beklenenden farklı çıkmak",
+    "pos": "Verb · trennbar",
+    "present": "fällt aus",
+    "preterite": "fiel aus",
+    "perfect": "ist ausgefallen",
+    "topic": "Alltag",
+    "hint_symbol": "clock",
+    "cefr_level": "B1"
+  },
+  "153": {
+    "word": "sich irren",
+    "meaning": "yanılmak; hata yapmak",
+    "pos": "Verb",
+    "present": "irrt sich",
+    "preterite": "irrte sich",
+    "perfect": "hat sich geirrt",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "167": {
+    "word": "beschränken",
+    "meaning": "sınırlamak",
+    "pos": "Verb",
+    "present": "beschränkt",
+    "preterite": "beschränkte",
+    "perfect": "hat beschränkt",
+    "valency": "auf + Akkusativ",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "197": {
+    "word": "sich befinden",
+    "meaning": "bulunmak; yer almak; bir durumda olmak",
+    "pos": "Verb",
+    "present": "befindet sich",
+    "preterite": "befand sich",
+    "perfect": "hat sich befunden",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "199": {
+    "word": "erhalten",
+    "meaning": "almak, elde etmek; korumak, sürdürmek",
+    "pos": "Verb",
+    "present": "erhält",
+    "preterite": "erhielt",
+    "perfect": "hat erhalten",
+    "valency": "Akkusativ",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "212": {
+    "word": "klingen",
+    "meaning": "kulağa gelmek, tınlamak; geklungen: kulağa gelmiş, tınlamış",
+    "pos": "Verb",
+    "present": "klingt",
+    "preterite": "klang",
+    "perfect": "hat geklungen",
+    "valency": "nach + Dativ",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "265": {
+    "word": "beeinflussen",
+    "meaning": "etkilemek",
+    "pos": "Verb",
+    "present": "beeinflusst",
+    "preterite": "beeinflusste",
+    "perfect": "hat beeinflusst",
+    "valency": "Akkusativ",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "274": {
+    "word": "überprüfen",
+    "meaning": "kontrol etmek, doğruluğunu incelemek",
+    "pos": "Verb",
+    "present": "überprüft",
+    "preterite": "überprüfte",
+    "perfect": "hat überprüft",
+    "valency": "Akkusativ",
+    "topic": "Alltag",
+    "hint_symbol": "check",
+    "cefr_level": "B1"
+  },
+  "276": {
+    "word": "übertreiben",
+    "meaning": "abartmak",
+    "pos": "Verb",
+    "present": "übertreibt",
+    "preterite": "übertrieb",
+    "perfect": "hat übertrieben",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "277": {
+    "word": "widersprechen",
+    "meaning": "karşı çıkmak, çelişmek",
+    "pos": "Verb",
+    "present": "widerspricht",
+    "preterite": "widersprach",
+    "perfect": "hat widersprochen",
+    "valency": "Dativ",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "286": {
+    "word": "steigen",
+    "meaning": "yükselmek, artmak",
+    "pos": "Verb",
+    "present": "steigt",
+    "preterite": "stieg",
+    "perfect": "ist gestiegen",
+    "topic": "Studium",
+    "hint_symbol": "sprout",
+    "cefr_level": "B1"
+  },
+  "287": {
+    "word": "sinken",
+    "meaning": "düşmek, azalmak",
+    "pos": "Verb",
+    "present": "sinkt",
+    "preterite": "sank",
+    "perfect": "ist gesunken",
+    "topic": "Studium",
+    "cefr_level": "B1"
+  },
+  "353": {
+    "word": "herstellen",
+    "meaning": "üretmek",
+    "pos": "Verb · trennbar",
+    "present": "stellt her",
+    "preterite": "stellte her",
+    "perfect": "hat hergestellt",
+    "valency": "Akkusativ",
+    "topic": "Technik",
+    "cefr_level": "A2"
+  },
+  "355": {
+    "word": "verwenden",
+    "meaning": "kullanmak",
+    "pos": "Verb",
+    "present": "verwendet",
+    "preterite": "verwendete",
+    "perfect": "hat verwendet",
+    "valency": "Akkusativ",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "356": {
+    "word": "eintragen",
+    "meaning": "girmek, kaydetmek; karıştırmak/taşımak",
+    "pos": "Verb · trennbar",
+    "present": "trägt ein",
+    "preterite": "trug ein",
+    "perfect": "hat eingetragen",
+    "valency": "Akkusativ",
+    "topic": "Technik",
+    "cefr_level": "B1"
+  },
+  "362": {
+    "word": "verwechseln",
+    "meaning": "birbiriyle karıştırmak",
+    "pos": "Verb",
+    "present": "verwechselt",
+    "preterite": "verwechselte",
+    "perfect": "hat verwechselt",
+    "valency": "Akkusativ + mit + Dativ",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "394": {
+    "word": "lösen",
+    "meaning": "çözmek",
+    "pos": "Verb",
+    "present": "löst",
+    "preterite": "löste",
+    "perfect": "hat gelöst",
+    "valency": "Akkusativ",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "398": {
+    "word": "ankündigen",
+    "meaning": "duyurmak",
+    "pos": "Verb · trennbar",
+    "present": "kündigt an",
+    "preterite": "kündigte an",
+    "perfect": "hat angekündigt",
+    "valency": "Akkusativ",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "399": {
+    "word": "gießen",
+    "meaning": "sulamak; dökmek",
+    "pos": "Verb",
+    "present": "gießt",
+    "preterite": "goss",
+    "perfect": "hat gegossen",
+    "valency": "Akkusativ",
+    "topic": "Alltag",
+    "hint_symbol": "sprout",
+    "cefr_level": "B1"
+  },
+  "403": {
+    "word": "sich verhalten",
+    "meaning": "davranış sergilemek",
+    "pos": "Verb",
+    "present": "verhält sich",
+    "preterite": "verhielt sich",
+    "perfect": "hat sich verhalten",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "538": {
+    "word": "nützen",
+    "meaning": "fayda sağlamak, işe yaramak",
+    "pos": "Verb",
+    "present": "nützt",
+    "preterite": "nützte",
+    "perfect": "hat genützt",
+    "valency": "Dativ",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "539": {
+    "word": "nutzen",
+    "meaning": "kullanmak, yararlanmak; fayda sağlamak",
+    "pos": "Verb",
+    "present": "nutzt",
+    "preterite": "nutzte",
+    "perfect": "hat genutzt",
+    "valency": "Akkusativ",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "553": {
+    "word": "hinterlassen",
+    "meaning": "Geride bırakmak, iz bırakmak",
+    "pos": "Verb",
+    "present": "hinterlässt",
+    "preterite": "hinterließ",
+    "perfect": "hat hinterlassen",
+    "valency": "Dativ + Akkusativ",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "557": {
+    "word": "erledigen",
+    "meaning": "halletmek, tamamlamak, yerine getirmek, bitirmek",
+    "pos": "Verb",
+    "present": "erledigt",
+    "preterite": "erledigte",
+    "perfect": "hat erledigt",
+    "valency": "Akkusativ",
+    "topic": "Alltag",
+    "hint_symbol": "check",
+    "cefr_level": "B1"
+  },
+  "580": {
+    "word": "anschaffen",
+    "meaning": "satın almak, edinmek, temin etmek",
+    "pos": "Verb · trennbar",
+    "present": "schafft an",
+    "preterite": "schaffte an",
+    "perfect": "hat angeschafft",
+    "valency": "Akkusativ",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "586": {
+    "word": "zusammenfassen",
+    "meaning": "özetlemek",
+    "pos": "Verb · trennbar",
+    "present": "fasst zusammen",
+    "preterite": "fasste zusammen",
+    "perfect": "hat zusammengefasst",
+    "valency": "Akkusativ",
+    "topic": "Studium",
+    "hint_symbol": "book",
+    "cefr_level": "B1"
+  },
+  "678": {
+    "word": "darstellen",
+    "meaning": "tasvir etmek, göstermek",
+    "pos": "Verb · trennbar",
+    "present": "stellt dar",
+    "preterite": "stellte dar",
+    "perfect": "hat dargestellt",
+    "valency": "Akkusativ",
+    "topic": "Studium",
+    "cefr_level": "B1"
+  },
+  "680": {
+    "word": "genießen",
+    "meaning": "tadını çıkarmak",
+    "pos": "Verb",
+    "present": "genießt",
+    "preterite": "genoss",
+    "perfect": "hat genossen",
+    "valency": "Akkusativ",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "711": {
+    "word": "unterbrechen",
+    "meaning": "kesintiye uğratmak",
+    "pos": "Verb",
+    "present": "unterbricht",
+    "preterite": "unterbrach",
+    "perfect": "hat unterbrochen",
+    "valency": "Akkusativ",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "712": {
+    "word": "erfordern",
+    "meaning": "gerektirmek",
+    "pos": "Verb",
+    "present": "erfordert",
+    "preterite": "erforderte",
+    "perfect": "hat erfordert",
+    "valency": "Akkusativ",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "726": {
+    "word": "prüfen",
+    "meaning": "kontrol etmek",
+    "pos": "Verb",
+    "present": "prüft",
+    "preterite": "prüfte",
+    "perfect": "hat geprüft",
+    "valency": "Akkusativ",
+    "topic": "Studium",
+    "hint_symbol": "check",
+    "cefr_level": "A2"
+  },
+  "728": {
+    "word": "fördern",
+    "meaning": "desteklemek, teşvik etmek",
+    "pos": "Verb",
+    "present": "fördert",
+    "preterite": "förderte",
+    "perfect": "hat gefördert",
+    "valency": "Akkusativ",
+    "topic": "Alltag",
+    "hint_symbol": "sprout",
+    "cefr_level": "B1"
+  },
+  "762": {
+    "word": "teilen",
+    "meaning": "paylaşmak, bölmek",
+    "pos": "Verb",
+    "present": "teilt",
+    "preterite": "teilte",
+    "perfect": "hat geteilt",
+    "valency": "Akkusativ + mit + Dativ",
+    "topic": "Alltag",
+    "hint_symbol": "link",
+    "cefr_level": "A2"
+  },
+  "763": {
+    "word": "aufstehen",
+    "meaning": "ayağa kalkmak",
+    "pos": "Verb · trennbar",
+    "present": "steht auf",
+    "preterite": "stand auf",
+    "perfect": "ist aufgestanden",
+    "topic": "Alltag",
+    "hint_symbol": "clock",
+    "cefr_level": "A2"
+  },
+  "773": {
+    "word": "sich wundern",
+    "meaning": "şaşırmak",
+    "pos": "Verb",
+    "present": "wundert sich",
+    "preterite": "wunderte sich",
+    "perfect": "hat sich gewundert",
+    "valency": "über + Akkusativ",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "55": {
+    "word": "sowieso",
+    "meaning": "zaten; her hâlükârda",
+    "pos": "Adverb",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "61": {
+    "word": "eher",
+    "meaning": "daha ziyade; daha çok; nispeten",
+    "pos": "Adverb",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "157": {
+    "word": "höchstens",
+    "meaning": "en fazla; azami",
+    "pos": "Adverb",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "320": {
+    "word": "nämlich",
+    "meaning": "yani, şöyle ki",
+    "pos": "Adverb",
+    "topic": "Studium",
+    "cefr_level": "B1"
+  },
+  "451": {
+    "word": "andererseits",
+    "meaning": "diğer yandan",
+    "pos": "Adverb",
+    "topic": "Studium",
+    "cefr_level": "B1"
+  },
+  "452": {
+    "word": "zunächst",
+    "meaning": "önce, ilk olarak",
+    "pos": "Adverb",
+    "topic": "Studium",
+    "hint_symbol": "clock",
+    "cefr_level": "B1"
+  },
+  "453": {
+    "word": "danach",
+    "meaning": "ardından",
+    "pos": "Adverb",
+    "topic": "Studium",
+    "hint_symbol": "clock",
+    "cefr_level": "B1"
+  },
+  "454": {
+    "word": "schließlich",
+    "meaning": "nihayet, son olarak",
+    "pos": "Adverb",
+    "topic": "Studium",
+    "hint_symbol": "clock",
+    "cefr_level": "B1"
+  },
+  "523": {
+    "word": "kaum",
+    "meaning": "neredeyse hiç, çok az, zar zor",
+    "pos": "Adverb",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "536": {
+    "word": "mittlerweile",
+    "meaning": "artık, gelinen noktada, bu süre içinde",
+    "pos": "Adverb",
+    "topic": "Alltag",
+    "hint_symbol": "clock",
+    "cefr_level": "B1"
+  },
+  "561": {
+    "word": "bisher",
+    "meaning": "şimdiye kadar",
+    "pos": "Adverb",
+    "topic": "Alltag",
+    "hint_symbol": "clock",
+    "cefr_level": "B1"
+  },
+  "620": {
+    "word": "allerdings",
+    "meaning": "ancak, ne var ki",
+    "pos": "Adverb",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "684": {
+    "word": "ebenso",
+    "meaning": "aynı şekilde",
+    "pos": "Adverb",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "152": {
+    "word": "zusätzlich",
+    "meaning": "ek olarak; ilaveten",
+    "pos": "Adjektiv",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "573": {
+    "word": "kreativ",
+    "meaning": "yaratıcı",
+    "pos": "Adjektiv",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "731": {
+    "word": "verständlich",
+    "meaning": "anlaşılır",
+    "pos": "Adjektiv",
+    "topic": "Studium",
+    "cefr_level": "B1"
+  },
+  "765": {
+    "word": "gemeinsam",
+    "meaning": "birlikte",
+    "pos": "Adjektiv",
+    "topic": "Alltag",
+    "hint_symbol": "link",
+    "cefr_level": "B1"
+  },
+  "441": {
+    "word": "während",
+    "meaning": "iken, oysa",
+    "pos": "Konjunktion",
+    "topic": "Studium",
+    "cefr_level": "B1"
+  },
+  "443": {
+    "word": "jedoch",
+    "meaning": "ancak, fakat",
+    "pos": "Konjunktion",
+    "topic": "Studium",
+    "cefr_level": "B1"
+  },
+  "444": {
+    "word": "sondern",
+    "meaning": "değil, aksine",
+    "pos": "Konjunktion",
+    "topic": "Studium",
+    "cefr_level": "B1"
+  },
+  "447": {
+    "word": "entweder ... oder",
+    "meaning": "ya ... ya da",
+    "pos": "Konjunktion",
+    "topic": "Studium",
+    "hint_symbol": "fork",
+    "cefr_level": "B1"
+  },
+  "449": {
+    "word": "damit",
+    "meaning": "... olsun diye",
+    "pos": "Konjunktion",
+    "topic": "Studium",
+    "cefr_level": "B1"
+  },
+  "690": {
+    "word": "indem",
+    "meaning": "... yaparak",
+    "pos": "Konjunktion",
+    "topic": "Studium",
+    "cefr_level": "B1"
+  },
+  "520": {
+    "word": "inklusive",
+    "meaning": "dâhil, içinde olmak üzere",
+    "pos": "Präposition",
+    "topic": "Alltag",
+    "cefr_level": "B1"
+  },
+  "271": {
+    "word": "die selektive Stichprobe",
+    "meaning": "seçici örneklem",
+    "topic": "Studium"
+  },
+  "198": {
+    "word": "die Berufskrankheit (übertragen)",
+    "meaning": "Mesleki deformasyon (mecazi); gerçek anlamda meslek hastalığı",
+    "topic": "Gesundheit"
   }
 }
