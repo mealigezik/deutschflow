@@ -4,25 +4,33 @@
     "meaning": "bir şeyi ertelemek",
     "topic": "Studium",
     "pos": "Verb · trennbar",
-    "hint_symbol": "clock"
+    "hint_symbol": "clock",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "2": {
     "word": "etwas / jemanden aufnehmen",
     "meaning": "bir şeyi/birini almak, kabul etmek; kaydetmek, başlatmak",
     "topic": "Studium",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "3": {
     "word": "die Abschaffung",
     "meaning": "kaldırılma, ilga",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "4": {
     "word": "die Auswirkung",
     "meaning": "etki, sonuç (çoğul: die Auswirkungen)",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "5": {
     "word": "bearbeiten",
@@ -50,32 +58,42 @@
     "word": "bezeichnen",
     "meaning": "Adlandırmak",
     "topic": "Studium",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "8": {
     "word": "fertigstellen",
     "meaning": "Tamamlamak",
     "topic": "Technik",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "9": {
     "word": "die Maßnahme",
     "meaning": "Önlem, tedbir",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "10": {
     "word": "gegensätzlich",
     "meaning": "Zıt, karşıt",
     "topic": "Studium",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "11": {
     "word": "das Subjekt",
     "meaning": "Özne",
     "pos": "Nomen",
     "topic": "Studium",
-    "hint_symbol": "book"
+    "hint_symbol": "book",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "12": {
     "word": "das Ufer",
@@ -121,20 +139,26 @@
     "word": "erklärbar",
     "meaning": "Açıklanabilir",
     "topic": "Studium",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "18": {
     "word": "umstrukturiert",
     "meaning": "Yeniden yapılandırılmış",
     "topic": "Technik",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "19": {
     "word": "das Objekt",
     "meaning": "Nesne",
     "pos": "Nomen",
     "topic": "Studium",
-    "hint_symbol": "book"
+    "hint_symbol": "book",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "20": {
     "word": "das Interesse",
@@ -148,72 +172,94 @@
     "word": "vergleichbar",
     "meaning": "Karşılaştırılabilir",
     "topic": "Studium",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "22": {
     "word": "angelegt",
     "meaning": "Oluşturulmuş, yapılmış",
     "topic": "Technik",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "23": {
     "word": "laut",
     "meaning": "-e göre; ...'nın bildirdiğine göre",
     "topic": "Studium",
     "pos": "Präposition",
-    "valency": "Dativ / Genitiv"
+    "valency": "Dativ / Genitiv",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "24": {
     "word": "erfolgreich",
     "meaning": "başarılı; başarıyla sonuçlanan",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "25": {
     "word": "begrünen",
     "meaning": "yeşillendirmek; bitkilendirmek",
     "topic": "Umwelt",
     "pos": "Verb",
-    "hint_symbol": "sprout"
+    "hint_symbol": "sprout",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "26": {
     "word": "die Übersicht",
     "meaning": "genel bakış; genel plan",
     "pos": "Nomen",
-    "topic": "Studium"
+    "topic": "Studium",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "27": {
     "word": "der Innenhof",
     "meaning": "iç avlu; bina bloklarının arasındaki avlu",
     "pos": "Nomen",
     "topic": "Alltag",
-    "hint_symbol": "home"
+    "hint_symbol": "home",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "28": {
     "word": "trist",
     "meaning": "kasvetli; iç karartıcı; renksiz ve davetsiz",
     "topic": "Umwelt",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "29": {
     "word": "entführen",
     "meaning": "kaçırmak (bir kişiyi)",
     "topic": "Alltag",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "30": {
     "word": "die Überlebensstrategie",
     "meaning": "hayatta kalma stratejisi",
     "pos": "Nomen",
     "topic": "Alltag",
-    "hint_symbol": "shield"
+    "hint_symbol": "shield",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "31": {
     "word": "heutzutage",
     "meaning": "günümüzde",
     "topic": "Alltag",
     "pos": "Adverb",
-    "hint_symbol": "clock"
+    "hint_symbol": "clock",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "32": {
     "word": "dienen",
@@ -230,13 +276,17 @@
     "word": "der Schadstoff",
     "meaning": "zararlı madde; kirletici",
     "pos": "Nomen",
-    "topic": "Technik"
+    "topic": "Technik",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "34": {
     "word": "intensiv (intensiver)",
     "meaning": "yoğun (daha yoğun)",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "35": {
     "word": "Bescheid geben",
@@ -264,7 +314,9 @@
     "word": "die Einschränkung",
     "meaning": "kısıtlama, sınırlama; engel",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "38": {
     "word": "der Verlust",
@@ -298,44 +350,58 @@
     "word": "das Kindergartenkind",
     "meaning": "anaokulu çocuğu",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "42": {
     "word": "anstelle",
     "meaning": "-in yerine",
     "topic": "Alltag",
     "pos": "Präposition",
-    "valency": "Genitiv"
+    "valency": "Genitiv",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "43": {
     "word": "das Abwasser",
     "meaning": "atık su",
     "pos": "Nomen",
-    "topic": "Technik"
+    "topic": "Technik",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "44": {
     "word": "der Meeresboden",
     "meaning": "deniz tabanı",
     "pos": "Nomen",
-    "topic": "Umwelt"
+    "topic": "Umwelt",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "45": {
     "word": "die Geschmackssache",
     "meaning": "zevk meselesi",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "46": {
     "word": "manipulieren",
     "meaning": "manipüle etmek; birini veya bir şeyi bilinçli biçimde yönlendirmek ya da değiştirmek",
     "topic": "Verhalten",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "47": {
     "word": "Man lernt aus den Fehlern",
     "meaning": "İnsan hatalarından ders çıkarır",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "48": {
     "word": "lügen",
@@ -351,7 +417,9 @@
     "word": "zusammenfassend lässt sich sagen",
     "meaning": "özetle şu söylenebilir",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "50": {
     "word": "ersetzen",
@@ -377,14 +445,18 @@
     "meaning": "sürdürülebilirlik",
     "pos": "Nomen",
     "topic": "Umwelt",
-    "hint_symbol": "sprout"
+    "hint_symbol": "sprout",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "53": {
     "word": "die Aufnahmebestätigung",
     "meaning": "kabul onayı; kabul belgesi",
     "pos": "Nomen",
     "topic": "Studium",
-    "hint_symbol": "book"
+    "hint_symbol": "book",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "55": {
     "word": "sowieso",
@@ -397,7 +469,9 @@
     "word": "Aus meiner Sicht",
     "meaning": "benim açımdan; benim bakış açıma göre",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "57": {
     "word": "betrügen",
@@ -414,19 +488,25 @@
     "word": "die Anlagerung",
     "meaning": "tutunma; birikme",
     "pos": "Nomen",
-    "topic": "Technik"
+    "topic": "Technik",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "59": {
     "word": "das Sprechtraining",
     "meaning": "konuşma alıştırması/eğitimi",
     "pos": "Nomen",
-    "topic": "Studium"
+    "topic": "Studium",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "60": {
     "word": "das Abzeichen",
     "meaning": "rozet, arma, işaret",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "61": {
     "word": "eher",
@@ -439,7 +519,9 @@
     "word": "schummeln",
     "meaning": "hile yapmak; kopya çekmek",
     "topic": "Verhalten",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "63": {
     "word": "übernehmen",
@@ -456,115 +538,151 @@
     "word": "Ich bin der Ansicht, dass",
     "meaning": "şu görüşteyim ki",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "65": {
     "word": "sich beklagen",
     "meaning": "şikâyet etmek, yakınmak",
     "topic": "Verhalten",
     "pos": "Verb",
-    "valency": "über + Akkusativ / bei + Dativ"
+    "valency": "über + Akkusativ / bei + Dativ",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "66": {
     "word": "die Kommunikationsfähigkeit",
     "meaning": "iletişim becerisi",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "67": {
     "word": "stattdessen",
     "meaning": "bunun yerine",
     "topic": "Studium",
-    "pos": "Adverb"
+    "pos": "Adverb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "68": {
     "word": "zufrieden mit",
     "meaning": "-den memnun olmak",
     "topic": "Alltag",
     "pos": "Wendung",
-    "valency": "mit + Dativ"
+    "valency": "mit + Dativ",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "69": {
     "word": "atmosphärisch",
     "meaning": "atmosferik; ortamla ilgili",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "70": {
     "word": "die Teilnahmebescheinigung",
     "meaning": "katılım belgesi",
     "pos": "Nomen",
-    "topic": "Studium"
+    "topic": "Studium",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "71": {
     "word": "verbergen",
     "meaning": "gizlemek, saklamak",
     "topic": "Verhalten",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "72": {
     "word": "das Redemittel",
     "meaning": "konuşma/yazma kalıbı; ifade aracı",
     "pos": "Nomen",
     "topic": "Studium",
-    "hint_symbol": "book"
+    "hint_symbol": "book",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "73": {
     "word": "das Doping",
     "meaning": "sporda performansı artırmak için yasaklı madde veya yöntem kullanımı",
     "pos": "Nomen",
-    "topic": "Gesundheit"
+    "topic": "Gesundheit",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "74": {
     "word": "die Nahrungskette",
     "meaning": "besin zinciri",
     "pos": "Nomen",
-    "topic": "Umwelt"
+    "topic": "Umwelt",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "75": {
     "word": "das soziale Netzwerk",
     "meaning": "sosyal ağ",
     "topic": "Alltag",
     "pos": "Nomen",
-    "hint_symbol": "link"
+    "hint_symbol": "link",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "76": {
     "word": "das Grundwissen",
     "meaning": "temel bilgi",
     "pos": "Nomen",
     "topic": "Studium",
-    "hint_symbol": "book"
+    "hint_symbol": "book",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "77": {
     "word": "Für mich steht fest, dass",
     "meaning": "benim için kesin olan şu ki",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "78": {
     "word": "fälschen",
     "meaning": "sahtecilik yapmak; belge, imza veya bilgiyi sahte olarak değiştirmek",
     "topic": "Verhalten",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "79": {
     "word": "das Statussymbol",
     "meaning": "statü sembolü",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "80": {
     "word": "das Faktenwissen",
     "meaning": "olgusal bilgi; somut bilgi",
     "pos": "Nomen",
     "topic": "Studium",
-    "hint_symbol": "book"
+    "hint_symbol": "book",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "81": {
     "word": "flüssig",
     "meaning": "akıcı; sıvı",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "82": {
     "word": "sich konzentrieren",
@@ -581,43 +699,57 @@
     "word": "das Sandstrahlen",
     "meaning": "kumlama işlemi",
     "pos": "Nomen",
-    "topic": "Technik"
+    "topic": "Technik",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "84": {
     "word": "irre",
     "meaning": "çılgın; deli; inanılmaz (günlük dil)",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "85": {
     "word": "die Miesmuschel",
     "meaning": "midye (kara midye, Mytilus türleri)",
     "pos": "Nomen",
-    "topic": "Umwelt"
+    "topic": "Umwelt",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "86": {
     "word": "die Ablagerung",
     "meaning": "birikme; çökelme",
     "pos": "Nomen",
-    "topic": "Umwelt"
+    "topic": "Umwelt",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "87": {
     "word": "der Eintrag",
     "meaning": "giriş; taşınma; çevreye karışma",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "88": {
     "word": "kontrovers",
     "meaning": "tartışmalı; görüş ayrılığına yol açan",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "89": {
     "word": "die Klage",
     "meaning": "şikâyet; dava",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "90": {
     "word": "reduzieren",
@@ -643,13 +775,17 @@
     "word": "Meiner Meinung nach",
     "meaning": "bence; benim görüşüme göre",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "93": {
     "word": "flunkern",
     "meaning": "küçük veya zararsız bir yalan söylemek",
     "topic": "Verhalten",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "94": {
     "word": "aktiv",
@@ -674,61 +810,81 @@
     "word": "jemandem wehtun",
     "meaning": "birini incitmek, canını acıtmak",
     "topic": "Alltag",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "97": {
     "word": "ohne Ablenkung",
     "meaning": "dikkat dağıtıcı şeyler olmadan",
     "topic": "Alltag",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "98": {
     "word": "der Schaulustige",
     "meaning": "olay seyretmeye meraklı kişi",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "99": {
     "word": "der Laufstall",
     "meaning": "bebek oyun parkı, çevrili oyun alanı",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "100": {
     "word": "prosozial",
     "meaning": "toplum yanlısı; başkalarının iyiliğini gözeten; yardımsever davranışla ilgili",
     "topic": "Verhalten",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "101": {
     "word": "der Rückgang",
     "meaning": "azalma; düşüş",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "102": {
     "word": "Spaß machen",
     "meaning": "eğlenceli olmak; keyif vermek",
     "topic": "Alltag",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "A1",
+    "cefr_source": "estimated"
   },
   "103": {
     "word": "der Luxus",
     "meaning": "lüks",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "104": {
     "word": "das tiefere Verständnis",
     "meaning": "daha derin kavrayış",
     "topic": "Alltag",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "105": {
     "word": "sich in einem besseren Licht darstellen",
     "meaning": "kendini daha iyi / olumlu göstermek",
     "topic": "Verhalten",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "106": {
     "word": "verletzen",
@@ -752,7 +908,9 @@
     "word": "bescheiden",
     "meaning": "mütevazı, alçakgönüllü",
     "topic": "Verhalten",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "109": {
     "word": "außerdem",
@@ -772,7 +930,9 @@
     "word": "das Plastikpellet",
     "meaning": "plastik granül",
     "pos": "Nomen",
-    "topic": "Technik"
+    "topic": "Technik",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "112": {
     "word": "der Vorteil",
@@ -787,19 +947,25 @@
     "meaning": "derse katılmak",
     "topic": "Studium",
     "pos": "Wendung",
-    "valency": "an + Dativ"
+    "valency": "an + Dativ",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "114": {
     "word": "die faule Ausrede",
     "meaning": "uydurma, inandırıcı olmayan bahane",
     "topic": "Alltag",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "115": {
     "word": "die Ladung",
     "meaning": "yük, kargo; elektriksel yük",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "116": {
     "word": "nützlich",
@@ -812,56 +978,74 @@
     "word": "handschriftlich",
     "meaning": "el yazısıyla yazılmış",
     "topic": "Studium",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "118": {
     "word": "erwerben",
     "meaning": "edinmek; kazanmak; satın almak",
     "topic": "Studium",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "119": {
     "word": "schick",
     "meaning": "şık, zarif, havalı",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "120": {
     "word": "das Engagement",
     "meaning": "özveri, aktif katılım, bağlılık",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "121": {
     "word": "sich auf etwas vorbereiten",
     "meaning": "bir şeye hazırlanmak",
     "topic": "Studium",
     "pos": "Wendung",
-    "valency": "auf + Akkusativ"
+    "valency": "auf + Akkusativ",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "122": {
     "word": "das Gruppenlernen",
     "meaning": "grup hâlinde öğrenme",
     "pos": "Nomen",
-    "topic": "Studium"
+    "topic": "Studium",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "123": {
     "word": "die Modalpartikel",
     "meaning": "modal parçacık; konuşanın tutumunu yansıtan sözcük",
     "pos": "Nomen",
-    "topic": "Studium"
+    "topic": "Studium",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "124": {
     "word": "sandstrahlen",
     "meaning": "kumlama yapmak",
     "topic": "Technik",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "125": {
     "word": "abschwächen",
     "meaning": "hafifletmek, etkisini azaltmak",
     "topic": "Alltag",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "126": {
     "word": "trotz",
@@ -875,25 +1059,33 @@
     "word": "effektiv (effektiver)",
     "meaning": "etkili (daha etkili)",
     "topic": "Studium",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "128": {
     "word": "anstatt dass",
     "meaning": "-mek yerine; ... olacağına",
     "topic": "Studium",
-    "pos": "Konnektor"
+    "pos": "Konnektor",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "129": {
     "word": "die Glätte",
     "meaning": "buzlanma; kayganlık",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "130": {
     "word": "Ich bin überzeugt davon, dass",
     "meaning": "şuna inanıyorum ki; bundan eminim ki",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "131": {
     "word": "die Möglichkeit",
@@ -908,25 +1100,33 @@
     "word": "verderben",
     "meaning": "bozmak, mahvetmek; (gıda) bozulmak",
     "topic": "Alltag",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "133": {
     "word": "das Stilmittel",
     "meaning": "anlatım aracı, üslup aracı",
     "pos": "Nomen",
-    "topic": "Studium"
+    "topic": "Studium",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "134": {
     "word": "dadurch",
     "meaning": "bu sayede; bunun sonucunda",
     "topic": "Alltag",
-    "pos": "Adverb"
+    "pos": "Adverb",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "135": {
     "word": "die Übelkeit",
     "meaning": "mide bulantısı",
     "pos": "Nomen",
-    "topic": "Gesundheit"
+    "topic": "Gesundheit",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "136": {
     "word": "obwohl",
@@ -939,19 +1139,25 @@
     "word": "die Sonneneinstrahlung",
     "meaning": "güneş ışınımı",
     "pos": "Nomen",
-    "topic": "Gesundheit"
+    "topic": "Gesundheit",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "138": {
     "word": "endlos",
     "meaning": "sonsuz; bitmek bilmeyen",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "139": {
     "word": "trösten",
     "meaning": "teselli etmek",
     "topic": "Alltag",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "140": {
     "word": "schrecklich",
@@ -976,37 +1182,49 @@
     "meaning": "üniversitede destek/alıştırma dersi",
     "pos": "Nomen",
     "topic": "Studium",
-    "hint_symbol": "book"
+    "hint_symbol": "book",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "143": {
     "word": "das Kunststoffprodukt",
     "meaning": "plastik ürün",
     "pos": "Nomen",
-    "topic": "Technik"
+    "topic": "Technik",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "144": {
     "word": "schwindeln",
     "meaning": "küçük yalan söylemek, gerçeği biraz çarpıtmak",
     "topic": "Verhalten",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "145": {
     "word": "die Traube",
     "meaning": "üzüm; insan kalabalığı/kümesi",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "A1",
+    "cefr_source": "estimated"
   },
   "146": {
     "word": "plagiieren",
     "meaning": "intihal yapmak; başkasının çalışmasını kendine aitmiş gibi sunmak",
     "topic": "Studium",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "147": {
     "word": "die Erzieherin",
     "meaning": "kadın okul öncesi eğitimci",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "148": {
     "word": "ausfallen",
@@ -1023,19 +1241,25 @@
     "word": "selbstsüchtig",
     "meaning": "bencil, yalnızca kendi çıkarını düşünen",
     "topic": "Verhalten",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "150": {
     "word": "Meines Erachtens",
     "meaning": "kanaatimce; bana göre",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "151": {
     "word": "die Versorgung",
     "meaning": "tedarik; ihtiyaçların karşılanması",
     "pos": "Nomen",
-    "topic": "Gesundheit"
+    "topic": "Gesundheit",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "152": {
     "word": "zusätzlich",
@@ -1058,19 +1282,25 @@
     "word": "das Strichmännchen",
     "meaning": "çöp adam; çizgilerden oluşan basit insan çizimi",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "155": {
     "word": "die Gruppenarbeit",
     "meaning": "grup çalışması",
     "pos": "Nomen",
-    "topic": "Studium"
+    "topic": "Studium",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "156": {
     "word": "anlügen",
     "meaning": "birine yalan söylemek; belirli bir kişiyi aldatmak",
     "topic": "Verhalten",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "157": {
     "word": "höchstens",
@@ -1083,56 +1313,74 @@
     "word": "tendenziell",
     "meaning": "eğilim olarak, genel eğilim bakımından",
     "topic": "Studium",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "159": {
     "word": "tricksen",
     "meaning": "hile yapmak; kurnazca veya adil olmayan yöntemlerle avantaj sağlamak",
     "topic": "Verhalten",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "160": {
     "word": "die Lernmethode",
     "meaning": "öğrenme yöntemi",
     "pos": "Nomen",
     "topic": "Studium",
-    "hint_symbol": "book"
+    "hint_symbol": "book",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "161": {
     "word": "unerforscht",
     "meaning": "henüz araştırılmamış",
     "topic": "Studium",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "162": {
     "word": "zerkleinern",
     "meaning": "küçük parçalara ayırmak; parçalamak",
     "topic": "Technik",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "163": {
     "word": "Schicki-micki",
     "meaning": "aşırı gösterişli, süslü (konuşma dili)",
     "topic": "Alltag",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "164": {
     "word": "anstatt zu",
     "meaning": "-mek yerine",
     "topic": "Studium",
-    "pos": "Konnektor"
+    "pos": "Konnektor",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "165": {
     "word": "die Kursbestätigung",
     "meaning": "kurs teyidi; kurs onay belgesi",
     "pos": "Nomen",
-    "topic": "Studium"
+    "topic": "Studium",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "166": {
     "word": "die Prognose",
     "meaning": "tahmin; öngörü",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "167": {
     "word": "beschränken",
@@ -1150,14 +1398,18 @@
     "meaning": "bir şeye bağlı olmak",
     "topic": "Alltag",
     "pos": "Verb · trennbar",
-    "valency": "von + Dativ"
+    "valency": "von + Dativ",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "169": {
     "word": "auf etwas eingehen",
     "meaning": "bir konuyu ele almak, değinmek",
     "topic": "Studium",
     "pos": "Verb · trennbar",
-    "valency": "auf + Akkusativ"
+    "valency": "auf + Akkusativ",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "170": {
     "word": "der Mangel",
@@ -1171,13 +1423,17 @@
     "word": "auffällig",
     "meaning": "dikkat çekici, göze çarpan, belirgin",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "172": {
     "word": "gut / schlecht abschneiden",
     "meaning": "iyi / kötü sonuç almak",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "173": {
     "word": "der Abschnitt",
@@ -1193,7 +1449,9 @@
     "topic": "Studium",
     "pos": "Verb",
     "valency": "auf + Akkusativ",
-    "hint_symbol": "link"
+    "hint_symbol": "link",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "175": {
     "word": "fleißig",
@@ -1215,31 +1473,41 @@
     "meaning": "uzmanlık literatürü",
     "pos": "Nomen",
     "topic": "Studium",
-    "hint_symbol": "book"
+    "hint_symbol": "book",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "178": {
     "word": "eine Maßnahme ergreifen",
     "meaning": "önlem almak",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "179": {
     "word": "etwas abschaffen",
     "meaning": "kaldırmak, yürürlükten kaldırmak",
     "topic": "Alltag",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "180": {
     "word": "die Ausrede",
     "meaning": "bahane",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "181": {
     "word": "scheinen",
     "meaning": "görünmek, öyle gibi gelmek; parlamak",
     "topic": "Alltag",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "182": {
     "word": "der Vortrag",
@@ -1254,25 +1522,33 @@
     "meaning": "bir şeyi ele almak, bir şeyle başa çıkmak",
     "topic": "Alltag",
     "pos": "Verb",
-    "valency": "mit + Dativ"
+    "valency": "mit + Dativ",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "184": {
     "word": "der Überblick",
     "meaning": "genel bakış",
     "pos": "Nomen",
-    "topic": "Studium"
+    "topic": "Studium",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "185": {
     "word": "erfragen",
     "meaning": "Sorarak bilgi edinmek / öğrenmek",
     "topic": "Studium",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "186": {
     "word": "bereiten",
     "meaning": "hazırlamak; neden olmak; yol açmak",
     "topic": "Alltag",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "187": {
     "word": "treffen",
@@ -1306,25 +1582,33 @@
     "word": "untereinander",
     "meaning": "birbirleri arasında, kendi aralarında; alt alta",
     "topic": "Alltag",
-    "pos": "Adverb"
+    "pos": "Adverb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "191": {
     "word": "anlocken",
     "meaning": "cezbetmek; kendine çekmek; bir şeyle çekmek",
     "topic": "Alltag",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "192": {
     "word": "die Adaption",
     "meaning": "uyarlama; yeni koşullara uyum sağlama",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "193": {
     "word": "befragen",
     "meaning": "Birine soru sormak; anket yapmak; görüşünü almak",
     "topic": "Studium",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "194": {
     "word": "vermeiden",
@@ -1370,7 +1654,9 @@
     "word": "die Berufskrankheit (übertragen)",
     "meaning": "Mesleki deformasyon (mecazi); gerçek anlamda meslek hastalığı",
     "topic": "Gesundheit",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "199": {
     "word": "erhalten",
@@ -1387,13 +1673,17 @@
     "word": "betreffen",
     "meaning": "ilgilendirmek; alakalı olmak",
     "topic": "Alltag",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "201": {
     "word": "verbessern",
     "meaning": "iyileştirmek; geliştirmek",
     "topic": "Alltag",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "202": {
     "word": "erreichen",
@@ -1410,7 +1700,9 @@
     "word": "ergeben",
     "meaning": "sonuç vermek; ortaya çıkarmak; sich ergeben: ortaya çıkmak",
     "topic": "Alltag",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "204": {
     "word": "erfinden",
@@ -1427,31 +1719,41 @@
     "word": "bestehen",
     "meaning": "oluşmak; var olmak; sınavı geçmek",
     "topic": "Studium",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "206": {
     "word": "anlangen",
     "meaning": "varmak, ulaşmak (günümüzde seyrek/resmî)",
     "topic": "Alltag",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "207": {
     "word": "unterbringen",
     "meaning": "yerleştirmek; barındırmak; konaklatmak; metne sığdırmak",
     "topic": "Alltag",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "208": {
     "word": "langen",
     "meaning": "uzanmak, erişmek; (bölgesel) yeterli olmak",
     "topic": "Alltag",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "209": {
     "word": "der Aspekt",
     "meaning": "yön; boyut; bakış açısı; bir konunun belirli noktası",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "210": {
     "word": "der Beweis",
@@ -1466,7 +1768,9 @@
     "word": "gelangen",
     "meaning": "ulaşmak, varmak (özellikle bir yere veya ortama)",
     "topic": "Alltag",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "212": {
     "word": "klingen",
@@ -1483,50 +1787,66 @@
     "word": "der Anhänger",
     "meaning": "taraftar, destekçi; römork; kolye ucu",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "214": {
     "word": "sich fortpflanzen",
     "meaning": "üremek, çoğalmak",
     "topic": "Umwelt",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "215": {
     "word": "vorziehen",
     "meaning": "tercih etmek; erkene almak",
     "topic": "Alltag",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "216": {
     "word": "neigen",
     "meaning": "eğiliminde olmak, meyletmek; eğilmek",
     "topic": "Alltag",
     "pos": "Verb",
-    "valency": "zu + Dativ"
+    "valency": "zu + Dativ",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "217": {
     "word": "das Anliegen",
     "meaning": "talep; istek; önemli mesele; amaç",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "218": {
     "word": "dennoch",
     "meaning": "yine de, buna rağmen",
     "topic": "Alltag",
-    "pos": "Adverb"
+    "pos": "Adverb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "219": {
     "word": "die Todesstrafe",
     "meaning": "idam cezası",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "220": {
     "word": "die Lücke zwischen",
     "meaning": "iki şey arasındaki boşluk/fark (önceki yazım sorusu belirsiz; olası ifade)",
     "topic": "Studium",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "221": {
     "word": "geeignet",
@@ -1539,7 +1859,9 @@
     "word": "sich zum Affen machen",
     "meaning": "kendini rezil etmek",
     "topic": "Verhalten",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "223": {
     "word": "die Voraussetzung",
@@ -1554,13 +1876,17 @@
     "word": "berücksichtigen",
     "meaning": "dikkate almak, göz önünde bulundurmak",
     "topic": "Alltag",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "225": {
     "word": "diskret",
     "meaning": "gizliliğe dikkat eden, göze batmayan",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "226": {
     "word": "sogar",
@@ -1573,78 +1899,102 @@
     "word": "das Wimmelbild",
     "meaning": "ayrıntılarla dolu kalabalık resim",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "228": {
     "word": "das Wimmelbuch",
     "meaning": "ayrıntılı arama-bulma resimleri içeren kitap",
     "pos": "Nomen",
     "topic": "Alltag",
-    "hint_symbol": "book"
+    "hint_symbol": "book",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "229": {
     "word": "die Gründe",
     "meaning": "nedenler, gerekçeler (tekil: der Grund)",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "230": {
     "word": "die Vermutung",
     "meaning": "varsayım, tahmin",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "231": {
     "word": "die Prophezeiung",
     "meaning": "kehanet",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "232": {
     "word": "die Kundenbetreuung",
     "meaning": "müşteri hizmetleri, müşteriyle ilgilenme",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "233": {
     "word": "die Kundenbindung",
     "meaning": "müşteri bağlılığı",
     "pos": "Nomen",
     "topic": "Alltag",
-    "hint_symbol": "link"
+    "hint_symbol": "link",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "234": {
     "word": "Kunden betreuen",
     "meaning": "müşterilerle ilgilenmek",
     "topic": "Alltag",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "235": {
     "word": "Kunden binden",
     "meaning": "müşteri sadakatini sağlamak",
     "topic": "Alltag",
     "pos": "Wendung",
-    "hint_symbol": "link"
+    "hint_symbol": "link",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "236": {
     "word": "mit Kunden kommunizieren",
     "meaning": "müşterilerle iletişim kurmak",
     "topic": "Alltag",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "237": {
     "word": "für etwas werben",
     "meaning": "bir şeyin reklamını yapmak",
     "topic": "Alltag",
     "pos": "Verb",
-    "valency": "für + Akkusativ"
+    "valency": "für + Akkusativ",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "238": {
     "word": "der Studiengang",
     "meaning": "üniversitedeki eğitim programı/bölüm",
     "pos": "Nomen",
     "topic": "Studium",
-    "hint_symbol": "book"
+    "hint_symbol": "book",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "239": {
     "word": "der Abschluss",
@@ -1658,118 +2008,156 @@
     "word": "die Robotik",
     "meaning": "robotik",
     "pos": "Nomen",
-    "topic": "Technik"
+    "topic": "Technik",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "241": {
     "word": "die Medizintechnik",
     "meaning": "tıbbi cihazlar ve teknoloji",
     "pos": "Nomen",
-    "topic": "Technik"
+    "topic": "Technik",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "242": {
     "word": "die Plasmaphysik",
     "meaning": "plazma fiziği",
     "pos": "Nomen",
-    "topic": "Technik"
+    "topic": "Technik",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "243": {
     "word": "die Informatik",
     "meaning": "bilgisayar bilimleri",
     "pos": "Nomen",
-    "topic": "Technik"
+    "topic": "Technik",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "244": {
     "word": "die Elektrotechnik",
     "meaning": "elektrik mühendisliği",
     "pos": "Nomen",
-    "topic": "Technik"
+    "topic": "Technik",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "245": {
     "word": "das Wirtschaftsingenieurwesen",
     "meaning": "endüstri mühendisliği (teknik ve ekonomi birleşimi)",
     "pos": "Nomen",
-    "topic": "Technik"
+    "topic": "Technik",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "246": {
     "word": "das Bauingenieurwesen",
     "meaning": "inşaat mühendisliği",
     "pos": "Nomen",
-    "topic": "Technik"
+    "topic": "Technik",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "247": {
     "word": "die Soziale Arbeit",
     "meaning": "sosyal hizmet",
     "topic": "Studium",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "248": {
     "word": "der Wiederholerkurs",
     "meaning": "tekrar kursu",
     "pos": "Nomen",
-    "topic": "Studium"
+    "topic": "Studium",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "249": {
     "word": "die Sprachkenntnisse",
     "meaning": "dil bilgisi ve becerisi",
     "pos": "Nomen",
-    "topic": "Studium"
+    "topic": "Studium",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "250": {
     "word": "die Einstellungszusage",
     "meaning": "işe alım taahhüdü",
     "pos": "Nomen",
-    "topic": "Studium"
+    "topic": "Studium",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "251": {
     "word": "die Lernplattform",
     "meaning": "öğrenme platformu",
     "pos": "Nomen",
     "topic": "Studium",
-    "hint_symbol": "book"
+    "hint_symbol": "book",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "252": {
     "word": "die Zugangsdaten",
     "meaning": "giriş bilgileri",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "253": {
     "word": "das Präsenztreffen",
     "meaning": "yüz yüze buluşma",
     "pos": "Nomen",
-    "topic": "Studium"
+    "topic": "Studium",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "254": {
     "word": "vorerst pausieren",
     "meaning": "şimdilik ara vermek",
     "topic": "Alltag",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "255": {
     "word": "seit Kurzem",
     "meaning": "kısa bir süredir",
     "topic": "Alltag",
     "pos": "Wendung",
-    "hint_symbol": "clock"
+    "hint_symbol": "clock",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "256": {
     "word": "das Fernstudium",
     "meaning": "uzaktan üniversite eğitimi",
     "pos": "Nomen",
     "topic": "Studium",
-    "hint_symbol": "book"
+    "hint_symbol": "book",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "257": {
     "word": "das Sabbatical",
     "meaning": "uzun süreli mesleki izin, kariyer molası",
     "pos": "Nomen",
-    "topic": "Grafik & Statistik"
+    "topic": "Grafik & Statistik",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "258": {
     "word": "das Homeoffice",
     "meaning": "evden çalışma",
     "pos": "Nomen",
-    "topic": "Grafik & Statistik"
+    "topic": "Grafik & Statistik",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "259": {
     "word": "die Überschrift",
@@ -1784,19 +2172,25 @@
     "word": "inhaltlich",
     "meaning": "içerik bakımından",
     "topic": "Grafik & Statistik",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "261": {
     "word": "der Wegfall",
     "meaning": "ortadan kalkma, kaldırılma",
     "pos": "Nomen",
-    "topic": "Grafik & Statistik"
+    "topic": "Grafik & Statistik",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "262": {
     "word": "die Generalisierung",
     "meaning": "genelleme",
     "pos": "Nomen",
-    "topic": "Studium"
+    "topic": "Studium",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "263": {
     "word": "die Darstellung",
@@ -1810,7 +2204,9 @@
     "word": "der Prozentsatz",
     "meaning": "yüzdelik oran",
     "pos": "Nomen",
-    "topic": "Studium"
+    "topic": "Studium",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "265": {
     "word": "beeinflussen",
@@ -1835,44 +2231,58 @@
     "word": "in der Regel",
     "meaning": "genellikle, kural olarak",
     "topic": "Grafik & Statistik",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "268": {
     "word": "belegen",
     "meaning": "kanıtlamak, belgelemek; yer işgal etmek",
     "topic": "Grafik & Statistik",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "269": {
     "word": "darlegen",
     "meaning": "açıklamak, ortaya koymak",
     "topic": "Grafik & Statistik",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "270": {
     "word": "Kritik üben an + Dativ",
     "meaning": "bir şeyi eleştirmek",
     "topic": "Grafik & Statistik",
     "pos": "Wendung",
-    "valency": "an + Dativ"
+    "valency": "an + Dativ",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "271": {
     "word": "die selektive Stichprobe",
     "meaning": "seçici örneklem",
     "topic": "Studium",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "272": {
     "word": "die psychologische Wirkung",
     "meaning": "psikolojik etki",
     "topic": "Grafik & Statistik",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "273": {
     "word": "kritisch hinterfragen",
     "meaning": "eleştirel biçimde sorgulamak",
     "topic": "Grafik & Statistik",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "274": {
     "word": "überprüfen",
@@ -1891,7 +2301,9 @@
     "meaning": "dengesizlik",
     "pos": "Nomen",
     "topic": "Grafik & Statistik",
-    "hint_symbol": "balance"
+    "hint_symbol": "balance",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "276": {
     "word": "übertreiben",
@@ -1918,43 +2330,57 @@
     "word": "das Kreisdiagramm",
     "meaning": "pasta grafik",
     "pos": "Nomen",
-    "topic": "Studium"
+    "topic": "Studium",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "279": {
     "word": "das Säulendiagramm",
     "meaning": "dikey sütun grafiği",
     "pos": "Nomen",
-    "topic": "Studium"
+    "topic": "Studium",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "280": {
     "word": "das Balkendiagramm",
     "meaning": "yatay çubuk grafiği",
     "pos": "Nomen",
-    "topic": "Studium"
+    "topic": "Studium",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "281": {
     "word": "das Kurvendiagramm",
     "meaning": "çizgi grafiği",
     "pos": "Nomen",
-    "topic": "Studium"
+    "topic": "Studium",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "282": {
     "word": "die Hauptaussage",
     "meaning": "temel bulgu, ana ifade",
     "pos": "Nomen",
-    "topic": "Studium"
+    "topic": "Studium",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "283": {
     "word": "die Nebenaussage",
     "meaning": "ikincil bilgi",
     "pos": "Nomen",
-    "topic": "Studium"
+    "topic": "Studium",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "284": {
     "word": "der Anteil",
     "meaning": "pay, oran",
     "pos": "Nomen",
-    "topic": "Studium"
+    "topic": "Studium",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "285": {
     "word": "die Anzahl",
@@ -1988,198 +2414,262 @@
     "word": "kontinuierlich steigen",
     "meaning": "sürekli artmak",
     "topic": "Grafik & Statistik",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "289": {
     "word": "gleich bleiben",
     "meaning": "aynı kalmak",
     "topic": "Grafik & Statistik",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "290": {
     "word": "auf 20 Grad steigen",
     "meaning": "20 dereceye yükselmek",
     "topic": "Grafik & Statistik",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "291": {
     "word": "um 5 Grad steigen",
     "meaning": "5 derece artmak",
     "topic": "Grafik & Statistik",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "292": {
     "word": "bei 15 Grad liegen",
     "meaning": "15 derece seviyesinde olmak",
     "topic": "Grafik & Statistik",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "293": {
     "word": "im Laufe des Monats",
     "meaning": "ay boyunca",
     "topic": "Grafik & Statistik",
     "pos": "Wendung",
-    "hint_symbol": "clock"
+    "hint_symbol": "clock",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "294": {
     "word": "die Neuzulassung",
     "meaning": "yeni tescil (araç)",
     "pos": "Nomen",
-    "topic": "Grafik & Statistik"
+    "topic": "Grafik & Statistik",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "295": {
     "word": "an erster Stelle stehen",
     "meaning": "ilk sırada yer almak",
     "topic": "Grafik & Statistik",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "296": {
     "word": "auf etwas folgen",
     "meaning": "bir şeyden sonra gelmek",
     "topic": "Grafik & Statistik",
     "pos": "Verb",
-    "valency": "auf + Akkusativ"
+    "valency": "auf + Akkusativ",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "297": {
     "word": "im Vergleich zu + Dativ",
     "meaning": "... ile karşılaştırıldığında",
     "topic": "Grafik & Statistik",
     "pos": "Wendung",
-    "valency": "zu + Dativ"
+    "valency": "zu + Dativ",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "298": {
     "word": "deutlich mehr als",
     "meaning": "belirgin biçimde daha fazla",
     "topic": "Grafik & Statistik",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "299": {
     "word": "die wenigsten",
     "meaning": "en az sayıda kişi/şey",
     "topic": "Grafik & Statistik",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "300": {
     "word": "gefolgt von + Dativ",
     "meaning": "ardından ... gelen",
     "topic": "Grafik & Statistik",
     "pos": "Wendung",
-    "valency": "von + Dativ"
+    "valency": "von + Dativ",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "301": {
     "word": "beziehungsweise (bzw.)",
     "meaning": "sırasıyla; veya, daha doğrusu",
     "topic": "Grafik & Statistik",
-    "pos": "Konnektor"
+    "pos": "Konnektor",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "302": {
     "word": "am beliebtesten",
     "meaning": "en popüler",
     "topic": "Grafik & Statistik",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "303": {
     "word": "auf Platz ... liegen",
     "meaning": "... sırasında olmak",
     "topic": "Grafik & Statistik",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "304": {
     "word": "den ... Platz belegen",
     "meaning": "... sırayı almak",
     "topic": "Grafik & Statistik",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "305": {
     "word": "am häufigsten",
     "meaning": "en sık",
     "topic": "Grafik & Statistik",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "306": {
     "word": "am seltensten",
     "meaning": "en seyrek",
     "topic": "Grafik & Statistik",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "307": {
     "word": "knapp die Hälfte",
     "meaning": "yarıya yakın, biraz altında",
     "topic": "Grafik & Statistik",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "308": {
     "word": "gut ein Viertel",
     "meaning": "dörtte birden biraz fazla",
     "topic": "Grafik & Statistik",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "309": {
     "word": "ungefähr ein Sechstel",
     "meaning": "yaklaşık altıda bir",
     "topic": "Grafik & Statistik",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "310": {
     "word": "das Ganze",
     "meaning": "bütün",
     "pos": "Nomen",
-    "topic": "Grafik & Statistik"
+    "topic": "Grafik & Statistik",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "311": {
     "word": "das Segment",
     "meaning": "dilim, bölüm",
     "pos": "Nomen",
-    "topic": "Grafik & Statistik"
+    "topic": "Grafik & Statistik",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "312": {
     "word": "auf etwas entfallen",
     "meaning": "bir şeye düşmek/ait olmak (oran)",
     "topic": "Grafik & Statistik",
     "pos": "Verb · trennbar",
-    "valency": "auf + Akkusativ"
+    "valency": "auf + Akkusativ",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "313": {
     "word": "die Eissorte",
     "meaning": "dondurma çeşidi",
     "pos": "Nomen",
-    "topic": "Grafik & Statistik"
+    "topic": "Grafik & Statistik",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "314": {
     "word": "der/die Befragte",
     "meaning": "ankete katılan kişi",
     "topic": "Grafik & Statistik",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "315": {
     "word": "die Grafik zeigt, dass ...",
     "meaning": "grafik ... olduğunu gösteriyor",
     "topic": "Grafik & Statistik",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "316": {
     "word": "Auffällig ist, dass ...",
     "meaning": "dikkat çekici olan ...",
     "topic": "Grafik & Statistik",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "317": {
     "word": "Man kann deutlich erkennen, dass ...",
     "meaning": "... olduğu açıkça görülüyor",
     "topic": "Grafik & Statistik",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "318": {
     "word": "Die Grafik liefert Informationen über ...",
     "meaning": "grafik ... hakkında bilgi veriyor",
     "topic": "Grafik & Statistik",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "319": {
     "word": "im Gegensatz dazu",
     "meaning": "buna karşılık",
     "topic": "Grafik & Statistik",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "320": {
     "word": "nämlich",
@@ -2192,198 +2682,262 @@
     "word": "und zwar",
     "meaning": "şöyle ki, daha açık söylemek gerekirse",
     "topic": "Grafik & Statistik",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "322": {
     "word": "je nach + Dativ",
     "meaning": "... göre, ... bağlı olarak",
     "topic": "Grafik & Statistik",
     "pos": "Wendung",
-    "valency": "nach + Dativ"
+    "valency": "nach + Dativ",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "323": {
     "word": "die Täuschung",
     "meaning": "aldatma, yanıltma",
     "pos": "Nomen",
-    "topic": "Verhalten"
+    "topic": "Verhalten",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "324": {
     "word": "der Betrug",
     "meaning": "hile, dolandırıcılık",
     "pos": "Nomen",
-    "topic": "Verhalten"
+    "topic": "Verhalten",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "325": {
     "word": "der Selbstschutz",
     "meaning": "kendini koruma",
     "pos": "Nomen",
-    "topic": "Verhalten"
+    "topic": "Verhalten",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "326": {
     "word": "die Fortpflanzung",
     "meaning": "üreme",
     "pos": "Nomen",
-    "topic": "Verhalten"
+    "topic": "Verhalten",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "327": {
     "word": "sich tarnen",
     "meaning": "kamufle olmak",
     "topic": "Verhalten",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "328": {
     "word": "so tun, als ob ...",
     "meaning": "... gibi davranmak",
     "topic": "Verhalten",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "329": {
     "word": "vortäuschen",
     "meaning": "mış gibi yapmak, sahte bir durum göstermek",
     "topic": "Verhalten",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "330": {
     "word": "weglocken",
     "meaning": "kandırarak uzaklaştırmak",
     "topic": "Verhalten",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "331": {
     "word": "sich tot stellen",
     "meaning": "ölü taklidi yapmak",
     "topic": "Verhalten",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "332": {
     "word": "sich stärker zeigen, als man ist",
     "meaning": "olduğundan güçlü görünmek",
     "topic": "Verhalten",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "333": {
     "word": "abschrecken",
     "meaning": "korkutarak caydırmak",
     "topic": "Verhalten",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "334": {
     "word": "die Unwahrheit",
     "meaning": "gerçeğe aykırı ifade, yalan",
     "pos": "Nomen",
-    "topic": "Verhalten"
+    "topic": "Verhalten",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "335": {
     "word": "die Notlüge",
     "meaning": "zor durumda söylenen beyaz yalan",
     "pos": "Nomen",
-    "topic": "Verhalten"
+    "topic": "Verhalten",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "336": {
     "word": "zu Notlügen greifen",
     "meaning": "beyaz yalanlara başvurmak",
     "topic": "Verhalten",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "337": {
     "word": "verheimlichen",
     "meaning": "gizli tutmak",
     "topic": "Verhalten",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "338": {
     "word": "schönreden",
     "meaning": "olduğundan daha iyi göstermek",
     "topic": "Verhalten",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "339": {
     "word": "das Opossum",
     "meaning": "opossum (keseli hayvan)",
     "pos": "Nomen",
-    "topic": "Verhalten"
+    "topic": "Verhalten",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "340": {
     "word": "der Brüllaffe",
     "meaning": "uluyan maymun",
     "pos": "Nomen",
-    "topic": "Verhalten"
+    "topic": "Verhalten",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "341": {
     "word": "der Futterruf",
     "meaning": "yem çağrısı",
     "pos": "Nomen",
-    "topic": "Verhalten"
+    "topic": "Verhalten",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "342": {
     "word": "die Henne",
     "meaning": "dişi tavuk",
     "pos": "Nomen",
-    "topic": "Verhalten"
+    "topic": "Verhalten",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "343": {
     "word": "der Hahn",
     "meaning": "horoz",
     "pos": "Nomen",
-    "topic": "Verhalten"
+    "topic": "Verhalten",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "344": {
     "word": "die Fortpflanzung sichern",
     "meaning": "üremeyi güvence altına almak",
     "topic": "Umwelt",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "345": {
     "word": "von etwas betroffen sein",
     "meaning": "bir şeyden etkilenmek",
     "topic": "Verhalten",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "346": {
     "word": "Sinn ergeben",
     "meaning": "mantıklı olmak",
     "topic": "Verhalten",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "347": {
     "word": "jemandem Sorgen bereiten",
     "meaning": "birini endişelendirmek",
     "topic": "Verhalten",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "348": {
     "word": "jemandem Freude bereiten",
     "meaning": "birini sevindirmek",
     "topic": "Verhalten",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "349": {
     "word": "auf etwas bestehen + Dativ",
     "meaning": "bir konuda ısrar etmek",
     "topic": "Alltag",
     "pos": "Verb",
-    "valency": "auf + Dativ"
+    "valency": "auf + Dativ",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "350": {
     "word": "aus etwas bestehen + Dativ",
     "meaning": "bir şeyden oluşmak",
     "topic": "Alltag",
     "pos": "Verb",
-    "valency": "aus + Dativ"
+    "valency": "aus + Dativ",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "351": {
     "word": "in etwas bestehen + Dativ",
     "meaning": "bir şeyden ibaret olmak",
     "topic": "Alltag",
     "pos": "Verb",
-    "valency": "in + Dativ"
+    "valency": "in + Dativ",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "352": {
     "word": "eine Prüfung bestehen",
     "meaning": "sınavı geçmek",
     "topic": "Alltag",
     "pos": "Wendung",
-    "valency": "Akkusativ"
+    "valency": "Akkusativ",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "353": {
     "word": "herstellen",
@@ -2400,7 +2954,9 @@
     "word": "weiterverarbeiten",
     "meaning": "işlemeye devam etmek",
     "topic": "Technik",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "355": {
     "word": "verwenden",
@@ -2428,7 +2984,9 @@
     "word": "freisetzen",
     "meaning": "serbest bırakmak, salmak",
     "topic": "Technik",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "358": {
     "word": "verlieren",
@@ -2445,19 +3003,25 @@
     "word": "bilden",
     "meaning": "oluşturmak",
     "topic": "Umwelt",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "360": {
     "word": "anlagern",
     "meaning": "bir yüzeye tutunmak/birikmek",
     "topic": "Umwelt",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "361": {
     "word": "anreichern",
     "meaning": "zenginleştirmek, yoğunlaştırmak",
     "topic": "Umwelt",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "362": {
     "word": "verwechseln",
@@ -2475,31 +3039,41 @@
     "meaning": "kanıtlamak, tespit etmek",
     "topic": "Umwelt",
     "pos": "Verb · trennbar",
-    "hint_symbol": "check"
+    "hint_symbol": "check",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "364": {
     "word": "ablagern",
     "meaning": "biriktirmek, çökelmek",
     "topic": "Umwelt",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "365": {
     "word": "erforschen",
     "meaning": "araştırmak",
     "topic": "Umwelt",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "366": {
     "word": "das Mikroplastik",
     "meaning": "mikroplastik",
     "pos": "Nomen",
-    "topic": "Umwelt"
+    "topic": "Umwelt",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "367": {
     "word": "die Verstädterung",
     "meaning": "kentleşme",
     "pos": "Nomen",
-    "topic": "Umwelt"
+    "topic": "Umwelt",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "368": {
     "word": "die Landwirtschaft",
@@ -2514,44 +3088,58 @@
     "meaning": "dikey tarım",
     "topic": "Umwelt",
     "pos": "Nomen",
-    "hint_symbol": "sprout"
+    "hint_symbol": "sprout",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "370": {
     "word": "das urbane Gärtnern",
     "meaning": "kent bahçeciliği",
     "topic": "Umwelt",
     "pos": "Nomen",
-    "hint_symbol": "sprout"
+    "hint_symbol": "sprout",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "371": {
     "word": "die Beleuchtung",
     "meaning": "aydınlatma",
     "pos": "Nomen",
-    "topic": "Umwelt"
+    "topic": "Umwelt",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "372": {
     "word": "der Ersatz",
     "meaning": "yedek, ikame",
     "pos": "Nomen",
-    "topic": "Umwelt"
+    "topic": "Umwelt",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "373": {
     "word": "der Gemeinschaftsgarten",
     "meaning": "ortak topluluk bahçesi",
     "pos": "Nomen",
-    "topic": "Umwelt"
+    "topic": "Umwelt",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "374": {
     "word": "die Anonymität",
     "meaning": "anonimlik, kimliğin bilinmemesi",
     "pos": "Nomen",
-    "topic": "Umwelt"
+    "topic": "Umwelt",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "375": {
     "word": "die Mitgliedschaft",
     "meaning": "üyelik",
     "pos": "Nomen",
-    "topic": "Umwelt"
+    "topic": "Umwelt",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "376": {
     "word": "der Verein",
@@ -2573,93 +3161,123 @@
     "word": "die Lebensqualität",
     "meaning": "yaşam kalitesi",
     "pos": "Nomen",
-    "topic": "Umwelt"
+    "topic": "Umwelt",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "379": {
     "word": "das Bauprojekt",
     "meaning": "inşaat projesi",
     "pos": "Nomen",
-    "topic": "Umwelt"
+    "topic": "Umwelt",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "380": {
     "word": "das Hochhaus",
     "meaning": "çok katlı yüksek bina",
     "pos": "Nomen",
-    "topic": "Umwelt"
+    "topic": "Umwelt",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "381": {
     "word": "das Bürogebäude",
     "meaning": "ofis binası",
     "pos": "Nomen",
-    "topic": "Umwelt"
+    "topic": "Umwelt",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "382": {
     "word": "der Abriss",
     "meaning": "yıkım",
     "pos": "Nomen",
-    "topic": "Umwelt"
+    "topic": "Umwelt",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "383": {
     "word": "umbauen",
     "meaning": "tadilatla dönüştürmek",
     "topic": "Technik",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "384": {
     "word": "die Fassade",
     "meaning": "binanın dış cephesi",
     "pos": "Nomen",
-    "topic": "Umwelt"
+    "topic": "Umwelt",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "385": {
     "word": "die Ebene",
     "meaning": "düzlem, kat, seviye",
     "pos": "Nomen",
-    "topic": "Umwelt"
+    "topic": "Umwelt",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "386": {
     "word": "die Panoramaterrasse",
     "meaning": "geniş manzaralı teras",
     "pos": "Nomen",
-    "topic": "Umwelt"
+    "topic": "Umwelt",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "387": {
     "word": "umweltschonend",
     "meaning": "çevreye az zarar veren",
     "topic": "Umwelt",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "388": {
     "word": "die Stadtentwicklung",
     "meaning": "kentsel gelişim",
     "pos": "Nomen",
-    "topic": "Umwelt"
+    "topic": "Umwelt",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "389": {
     "word": "anbauen",
     "meaning": "ekip yetiştirmek",
     "topic": "Umwelt",
     "pos": "Verb · trennbar",
-    "hint_symbol": "sprout"
+    "hint_symbol": "sprout",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "390": {
     "word": "ernten",
     "meaning": "hasat etmek",
     "topic": "Umwelt",
     "pos": "Verb",
-    "hint_symbol": "sprout"
+    "hint_symbol": "sprout",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "391": {
     "word": "verwalten",
     "meaning": "idare etmek, yönetmek",
     "topic": "Alltag",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "392": {
     "word": "verringern",
     "meaning": "azaltmak",
     "topic": "Alltag",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "393": {
     "word": "kontrollieren",
@@ -2688,19 +3306,25 @@
     "word": "die Brachfläche",
     "meaning": "kullanılmayan boş arazi",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "396": {
     "word": "Bekanntschaften schließen",
     "meaning": "yeni tanışıklıklar kurmak",
     "topic": "Alltag",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "397": {
     "word": "aussuchen",
     "meaning": "seçmek",
     "topic": "Alltag",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "398": {
     "word": "ankündigen",
@@ -2729,19 +3353,25 @@
     "word": "der Landverbrauch",
     "meaning": "arazi tüketimi",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "401": {
     "word": "das Wachstum",
     "meaning": "büyüme",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "402": {
     "word": "sich benehmen",
     "meaning": "davranmak",
     "topic": "Verhalten",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "403": {
     "word": "sich verhalten",
@@ -2757,131 +3387,173 @@
     "word": "peinlich sein",
     "meaning": "utanç verici olmak",
     "topic": "Verhalten",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "405": {
     "word": "die Landflucht",
     "meaning": "kırsaldan şehre göç",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "406": {
     "word": "die Bruchzahl",
     "meaning": "kesirli sayı",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "407": {
     "word": "der Zähler",
     "meaning": "pay (kesirde)",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "408": {
     "word": "der Nenner",
     "meaning": "payda (kesirde)",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "409": {
     "word": "das Flussdiagramm",
     "meaning": "akış şeması",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "410": {
     "word": "die Schwebebahn",
     "meaning": "asılı tren",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "411": {
     "word": "der Lernstoff",
     "meaning": "öğrenilecek ders içeriği",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "412": {
     "word": "einen Lernplan erstellen",
     "meaning": "çalışma planı oluşturmak",
     "topic": "Lernen",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "413": {
     "word": "Aufgaben organisieren",
     "meaning": "görevleri düzenlemek",
     "topic": "Lernen",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "414": {
     "word": "Prioritäten setzen",
     "meaning": "öncelik belirlemek",
     "topic": "Lernen",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "415": {
     "word": "regelmäßig Pausen machen",
     "meaning": "düzenli mola vermek",
     "topic": "Lernen",
     "pos": "Wendung",
-    "hint_symbol": "clock"
+    "hint_symbol": "clock",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "416": {
     "word": "Ablenkungen vermeiden",
     "meaning": "dikkat dağıtıcı şeylerden kaçınmak",
     "topic": "Lernen",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "417": {
     "word": "Karteikarten benutzen",
     "meaning": "kelime/öğrenme kartı kullanmak",
     "topic": "Lernen",
     "pos": "Wendung",
-    "hint_symbol": "book"
+    "hint_symbol": "book",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "418": {
     "word": "Lernstoff wiederholen",
     "meaning": "ders içeriğini tekrar etmek",
     "topic": "Lernen",
     "pos": "Wendung",
-    "hint_symbol": "book"
+    "hint_symbol": "book",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "419": {
     "word": "ausreichend schlafen",
     "meaning": "yeterince uyumak",
     "topic": "Gesundheit",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "420": {
     "word": "in kleinen Einheiten lernen",
     "meaning": "küçük bölümler halinde öğrenmek",
     "topic": "Lernen",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "421": {
     "word": "die Lernumgebung",
     "meaning": "çalışma ortamı",
     "pos": "Nomen",
-    "topic": "Lernen"
+    "topic": "Lernen",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "422": {
     "word": "sich mit anderen austauschen",
     "meaning": "başkalarıyla fikir alışverişinde bulunmak",
     "topic": "Lernen",
     "pos": "Wendung",
-    "hint_symbol": "link"
+    "hint_symbol": "link",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "423": {
     "word": "das Schlüsselwort",
     "meaning": "anahtar kelime",
     "pos": "Nomen",
-    "topic": "Lernen"
+    "topic": "Lernen",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "424": {
     "word": "mit eigenen Worten",
     "meaning": "kendi kelimeleriyle",
     "topic": "Lernen",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "425": {
     "word": "das Symbol",
@@ -2895,91 +3567,121 @@
     "word": "der Pfeil",
     "meaning": "ok işareti",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "427": {
     "word": "die Arbeitsweise",
     "meaning": "çalışma yöntemi",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "428": {
     "word": "das Zeitmanagement",
     "meaning": "zaman yönetimi",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "429": {
     "word": "die Lerngruppe",
     "meaning": "öğrenme grubu",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "430": {
     "word": "die Abkürzung",
     "meaning": "kısaltma",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "431": {
     "word": "gegebenenfalls (ggf.)",
     "meaning": "gerekirse, duruma göre",
     "topic": "Studium",
-    "pos": "Adverb"
+    "pos": "Adverb",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "432": {
     "word": "zum Beispiel (z. B.)",
     "meaning": "örneğin",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "A1",
+    "cefr_source": "estimated"
   },
   "433": {
     "word": "und so weiter (usw.)",
     "meaning": "ve benzeri, ve devamı",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "A1",
+    "cefr_source": "estimated"
   },
   "434": {
     "word": "das heißt (d. h.)",
     "meaning": "yani",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "A1",
+    "cefr_source": "estimated"
   },
   "435": {
     "word": "vor allem (v. a.)",
     "meaning": "özellikle, her şeyden önce",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "436": {
     "word": "zum Teil (z. T.)",
     "meaning": "kısmen",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "437": {
     "word": "und Ähnliches (u. Ä.)",
     "meaning": "ve benzeri",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "438": {
     "word": "die Abbildung (Abb.)",
     "meaning": "şekil, görsel",
     "topic": "Studium",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "439": {
     "word": "vergleiche (vgl.)",
     "meaning": "karşılaştırınız",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "440": {
     "word": "siehe (s.)",
     "meaning": "bkz., bakınız",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "441": {
     "word": "während",
@@ -2992,7 +3694,9 @@
     "word": "hingegen",
     "meaning": "buna karşılık",
     "topic": "Studium",
-    "pos": "Adverb"
+    "pos": "Adverb",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "443": {
     "word": "jedoch",
@@ -3013,13 +3717,17 @@
     "meaning": "... aksine",
     "topic": "Studium",
     "pos": "Wendung",
-    "valency": "zu + Dativ"
+    "valency": "zu + Dativ",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "446": {
     "word": "sowohl ... als auch",
     "meaning": "hem ... hem de",
     "topic": "Studium",
-    "pos": "Konnektor"
+    "pos": "Konnektor",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "447": {
     "word": "entweder ... oder",
@@ -3033,7 +3741,9 @@
     "word": "um ... zu",
     "meaning": "... yapmak için",
     "topic": "Studium",
-    "pos": "Konnektor"
+    "pos": "Konnektor",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "449": {
     "word": "damit",
@@ -3046,7 +3756,9 @@
     "word": "als ob",
     "meaning": "sanki",
     "topic": "Studium",
-    "pos": "Konnektor"
+    "pos": "Konnektor",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "451": {
     "word": "andererseits",
@@ -3083,280 +3795,372 @@
     "word": "abschließend",
     "meaning": "son olarak",
     "topic": "Studium",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "456": {
     "word": "auf diese Weise",
     "meaning": "bu şekilde",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "457": {
     "word": "seit geraumer Zeit",
     "meaning": "uzunca bir süredir",
     "topic": "Studium",
     "pos": "Wendung",
-    "hint_symbol": "clock"
+    "hint_symbol": "clock",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "458": {
     "word": "angesichts + Genitiv",
     "meaning": "... göz önüne alındığında",
     "topic": "Studium",
     "pos": "Präposition",
-    "valency": "Genitiv"
+    "valency": "Genitiv",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "459": {
     "word": "die zunehmende Bedeutung",
     "meaning": "artan önem",
     "topic": "Studium",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "460": {
     "word": "sich die Frage stellen",
     "meaning": "... sorusunun ortaya çıkması",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "461": {
     "word": "intensiv diskutiert werden",
     "meaning": "yoğun biçimde tartışılmak",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "462": {
     "word": "in der Öffentlichkeit",
     "meaning": "kamuoyunda",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "463": {
     "word": "in Fachkreisen",
     "meaning": "uzman çevrelerinde",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "464": {
     "word": "Dem stimme ich zu.",
     "meaning": "Buna katılıyorum.",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "465": {
     "word": "Da bin ich anderer Meinung.",
     "meaning": "Bu konuda farklı düşünüyorum.",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "466": {
     "word": "Der Grund dafür ist, dass ...",
     "meaning": "Bunun nedeni ...",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "467": {
     "word": "Stattdessen könnte man ...",
     "meaning": "Bunun yerine ... yapılabilir.",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "468": {
     "word": "Eine weitere Möglichkeit wäre ...",
     "meaning": "Bir başka imkân ... olurdu.",
     "topic": "Studium",
     "pos": "Redemittel",
-    "hint_symbol": "fork"
+    "hint_symbol": "fork",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "469": {
     "word": "Der Vorteil dieser Methode ist, dass ...",
     "meaning": "Bu yöntemin avantajı ...",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "470": {
     "word": "Dagegen spricht, dass ...",
     "meaning": "Buna karşı olan nokta ...",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "471": {
     "word": "Ein Gegenargument ist, dass ...",
     "meaning": "Bir karşı argüman ...",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "472": {
     "word": "Ich würde dir empfehlen, ...",
     "meaning": "Sana ... tavsiye ederdim.",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "473": {
     "word": "Ich schlage vor, ...",
     "meaning": "... önermekteyim.",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "474": {
     "word": "Du könntest ...",
     "meaning": "... yapabilirsin.",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "475": {
     "word": "An deiner Stelle würde ich ...",
     "meaning": "Senin yerinde olsam ...",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "476": {
     "word": "Mein Vorschlag wäre ...",
     "meaning": "Benim önerim ... olurdu.",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "477": {
     "word": "Ich würde sagen, dass ...",
     "meaning": "... olduğunu söyleyebilirim.",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "478": {
     "word": "Abschließend lässt sich festhalten, dass ...",
     "meaning": "Sonuç olarak ... söylenebilir.",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "479": {
     "word": "Heute spreche ich darüber, ...",
     "meaning": "Bugün ... hakkında konuşacağım.",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "480": {
     "word": "Mein Vortrag besteht aus drei Teilen.",
     "meaning": "Sunumum üç bölümden oluşuyor.",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "481": {
     "word": "Zuerst ..., dann ..., zum Schluss ...",
     "meaning": "Önce ..., sonra ..., en sonunda ...",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "482": {
     "word": "Beginnen wir mit ...",
     "meaning": "... ile başlayalım.",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "483": {
     "word": "Ein wichtiger Aspekt ist natürlich auch ...",
     "meaning": "Diğer önemli bir husus da ...",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "484": {
     "word": "Zum Schluss möchte ich noch die Frage beantworten, ob ...",
     "meaning": "Son olarak ... sorusunu yanıtlamak istiyorum.",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "485": {
     "word": "Ich befasse mich in meinem Vortrag mit dem Thema ...",
     "meaning": "Sunumumda ... konusunu ele alıyorum.",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "486": {
     "word": "Nun komme ich zu ...",
     "meaning": "Şimdi ... konusuna geçiyorum.",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "487": {
     "word": "Jetzt übergebe ich das Wort ...",
     "meaning": "Şimdi sözü ... kişisine bırakıyorum.",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "488": {
     "word": "Vielen Dank für Ihre Aufmerksamkeit.",
     "meaning": "Dikkatiniz için teşekkür ederim.",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "489": {
     "word": "die Wohnsituation",
     "meaning": "barınma durumu",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "490": {
     "word": "die Wohnform",
     "meaning": "barınma biçimi",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "491": {
     "word": "der Wohnraum",
     "meaning": "yaşam/konut alanı",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "492": {
     "word": "das Studentenwohnheim",
     "meaning": "öğrenci yurdu",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "493": {
     "word": "der Nebenjob",
     "meaning": "ek iş",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "494": {
     "word": "die Kosten übernehmen",
     "meaning": "masrafları üstlenmek",
     "topic": "Alltag",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "495": {
     "word": "das Heimatland",
     "meaning": "memleket, ana vatan",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "496": {
     "word": "der/die Studierende",
     "meaning": "üniversite öğrencisi",
     "topic": "Studium",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "497": {
     "word": "der Notizzettel",
     "meaning": "not kâğıdı",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "498": {
     "word": "der Studienabschluss",
     "meaning": "üniversite mezuniyeti",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "499": {
     "word": "die Bescheinigung",
     "meaning": "belge, tasdik",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "500": {
     "word": "das Stipendium",
     "meaning": "burs",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "501": {
     "word": "das Praktikum",
@@ -3379,55 +4183,73 @@
     "word": "die Umschulung",
     "meaning": "meslek değiştirme eğitimi",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "504": {
     "word": "der Bildungsgutschein",
     "meaning": "eğitim kuponu, eğitim finansmanı belgesi",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "505": {
     "word": "das Vermittlungsbudget",
     "meaning": "işe yerleştirme destek bütçesi",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "506": {
     "word": "das Vermittlungsgespräch",
     "meaning": "işe yerleştirme danışmanlık görüşmesi",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "507": {
     "word": "der Berufssprachkurs",
     "meaning": "mesleki dil kursu",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "508": {
     "word": "die Fördermöglichkeit",
     "meaning": "destek/finansman olanağı",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "509": {
     "word": "die Systemadministration",
     "meaning": "sistem yönetimi",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "510": {
     "word": "das technische Projektmanagement",
     "meaning": "teknik proje yönetimi",
     "topic": "Technik",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "511": {
     "word": "die qualifizierte Tätigkeit",
     "meaning": "nitelikli iş",
     "topic": "Studium",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "512": {
     "word": "die Einleitung",
@@ -3442,43 +4264,57 @@
     "word": "die Stellungnahme",
     "meaning": "görüş bildirme",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "514": {
     "word": "der Konnektor",
     "meaning": "bağlaç, bağlayıcı ifade",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "515": {
     "word": "zweiteilige Konnektoren",
     "meaning": "iki parçalı bağlaçlar",
     "topic": "Studium",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "516": {
     "word": "der Satzakzent",
     "meaning": "cümle vurgusu",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "517": {
     "word": "die Vokallänge",
     "meaning": "ünlü sesin uzunluğu",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "518": {
     "word": "die Ameise",
     "meaning": "karınca",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "519": {
     "word": "die Sommerferien",
     "meaning": "yaz tatili",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "520": {
     "word": "inklusive",
@@ -3491,13 +4327,17 @@
     "word": "der Adventskalender",
     "meaning": "Noel geri sayım takvimi",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "522": {
     "word": "die Kurzgeschichte",
     "meaning": "Kısa hikâye, kısa öykü",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "523": {
     "word": "kaum",
@@ -3510,37 +4350,49 @@
     "word": "unberührt",
     "meaning": "dokunulmamış, bozulmamış, etkilenmemiş",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "525": {
     "word": "je ... desto ...",
     "meaning": "ne kadar ... o kadar ...",
     "topic": "Studium",
-    "pos": "Konnektor"
+    "pos": "Konnektor",
+    "cefr_level": "B2",
+    "cefr_source": "estimated"
   },
   "526": {
     "word": "die gesellschaftliche Teilhabe",
     "meaning": "toplumsal hayata katılım",
     "topic": "Alltag",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "527": {
     "word": "die Antithese",
     "meaning": "karşı tez",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "528": {
     "word": "die Hypothese",
     "meaning": "hipotez, sınanabilir varsayım",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "529": {
     "word": "die These",
     "meaning": "tez, sav",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "530": {
     "word": "die Krankheit",
@@ -3571,19 +4423,25 @@
     "meaning": "tabi olmak, bağlı olmak; yenilmek",
     "topic": "Alltag",
     "pos": "Verb",
-    "valency": "Dativ"
+    "valency": "Dativ",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "534": {
     "word": "aufmerksam",
     "meaning": "dikkatli, ilgili, özenli",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "535": {
     "word": "der Oberbegriff",
     "meaning": "üst kavram, kapsayıcı kavram",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "536": {
     "word": "mittlerweile",
@@ -3597,7 +4455,9 @@
     "word": "unbewusst",
     "meaning": "farkında olmadan, bilinçsizce",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "538": {
     "word": "nützen",
@@ -3626,25 +4486,33 @@
     "meaning": "yanında, kenarında, üzerinde; -e/-a (bağlama göre)",
     "topic": "Studium",
     "pos": "Präposition",
-    "valency": "Dativ / Akkusativ"
+    "valency": "Dativ / Akkusativ",
+    "cefr_level": "A1",
+    "cefr_source": "estimated"
   },
   "542": {
     "word": "sich schämen",
     "meaning": "utanmak, mahcup olmak",
     "topic": "Verhalten",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "543": {
     "word": "die Eventlocation",
     "meaning": "etkinlik mekânı, organizasyon alanı",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "544": {
     "word": "die Internetseite",
     "meaning": "internet sayfası, web sayfası",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "545": {
     "word": "der Bericht",
@@ -3659,37 +4527,49 @@
     "word": "die Geschäftsidee",
     "meaning": "iş fikri, ticari girişim fikri",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "547": {
     "word": "der Maurer",
     "meaning": "duvar ustası",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "548": {
     "word": "aufschwatzen (jemandem etwas)",
     "meaning": "Birine ihtiyacı olmayan bir şeyi ikna yoluyla aldırmak, kakalamak",
     "topic": "Alltag",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "549": {
     "word": "der Schnickschnack",
     "meaning": "Gereksiz ıvır zıvır, süs püs, lüzumsuz ayrıntılar",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "550": {
     "word": "das Gedöns",
     "meaning": "Ivır zıvır, gereksiz şeyler, boş telaş, tantana",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "551": {
     "word": "der Nippes",
     "meaning": "Biblo, küçük süs eşyaları, dekoratif ıvır zıvır",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "552": {
     "word": "die Einführung",
@@ -3714,19 +4594,25 @@
     "word": "die Anschaffung",
     "meaning": "Satın alma, edinme, temin etme",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "555": {
     "word": "die Intention",
     "meaning": "Niyet, amaç, maksat",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "556": {
     "word": "überzeugen",
     "meaning": "İkna etmek, inandırmak",
     "topic": "Alltag",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "557": {
     "word": "erledigen",
@@ -3744,19 +4630,25 @@
     "word": "das Ausdehnungsgefäß",
     "meaning": "Genleşme tankı, genleşme kabı",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "559": {
     "word": "dem gegenüber stehen",
     "meaning": "buna karşılık olmak",
     "topic": "Alltag",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "560": {
     "word": "die Digitalisierung",
     "meaning": "dijitalleşme",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "561": {
     "word": "bisher",
@@ -3770,25 +4662,33 @@
     "word": "nie dagewesen",
     "meaning": "daha önce hiç görülmemiş",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "563": {
     "word": "beinhalten",
     "meaning": "içermek, kapsamak",
     "topic": "Alltag",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "564": {
     "word": "samplen",
     "meaning": "müzikten ses örneği almak",
     "topic": "Technik",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "565": {
     "word": "zusammenschneiden",
     "meaning": "kesip birleştirmek, montajlamak",
     "topic": "Technik",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "566": {
     "word": "sofort",
@@ -3802,25 +4702,33 @@
     "word": "publizieren",
     "meaning": "yayımlamak",
     "topic": "Studium",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "568": {
     "word": "ermöglichen",
     "meaning": "mümkün kılmak, olanak sağlamak",
     "topic": "Alltag",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "569": {
     "word": "der Musikinteressierte",
     "meaning": "müzikle ilgilenen kişi",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "570": {
     "word": "unbekannt",
     "meaning": "bilinmeyen, tanınmayan",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "A1",
+    "cefr_source": "estimated"
   },
   "571": {
     "word": "die Art",
@@ -3834,7 +4742,9 @@
     "word": "tiefergehend",
     "meaning": "derinlemesine, kapsamlı",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "573": {
     "word": "kreativ",
@@ -3847,39 +4757,51 @@
     "word": "die Auseinandersetzung mit etwas",
     "meaning": "bir konuyla derinlemesine ilgilenme, ele alma",
     "topic": "Studium",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "575": {
     "word": "sich mit etwas auseinandersetzen",
     "meaning": "bir konuyu derinlemesine ele almak, üzerinde düşünmek",
     "topic": "Studium",
     "pos": "Verb",
-    "valency": "mit + Dativ"
+    "valency": "mit + Dativ",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "576": {
     "word": "sich mit etwas beschäftigen",
     "meaning": "bir şeyle ilgilenmek, üzerinde çalışmak",
     "topic": "Studium",
     "pos": "Verb",
-    "valency": "mit + Dativ"
+    "valency": "mit + Dativ",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "577": {
     "word": "die Digitalisierung von Musik",
     "meaning": "müziğin dijitalleşmesi",
     "topic": "Technik",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "578": {
     "word": "die kreative Auseinandersetzung",
     "meaning": "yaratıcı biçimde ele alma",
     "topic": "Studium",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "579": {
     "word": "strukturieren",
     "meaning": "yapılandırmak, düzenlemek",
     "topic": "Studium",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "580": {
     "word": "anschaffen",
@@ -3897,31 +4819,41 @@
     "meaning": "katkıda bulunmak, katkı sağlamak",
     "topic": "Studium",
     "pos": "Verb · trennbar",
-    "valency": "zu + Dativ"
+    "valency": "zu + Dativ",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "582": {
     "word": "inwieweit",
     "meaning": "ne ölçüde, ne derece, ne kadar",
     "topic": "Studium",
-    "pos": "Adverb"
+    "pos": "Adverb",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "583": {
     "word": "der Dozent",
     "meaning": "öğretim görevlisi, eğitmen",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "584": {
     "word": "um eine Stellungnahme bitten",
     "meaning": "görüş belirtmesini istemek",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "585": {
     "word": "sich etwas ansehen",
     "meaning": "bir şeyi incelemek, bakmak, izlemek",
     "topic": "Studium",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "586": {
     "word": "zusammenfassen",
@@ -3939,85 +4871,113 @@
     "word": "In der Grafik wird deutlich, dass",
     "meaning": "Grafikte ... açıkça görülüyor",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "588": {
     "word": "Im Vergleich dazu",
     "meaning": "buna kıyasla",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "589": {
     "word": "Darüber hinaus weist der Text darauf hin, dass",
     "meaning": "bunun yanı sıra metin ... olduğuna işaret ediyor",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "590": {
     "word": "Zusammenfassend kann man sagen, dass",
     "meaning": "özetle ... denebilir",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "591": {
     "word": "eine große Rolle spielen",
     "meaning": "önemli bir rol oynamak",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "592": {
     "word": "Ein weiterer wichtiger Aspekt ist, dass",
     "meaning": "bir diğer önemli nokta ... olmasıdır",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "593": {
     "word": "Ein wichtiger Vorteil ist, dass",
     "meaning": "önemli bir avantaj ... olmasıdır",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "594": {
     "word": "Ein wichtiger Nachteil ist, dass",
     "meaning": "önemli bir dezavantaj ... olmasıdır",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "595": {
     "word": "Dafür spricht, dass",
     "meaning": "bunu destekleyen nokta ... olmasıdır",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "596": {
     "word": "Hinzu kommt, dass",
     "meaning": "buna ek olarak ...",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "597": {
     "word": "einerseits ... andererseits",
     "meaning": "bir yandan ... diğer yandan",
     "topic": "Studium",
-    "pos": "Konnektor"
+    "pos": "Konnektor",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "598": {
     "word": "zwar ... aber",
     "meaning": "gerçi ... ama",
     "topic": "Studium",
-    "pos": "Konnektor"
+    "pos": "Konnektor",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "599": {
     "word": "daraus folgt",
     "meaning": "bundan şu sonuç çıkar",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "600": {
     "word": "infolgedessen",
     "meaning": "bunun sonucunda",
     "topic": "Studium",
-    "pos": "Adverb"
+    "pos": "Adverb",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "601": {
     "word": "weil",
@@ -4030,25 +4990,33 @@
     "word": "da",
     "meaning": "...dığı için (neden bağlacı)",
     "topic": "Studium",
-    "pos": "Konnektor"
+    "pos": "Konnektor",
+    "cefr_level": "A1",
+    "cefr_source": "estimated"
   },
   "603": {
     "word": "daher",
     "meaning": "bu nedenle",
     "topic": "Studium",
-    "pos": "Adverb"
+    "pos": "Adverb",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "604": {
     "word": "darum",
     "meaning": "bu yüzden",
     "topic": "Studium",
-    "pos": "Adverb"
+    "pos": "Adverb",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "605": {
     "word": "aus diesem Grund",
     "meaning": "bu nedenle",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "606": {
     "word": "die Begründung",
@@ -4071,73 +5039,97 @@
     "word": "Ich bin der Meinung, dass",
     "meaning": "bence ...",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "609": {
     "word": "eine Meinung äußern",
     "meaning": "görüş belirtmek",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "610": {
     "word": "eine Meinung begründen",
     "meaning": "görüşünü gerekçelendirmek",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "611": {
     "word": "Denn ich denke, dass",
     "meaning": "çünkü düşünüyorum ki ...",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "612": {
     "word": "Im Text geht es um",
     "meaning": "metin ... hakkındadır",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "613": {
     "word": "laut einer Prognose",
     "meaning": "bir öngörüye göre",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "614": {
     "word": "laut einer Studie",
     "meaning": "bir araştırmaya göre",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "615": {
     "word": "Es wird erwartet, dass",
     "meaning": "... olması bekleniyor",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "616": {
     "word": "Eine mögliche Lösung dafür ist",
     "meaning": "bunun için olası bir çözüm ...",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "617": {
     "word": "Ein wichtiger Vorteil besteht darin, dass",
     "meaning": "önemli bir avantaj ... olmasıdır",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "618": {
     "word": "Ein Nachteil ist allerdings, dass",
     "meaning": "ancak bir dezavantaj ... olmasıdır",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "619": {
     "word": "darüber hinaus",
     "meaning": "bunun yanı sıra",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "620": {
     "word": "allerdings",
@@ -4150,104 +5142,138 @@
     "word": "Ich möchte euch heute ... vorstellen",
     "meaning": "bugün size ... tanıtmak istiyorum",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "622": {
     "word": "Zunächst möchte ich euch ein paar Informationen über ... geben",
     "meaning": "öncelikle size ... hakkında birkaç bilgi vermek istiyorum",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "623": {
     "word": "auf das konkrete Projekt eingehen",
     "meaning": "somut projeyi ele almak",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "624": {
     "word": "Und damit komme ich zu dem Problem",
     "meaning": "böylece soruna geliyorum",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "625": {
     "word": "Es gibt noch eine andere Möglichkeit",
     "meaning": "başka bir seçenek daha var",
     "topic": "Studium",
     "pos": "Redemittel",
-    "hint_symbol": "fork"
+    "hint_symbol": "fork",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "626": {
     "word": "Auf dem Bild ... könnt ihr sehen",
     "meaning": "resimde ... görebilirsiniz",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "627": {
     "word": "Das war mein Vortrag zu",
     "meaning": "... hakkındaki sunumum bu kadardı",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "628": {
     "word": "Ich danke euch für eure Aufmerksamkeit",
     "meaning": "ilginiz için teşekkür ederim",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "629": {
     "word": "eine Übersicht geben",
     "meaning": "genel bir bakış sunmak",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "630": {
     "word": "die meisten",
     "meaning": "çoğu, büyük çoğunluğu",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "A1",
+    "cefr_source": "estimated"
   },
   "631": {
     "word": "Guten Tag zusammen",
     "meaning": "herkese merhaba",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "A1",
+    "cefr_source": "estimated"
   },
   "632": {
     "word": "Heute möchte ich einen Vortrag zum Thema ... halten",
     "meaning": "bugün ... konusunda bir sunum yapmak istiyorum",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "633": {
     "word": "Nun bin ich am Ende meiner Präsentation angekommen",
     "meaning": "sunumumun sonuna geldim",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "634": {
     "word": "zusammenfassend",
     "meaning": "özetle",
     "topic": "Studium",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "635": {
     "word": "die Begrüßung",
     "meaning": "selamlama",
     "pos": "Nomen",
-    "topic": "Studium"
+    "topic": "Studium",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "636": {
     "word": "die Gliederung",
     "meaning": "bölümlere ayırma, taslak",
     "pos": "Nomen",
-    "topic": "Studium"
+    "topic": "Studium",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "637": {
     "word": "die Überleitung",
     "meaning": "geçiş ifadesi",
     "pos": "Nomen",
-    "topic": "Studium"
+    "topic": "Studium",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "638": {
     "word": "der Schluss",
@@ -4261,61 +5287,81 @@
     "word": "ansteigen",
     "meaning": "yükselmek, artmak",
     "topic": "Studium",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "640": {
     "word": "20 Grad erreichen",
     "meaning": "20 dereceye ulaşmak",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "641": {
     "word": "auf den letzten Plätzen",
     "meaning": "son sıralarda",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "642": {
     "word": "mehr ... als",
     "meaning": "...den daha fazla",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "A1",
+    "cefr_source": "estimated"
   },
   "643": {
     "word": "Die Grafik gibt einen Überblick über die Ergebnisse",
     "meaning": "grafik sonuçlara genel bir bakış sunuyor",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "644": {
     "word": "Der häufigste Grund ist",
     "meaning": "en sık görülen neden ...",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "645": {
     "word": "Besonders häufig",
     "meaning": "özellikle sık",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "646": {
     "word": "Ein weiterer Grund ist",
     "meaning": "bir diğer neden ...",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "647": {
     "word": "das Passiv",
     "meaning": "edilgen çatı",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "648": {
     "word": "recherchieren",
     "meaning": "araştırmak",
     "topic": "Studium",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "649": {
     "word": "der Bau",
@@ -4329,99 +5375,131 @@
     "word": "der Glasturm",
     "meaning": "cam kule",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "651": {
     "word": "der Steinturm",
     "meaning": "taş kule",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "652": {
     "word": "entwerfen",
     "meaning": "tasarlamak",
     "topic": "Technik",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "653": {
     "word": "symbolisieren",
     "meaning": "sembolize etmek",
     "topic": "Alltag",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "654": {
     "word": "umstritten",
     "meaning": "tartışmalı",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "655": {
     "word": "eine logische Reihenfolge festlegen",
     "meaning": "mantıklı bir sıra belirlemek",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "656": {
     "word": "Notizen auf Karten machen",
     "meaning": "kartlara not almak",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "657": {
     "word": "triste Innenhöfe begrünen",
     "meaning": "kasvetli iç avluları yeşillendirmek",
     "topic": "Umwelt",
     "pos": "Wendung",
-    "hint_symbol": "sprout"
+    "hint_symbol": "sprout",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "658": {
     "word": "den Nachwuchs schützen",
     "meaning": "yavruları korumak",
     "topic": "Verhalten",
     "pos": "Wendung",
-    "hint_symbol": "shield"
+    "hint_symbol": "shield",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "659": {
     "word": "Feinde vom Nest weglocken",
     "meaning": "düşmanları yuvadan uzaklaştırmak",
     "topic": "Verhalten",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "660": {
     "word": "jemanden mit Futter anlocken",
     "meaning": "birini yemle kendine çekmek",
     "topic": "Verhalten",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "661": {
     "word": "eine Strafe vermeiden",
     "meaning": "cezadan kaçınmak",
     "topic": "Verhalten",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "662": {
     "word": "einen Vorteil bekommen",
     "meaning": "avantaj elde etmek",
     "topic": "Verhalten",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "663": {
     "word": "Beziehungen erhalten",
     "meaning": "ilişkileri sürdürmek",
     "topic": "Verhalten",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "664": {
     "word": "Schwächen verheimlichen",
     "meaning": "zayıflıkları gizlemek",
     "topic": "Verhalten",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "665": {
     "word": "Negatives schönreden",
     "meaning": "olumsuzlukları iyi göstermek",
     "topic": "Verhalten",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "666": {
     "word": "die Vorbereitung",
@@ -4436,62 +5514,82 @@
     "meaning": "sınırlı işlem süresi",
     "topic": "Studium",
     "pos": "Nomen",
-    "hint_symbol": "clock"
+    "hint_symbol": "clock",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "668": {
     "word": "die Lösungen senden",
     "meaning": "çözümleri göndermek",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "669": {
     "word": "Diese Aussage steht nicht im Text",
     "meaning": "bu ifade metinde yer almıyor",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "670": {
     "word": "Das ist eine zu starke Verallgemeinerung",
     "meaning": "bu aşırı bir genellemedir",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "671": {
     "word": "Das ist nicht die Hauptaussage des Absatzes",
     "meaning": "bu paragrafın ana fikri değil",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "672": {
     "word": "Im Text steht genau das Gegenteil",
     "meaning": "metinde tam tersi yazıyor",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "673": {
     "word": "Ich habe ... gewählt, weil im Absatz ... steht, dass",
     "meaning": "... seçeneğini seçtim çünkü ... paragrafında ... yazıyor",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "674": {
     "word": "prognostizieren",
     "meaning": "öngörmek",
     "topic": "Studium",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "675": {
     "word": "sich an etwas erinnern",
     "meaning": "bir şeyi hatırlamak",
     "topic": "Studium",
     "pos": "Verb",
-    "valency": "an + Akkusativ"
+    "valency": "an + Akkusativ",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "676": {
     "word": "die Ansicht",
     "meaning": "görüş",
     "pos": "Nomen",
-    "topic": "Studium"
+    "topic": "Studium",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "677": {
     "word": "das Tier",
@@ -4516,7 +5614,9 @@
     "word": "in Wahrheit",
     "meaning": "gerçekte, aslında",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "680": {
     "word": "genießen",
@@ -4533,19 +5633,25 @@
     "word": "somit",
     "meaning": "böylece, dolayısıyla",
     "topic": "Studium",
-    "pos": "Adverb"
+    "pos": "Adverb",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "682": {
     "word": "weniger ... als",
     "meaning": "...den çok ...",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "683": {
     "word": "weder ... noch",
     "meaning": "ne ... ne de",
     "topic": "Studium",
-    "pos": "Konnektor"
+    "pos": "Konnektor",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "684": {
     "word": "ebenso",
@@ -4558,32 +5664,42 @@
     "word": "zudem",
     "meaning": "buna ek olarak",
     "topic": "Studium",
-    "pos": "Adverb"
+    "pos": "Adverb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "686": {
     "word": "gleichzeitig",
     "meaning": "aynı anda",
     "topic": "Studium",
     "pos": "Adverb",
-    "hint_symbol": "clock"
+    "hint_symbol": "clock",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "687": {
     "word": "als Reaktion darauf",
     "meaning": "buna tepki olarak",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "688": {
     "word": "dazu",
     "meaning": "buna, bunun için",
     "topic": "Studium",
-    "pos": "Adverb"
+    "pos": "Adverb",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "689": {
     "word": "etwa indem",
     "meaning": "örneğin ... yaparak",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "690": {
     "word": "indem",
@@ -4596,121 +5712,161 @@
     "word": "ohne ... zu",
     "meaning": "... yapmadan",
     "topic": "Studium",
-    "pos": "Konnektor"
+    "pos": "Konnektor",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "692": {
     "word": "nicht mehr nur",
     "meaning": "artık yalnızca ... değil",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "693": {
     "word": "Gleichzeitig stellt sich die Frage",
     "meaning": "aynı zamanda şu soru ortaya çıkıyor",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "694": {
     "word": "Ein wesentlicher Vorteil",
     "meaning": "önemli bir avantaj",
     "topic": "Studium",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "695": {
     "word": "eine Kehrseite haben",
     "meaning": "olumsuz bir tarafı olmak",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "696": {
     "word": "Dazu gehört",
     "meaning": "buna ... da dahildir",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "697": {
     "word": "die Rückverweisung",
     "meaning": "önceki ifadeye gönderme",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "698": {
     "word": "die Wiederaufnahme",
     "meaning": "yeniden ele alma",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "699": {
     "word": "die Erreichbarkeit",
     "meaning": "ulaşılabilirlik",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "700": {
     "word": "die Kehrseite",
     "meaning": "olumsuz taraf",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "701": {
     "word": "die Benachrichtigung",
     "meaning": "bildirim",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "702": {
     "word": "verschwimmen",
     "meaning": "belirsizleşmek, bulanıklaşmak",
     "topic": "Alltag",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "703": {
     "word": "abschalten",
     "meaning": "kafasını dinlendirmek, kapatmak",
     "topic": "Technik",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "704": {
     "word": "beiseitelegen",
     "meaning": "kenara koymak",
     "topic": "Alltag",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "705": {
     "word": "unverzichtbar",
     "meaning": "vazgeçilmez",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "706": {
     "word": "der Verzicht",
     "meaning": "vazgeçme",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "707": {
     "word": "die Medienkompetenz",
     "meaning": "medya okuryazarlığı",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "708": {
     "word": "die Aufmerksamkeit",
     "meaning": "dikkat",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "709": {
     "word": "sich erweisen als",
     "meaning": "... olduğu ortaya çıkmak",
     "topic": "Alltag",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "710": {
     "word": "permanent",
     "meaning": "sürekli",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "711": {
     "word": "unterbrechen",
@@ -4746,75 +5902,99 @@
     "word": "das Phänomen",
     "meaning": "olgu",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "715": {
     "word": "der Begriff",
     "meaning": "kavram, terim",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "716": {
     "word": "die Lebensweise",
     "meaning": "yaşam biçimi",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "717": {
     "word": "zunehmend",
     "meaning": "giderek",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "718": {
     "word": "das Schlagwort",
     "meaning": "popüler kavram, slogan",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "719": {
     "word": "bewusst",
     "meaning": "bilinçli",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "720": {
     "word": "hilfreich",
     "meaning": "faydalı",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "721": {
     "word": "entscheidend",
     "meaning": "belirleyici",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "722": {
     "word": "vollständig",
     "meaning": "tam, eksiksiz",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "723": {
     "word": "Verzicht auf",
     "meaning": "...den vazgeçme",
     "topic": "Studium",
     "pos": "Nomen",
-    "valency": "auf + Akkusativ"
+    "valency": "auf + Akkusativ",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "724": {
     "word": "Umgang mit",
     "meaning": "... ile başa çıkma, kullanma biçimi",
     "topic": "Studium",
     "pos": "Nomen",
-    "valency": "mit + Dativ"
+    "valency": "mit + Dativ",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "725": {
     "word": "gezielt",
     "meaning": "hedefe yönelik",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "726": {
     "word": "prüfen",
@@ -4833,7 +6013,9 @@
     "meaning": "planına dahil etmek",
     "topic": "Alltag",
     "pos": "Verb · trennbar",
-    "hint_symbol": "clock"
+    "hint_symbol": "clock",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "728": {
     "word": "fördern",
@@ -4851,13 +6033,17 @@
     "word": "Verantwortung übernehmen",
     "meaning": "sorumluluk üstlenmek",
     "topic": "Alltag",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "730": {
     "word": "sorgfältig",
     "meaning": "özenli, dikkatli",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "731": {
     "word": "verständlich",
@@ -4870,59 +6056,77 @@
     "word": "der Unterbegriff",
     "meaning": "alt kavram",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "733": {
     "word": "selektiv lesen",
     "meaning": "seçici okumak",
     "topic": "Studium",
     "pos": "Wendung",
-    "hint_symbol": "book"
+    "hint_symbol": "book",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "734": {
     "word": "eine Hypothese bilden",
     "meaning": "hipotez oluşturmak",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "735": {
     "word": "eine Hypothese überprüfen",
     "meaning": "hipotezi kontrol etmek",
     "topic": "Studium",
     "pos": "Wendung",
-    "hint_symbol": "check"
+    "hint_symbol": "check",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "736": {
     "word": "eine Hypothese bestätigen",
     "meaning": "hipotezi doğrulamak",
     "topic": "Studium",
     "pos": "Wendung",
-    "hint_symbol": "check"
+    "hint_symbol": "check",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "737": {
     "word": "eine Hypothese korrigieren",
     "meaning": "hipotezi düzeltmek",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "738": {
     "word": "die Work-Life-Balance",
     "meaning": "iş-yaşam dengesi",
     "topic": "Alltag",
     "pos": "Nomen",
-    "hint_symbol": "balance"
+    "hint_symbol": "balance",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "739": {
     "word": "die Vernetzung",
     "meaning": "ağ üzerinden bağlantı kurma",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "740": {
     "word": "der Verbrauch",
     "meaning": "tüketim",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "741": {
     "word": "der Einbruch",
@@ -4937,97 +6141,129 @@
     "word": "der Brand",
     "meaning": "yangın",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "743": {
     "word": "missbrauchen",
     "meaning": "kötüye kullanmak",
     "topic": "Alltag",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "744": {
     "word": "die Anschaffungskosten",
     "meaning": "edinme maliyetleri",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "745": {
     "word": "die Bequemlichkeit",
     "meaning": "rahatlık, konfor",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "746": {
     "word": "bedenken",
     "meaning": "göz önünde bulundurmak",
     "topic": "Alltag",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "747": {
     "word": "die Datensicherheit",
     "meaning": "veri güvenliği",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "748": {
     "word": "mit sich bringen",
     "meaning": "beraberinde getirmek",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "749": {
     "word": "hinzu kommt",
     "meaning": "buna ek olarak",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "750": {
     "word": "für sinnvoll halten",
     "meaning": "mantıklı bulmak",
     "topic": "Studium",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "751": {
     "word": "Was ist das eigentlich",
     "meaning": "aslında bu nedir",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "752": {
     "word": "Damit ist ... gemeint",
     "meaning": "bununla ... kastediliyor",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "753": {
     "word": "Ein weiterer Vorteil ist, dass",
     "meaning": "bir diğer avantaj ... olmasıdır",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "754": {
     "word": "Hinzu kommt der Aspekt",
     "meaning": "buna ... yönü de ekleniyor",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "755": {
     "word": "Allerdings bringt ... auch Nachteile mit sich",
     "meaning": "ancak ... dezavantajları da beraberinde getiriyor",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "756": {
     "word": "Man sollte bedenken, dass",
     "meaning": "... olduğu göz önünde bulundurulmalı",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "757": {
     "word": "die Vorteile überwiegen",
     "meaning": "avantajlar ağır basmak",
     "topic": "Studium",
-    "pos": "Redemittel"
+    "pos": "Redemittel",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "758": {
     "word": "das Eis",
@@ -5040,19 +6276,25 @@
     "word": "die Eiswaffel",
     "meaning": "dondurma külahı",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "760": {
     "word": "hinfallen",
     "meaning": "düşmek",
     "topic": "Alltag",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "761": {
     "word": "verschütten",
     "meaning": "dökmek",
     "topic": "Alltag",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "762": {
     "word": "teilen",
@@ -5103,25 +6345,33 @@
     "word": "auf den Boden fallen",
     "meaning": "yere düşmek",
     "topic": "Alltag",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "768": {
     "word": "die Schnecke",
     "meaning": "salyangoz",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "769": {
     "word": "das Schneckenhaus",
     "meaning": "salyangoz kabuğu",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "770": {
     "word": "kriechen",
     "meaning": "sürünmek",
     "topic": "Alltag",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "771": {
     "word": "sammeln",
@@ -5138,7 +6388,9 @@
     "word": "bemalen",
     "meaning": "üzerini boyamak",
     "topic": "Alltag",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "773": {
     "word": "sich wundern",
@@ -5155,86 +6407,114 @@
     "word": "die Einladung annehmen",
     "meaning": "daveti kabul etmek",
     "topic": "Alltag",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "775": {
     "word": "die Einladung ausschlagen",
     "meaning": "daveti reddetmek",
     "topic": "Alltag",
     "pos": "Wendung",
-    "hint_symbol": "fork"
+    "hint_symbol": "fork",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "776": {
     "word": "sich auf den Weg machen",
     "meaning": "yola çıkmak",
     "topic": "Alltag",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "777": {
     "word": "abgelegen",
     "meaning": "uzak, ıssız",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "778": {
     "word": "der Gastgeber",
     "meaning": "ev sahibi, ağırlayan kişi",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "779": {
     "word": "die Gastgeberin",
     "meaning": "kadın ev sahibi",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "780": {
     "word": "das Anwesen",
     "meaning": "büyük mülk, malikâne",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "781": {
     "word": "einen Auftrag übernehmen",
     "meaning": "görevi üstlenmek",
     "topic": "Alltag",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "782": {
     "word": "exzentrisch",
     "meaning": "alışılmadık, sıra dışı",
     "topic": "Verhalten",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "783": {
     "word": "zuvorkommend",
     "meaning": "nazik, yardımsever",
     "topic": "Verhalten",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "784": {
     "word": "reserviert",
     "meaning": "mesafeli, çekingen",
     "topic": "Verhalten",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "785": {
     "word": "misstrauisch",
     "meaning": "şüpheci, güvensiz",
     "topic": "Verhalten",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "786": {
     "word": "einen Eindruck hinterlassen",
     "meaning": "izlenim bırakmak",
     "topic": "Verhalten",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "787": {
     "word": "im Rampenlicht stehen",
     "meaning": "ilgi odağı olmak",
     "topic": "Verhalten",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "788": {
     "word": "der Täter",
@@ -5248,61 +6528,81 @@
     "word": "als Täter ausschließen",
     "meaning": "fail olma ihtimalini elemek",
     "topic": "Kriminalität",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "790": {
     "word": "den Ruf ruinieren",
     "meaning": "itibarını mahvetmek",
     "topic": "Kriminalität",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "791": {
     "word": "einen Auftrag erteilen",
     "meaning": "görev vermek",
     "topic": "Kriminalität",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "792": {
     "word": "die Spezialausrüstung",
     "meaning": "özel donanım",
     "pos": "Nomen",
-    "topic": "Kriminalität"
+    "topic": "Kriminalität",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "793": {
     "word": "die Zugangskarte",
     "meaning": "giriş kartı",
     "pos": "Nomen",
-    "topic": "Kriminalität"
+    "topic": "Kriminalität",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "794": {
     "word": "einen konkreten Verdacht haben",
     "meaning": "somut bir şüpheye sahip olmak",
     "topic": "Kriminalität",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "795": {
     "word": "dahinterstecken",
     "meaning": "arkasında olmak",
     "topic": "Kriminalität",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "796": {
     "word": "die Sicherheitsvorkehrung",
     "meaning": "güvenlik önlemi",
     "pos": "Nomen",
-    "topic": "Kriminalität"
+    "topic": "Kriminalität",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "797": {
     "word": "der Ermittlungsschritt",
     "meaning": "soruşturma adımı",
     "pos": "Nomen",
-    "topic": "Kriminalität"
+    "topic": "Kriminalität",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "798": {
     "word": "Spuren sichern",
     "meaning": "izleri güvence altına almak",
     "topic": "Kriminalität",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "799": {
     "word": "die Absicht",
@@ -5316,49 +6616,65 @@
     "word": "die Argumentation",
     "meaning": "argümantasyon, gerekçelendirme",
     "pos": "Nomen",
-    "topic": "Kriminalität"
+    "topic": "Kriminalität",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "801": {
     "word": "der Veranstaltungsort",
     "meaning": "etkinlik mekânı",
     "pos": "Nomen",
-    "topic": "Kriminalität"
+    "topic": "Kriminalität",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "802": {
     "word": "das Hörspiel",
     "meaning": "sesli oyun, radyo tiyatrosu",
     "pos": "Nomen",
-    "topic": "Kriminalität"
+    "topic": "Kriminalität",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "803": {
     "word": "die Inhaltsangabe",
     "meaning": "içerik özeti",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "804": {
     "word": "die Zeitersparnis",
     "meaning": "zaman tasarrufu",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "805": {
     "word": "der Datenschutz",
     "meaning": "verilerin korunması",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "806": {
     "word": "Ortsunabhängigkeit",
     "meaning": "mekândan bağımsızlık",
     "topic": "Alltag",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "807": {
     "word": "et cetera",
     "meaning": "vesaire, ve benzerleri",
     "topic": "Alltag",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "808": {
     "word": "die Nummer",
@@ -5380,25 +6696,33 @@
     "meaning": "birine bir şeyi sesli okumak",
     "topic": "Alltag",
     "pos": "Verb · trennbar",
-    "hint_symbol": "book"
+    "hint_symbol": "book",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "811": {
     "word": "auf dem Schoß sitzen",
     "meaning": "kucakta oturmak",
     "topic": "Alltag",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "812": {
     "word": "im Schneidersitz sitzen",
     "meaning": "bağdaş kurarak oturmak",
     "topic": "Alltag",
-    "pos": "Wendung"
+    "pos": "Wendung",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "813": {
     "word": "der Dutt",
     "meaning": "saç topuzu",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "814": {
     "word": "der Sessel",
@@ -5412,286 +6736,380 @@
     "word": "der Kapuzenpullover",
     "meaning": "kapüşonlu kazak",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "816": {
     "word": "gestreift",
     "meaning": "çizgili",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "817": {
     "word": "der Hausschuh",
     "meaning": "ev terliği",
     "pos": "Nomen",
-    "topic": "Alltag"
+    "topic": "Alltag",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "818": {
     "word": "in einem Sessel sitzen",
     "meaning": "bir koltukta oturmak",
     "topic": "Alltag",
     "pos": "Wendung",
-    "hint_symbol": "home"
+    "hint_symbol": "home",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "819": {
     "word": "sich in einen Sessel setzen",
     "meaning": "bir koltuğa oturmak",
     "topic": "Alltag",
     "pos": "Wendung",
-    "hint_symbol": "home"
+    "hint_symbol": "home",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "820": {
     "word": "kinnlang",
     "meaning": "çene hizasında, çeneye kadar uzanan",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "821": {
     "word": "gerade geschnitten",
     "meaning": "düz bir hat halinde kesilmiş",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "822": {
     "word": "stumpf geschnitten",
     "meaning": "küt kesilmiş, uçları düz kesilmiş (saç)",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "823": {
     "word": "sich zuwenden",
     "meaning_sha": "7bd74532b9c2005b121ef63202557c7803c3df5b6004f3db31d87c0b25b3e387",
     "topic": "Alltag",
     "pos": "Verb · trennbar",
-    "valency": "Dativ"
+    "valency": "Dativ",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "824": {
     "word": "die Laune",
     "meaning_sha": "824838f009972337a9393486df53ce9ca0af62b59f1c7ce9f382051e4edb1abb",
     "topic": "Alltag",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "825": {
     "word": "das Wohlbefinden",
     "meaning_sha": "8b116d6af4b656fc89d34105c9ecbbc152db073fde1e3858ecd0f8c7d8f6ebc7",
     "topic": "Gesundheit",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "826": {
     "word": "natürliche Inhaltsstoffe",
     "meaning_sha": "0c58c657f5364319fb339681507a0e45fbe89fbb6b3b0965ab912c8bb1451507",
     "topic": "Gesundheit",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "827": {
     "word": "versorgen",
     "meaning_sha": "4fbf712fc4c10850a36573ea6cfe1a8baead17470b9d2d67e984f640db302a58",
     "topic": "Gesundheit",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "828": {
     "word": "umsetzen",
     "meaning_sha": "314bcf77dc89fb7720b02a56c2cdf98e3421594a481c9ca3501bf21a3accd5d2",
     "topic": "Technik",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "829": {
     "word": "der Kommilitone",
     "meaning_sha": "9d99ec040ed7068ca9aa5daf81dbab27b739ad2aeda5bfa78a244d089d67e68d",
     "topic": "Studium",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "830": {
     "word": "die Mehrheit",
     "meaning_sha": "b7adc5c0383f1add125de78f62a7ec2c060195c8bec5632651a801adf9bad48d",
     "topic": "Studium",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "831": {
     "word": "die Diskrepanz",
     "meaning_sha": "757aee57debedfdbeb7eebbf1ec541186d472930a8019d03496cf4b76954037d",
     "topic": "Studium",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "832": {
     "word": "die Konsequenz",
     "meaning_sha": "845c47233d572c9277771ea203328b1c8ca0eeaf30405de3396d35a26f8b18a4",
     "topic": "Studium",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "833": {
     "word": "sich etwas ausdenken",
     "meaning_sha": "2cd9fbb9728e1e62e03cb33fdeb8a030925d3fe68fe293e121d142dc79c5ef1f",
     "topic": "Studium",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "834": {
     "word": "der Widerspruch",
     "meaning_sha": "83c898fe1fb2c553567b1d3b03b220ed272d9edb11c9c20e4a3ba05e36fef3c6",
     "topic": "Studium",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "835": {
     "word": "die Wiedergabe",
     "meaning_sha": "b60cd3e91c0d103fbcdd63601923b27fae7a4cb943e168da4368421af2d7deca",
     "topic": "Studium",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "836": {
     "word": "das Schmuddelwetter",
     "meaning_sha": "56f16ca7f6511f34cb9a6dcf658db88f62fd2453e44824ee309a89f391619aa1",
     "topic": "Umwelt",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "837": {
     "word": "der Schnee",
     "meaning_sha": "c59603c28d9f112304bdd8a3e2721dcaf9ec206506b9bf4357d804e7e596c71a",
     "topic": "Umwelt",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "A1",
+    "cefr_source": "estimated"
   },
   "838": {
     "word": "schneien",
     "meaning_sha": "33287e2cd9efe2702990185013e2848afbf359839d939a5e03428c2c72336f6b",
     "topic": "Umwelt",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "A1",
+    "cefr_source": "estimated"
   },
   "839": {
     "word": "verschneit",
     "meaning_sha": "5b3862dad40fa080857c183db175937a31ecc1665f42944cdf81b0a42a2a2ad5",
     "topic": "Umwelt",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "840": {
     "word": "einschneien",
     "meaning_sha": "5d58b825ba2419bc285ff67381355b12b753b2d196eee03dcf71607689c0e68f",
     "topic": "Umwelt",
-    "pos": "Verb · trennbar"
+    "pos": "Verb · trennbar",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "841": {
     "word": "regnerisch",
     "meaning_sha": "bb93b55b3fa13cdd7c1e3a84876900c79336a41f17b092139d5c435aee2ad313",
     "topic": "Umwelt",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "842": {
     "word": "der Nebel",
     "meaning_sha": "354176899aadcde0b35d98cbaa9884099ff8ad50fd9ee8aa21922fcca673b051",
     "topic": "Umwelt",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "843": {
     "word": "die Luftqualität",
     "meaning_sha": "cf14cda4f304e3e4d54247bebda9d7172a088a54f8a2a7e8e6f06a79ec2aca58",
     "topic": "Umwelt",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "844": {
     "word": "etwas umgehen",
     "meaning_sha": "b5df51b2eefdbd3a0cf3b90c10e97dd09d2dc492b34956338134695e3552a406",
     "topic": "Alltag",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "845": {
     "word": "der Anspruch",
     "meaning_sha": "5c15ffeca8055353f927bc640b7737e2ba40350a22404c294274440518afb58e",
     "topic": "Alltag",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "846": {
     "word": "strolchen",
     "meaning_sha": "70f6539ab437bca30d0d6dc9cdd4630307814e0cd840b906ff2eeea056f9dfa1",
     "topic": "Alltag",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "847": {
     "word": "sich sputen",
     "meaning_sha": "d5ed58c5ea82eb65acd28fd8aec0346c5b8ef3ff11ce163e931eb79e1c30c618",
     "topic": "Alltag",
     "pos": "Verb",
-    "hint_symbol": "clock"
+    "hint_symbol": "clock",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "848": {
     "word": "die Jagd",
     "meaning_sha": "585ec76e8ae7b3c71339f99abd6da078f176c098698c28b36b515a2729720188",
     "topic": "Umwelt",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "849": {
     "word": "ruhen",
     "meaning_sha": "4045985a2094c5287b74a939263c0bc8229a71805924639fa93168287a6db96d",
     "topic": "Gesundheit",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "850": {
     "word": "hinab",
     "meaning_sha": "697c78a48abf9963fe781c934ec09c9ed4c81466e51ef2be31980924e666c6e0",
     "topic": "Alltag",
-    "pos": "Adverb"
+    "pos": "Adverb",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "851": {
     "word": "fressen",
     "meaning_sha": "9280fb02acc7c9e4f92c440acc587064f3d320ac9149607d8f69ed4e32ca43b7",
     "topic": "Umwelt",
-    "pos": "Verb"
+    "pos": "Verb",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "852": {
     "word": "anscheinend",
     "meaning_sha": "0e389af7ee85d6e47a744f6867a5ef415d9f3b0be8024866b3ffabf1271e2565",
     "topic": "Alltag",
-    "pos": "Adverb"
+    "pos": "Adverb",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "853": {
     "word": "öffentlich",
     "meaning_sha": "26ef44a4e3de7c5e924902bd21580aa048e1e4a43d768245210b68cf9dc10d84",
     "topic": "Alltag",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "854": {
     "word": "nun",
     "meaning_sha": "214f9dc6da26cce6c497e410add492212a0320fdc50d40eef4565a7d44e2047a",
     "topic": "Alltag",
-    "pos": "Adverb"
+    "pos": "Adverb",
+    "cefr_level": "A2",
+    "cefr_source": "estimated"
   },
   "855": {
     "word": "der Absatz",
     "meaning_sha": "c822f03f6fb5084a1c091efa97e1955d11b7f2ce4a8042947d1ec374df654ef5",
     "topic": "Studium",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "856": {
     "word": "der Schwerpunkt",
     "meaning_sha": "40f17132669d2169c75c5287a910e0291bfa5a8b36edcdd84c9a1466362ea2e4",
     "topic": "Studium",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "B1",
+    "cefr_source": "estimated"
   },
   "857": {
     "word": "reversibel",
     "meaning_sha": "66dfac5be91b847bed81d5abab680a6dca2c51569e2729c8e4fd5ca97d63b9ba",
     "topic": "Technik",
-    "pos": "Adjektiv"
+    "pos": "Adjektiv",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "858": {
     "word": "Wetteraufzeichnung",
     "meaning_sha": "28e860b4878710a94084ab47615501aacf468af9e0c1ed50bb1fb073a36a7814",
     "topic": "Umwelt",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "859": {
     "word": "Treibhauseffekt",
     "meaning_sha": "7207c06317ee26fae767b239b6639d11f107825d0083aacb02337b56340e2982",
     "topic": "Umwelt",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "860": {
     "word": "Massentierhaltung",
     "meaning_sha": "b0181019a971f4d05215c477f59d9a8db87cff2ae5077854c0c6ee14cdbd2b3e",
     "topic": "Umwelt",
-    "pos": "Nomen"
+    "pos": "Nomen",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   },
   "861": {
     "word": "reine Folge / Konsequenz",
     "topic": "Grammatik",
     "pos": "Nominalphrase",
-    "meaning_sha": "56d21316bf7ee256bfd8511290276bc468fe3cd7a14e0c7ba1a66ae9073730e6"
+    "meaning_sha": "56d21316bf7ee256bfd8511290276bc468fe3cd7a14e0c7ba1a66ae9073730e6",
+    "cefr_level": "C1",
+    "cefr_source": "estimated"
   }
 }
