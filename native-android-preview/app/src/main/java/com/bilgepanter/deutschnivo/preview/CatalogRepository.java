@@ -73,6 +73,15 @@ final class CatalogRepository {
         }
         throw new IOException("Incomplete catalog");
     }
+    static boolean meaningMatches(JSONObject fact,String meaning){
+        if(fact.has("meaning"))return meaning.equals(fact.optString("meaning"));
+        try{
+            byte[] digest=java.security.MessageDigest.getInstance("SHA-256").digest(meaning.getBytes(StandardCharsets.UTF_8));
+            StringBuilder hex=new StringBuilder(64);
+            for(byte b:digest)hex.append(Character.forDigit((b&255)>>>4,16)).append(Character.forDigit(b&15,16));
+            return hex.toString().equals(fact.optString("meaning_sha"));
+        }catch(java.security.NoSuchAlgorithmException ignored){return false;}
+    }
     private ArrayList<JSONObject> parse(JSONArray raw) throws JSONException,IOException {
         ArrayList<JSONObject> result=new ArrayList<>();HashSet<Integer> ids=new HashSet<>();
         JSONObject facts = new JSONObject();
@@ -95,7 +104,7 @@ final class CatalogRepository {
             }
             JSONObject fact=facts.optJSONObject(Integer.toString(id));
             if(fact!=null && clean.getString("word").equals(fact.optString("word"))
-                    && clean.getString("meaning").equals(fact.optString("meaning"))){
+                    && meaningMatches(fact,clean.getString("meaning"))){
                 for(String key:new String[]{"cefr_level","topic","pos","plural","present","preterite","perfect","valency","hint_symbol"})
                     if(fact.has(key))clean.put(key,fact.getString(key));
             }

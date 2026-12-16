@@ -29,3 +29,17 @@ assert 'persistPersonal' in main
 print(f'UI dictionaries: {len(languages)} languages × {len(keys)} primary controls')
 print(f'Explicitly covered: {len(keys)}/{len(calls)} unique new UI labels')
 print('Static guard passed; this is not device or language-quality acceptance.')
+
+facts=json.loads((root/'app/src/main/assets/word-facts.json').read_text())
+bundled={str(c['id']):c for f in (root/'catalog').glob('vocabulary-*.json') for c in json.loads(f.read_text())}
+assert set(bundled)<=set(facts)
+for identifier,row in facts.items():
+    assert row['topic'] and row['pos'] and row['word']
+    if identifier in bundled:
+        assert all(row[k]==bundled[identifier][k] for k in ('word','meaning'))
+    else:
+        assert re.fullmatch('[a-f0-9]{64}',row['meaning_sha'])
+    assert row.get('hint_symbol','') in ('','clock','book','sprout','link','mountain','balance','fork','shield','home','check')
+    if 'cefr_level' in row:
+        assert row['cefr_level'] in ('A1','A2','B1','B2','C1','C2')
+print('Metadata rows',len(facts),'exam-list matches',sum('cefr_level' in row for row in facts.values()))

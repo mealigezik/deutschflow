@@ -10,21 +10,24 @@ bir cihazda uygulama verilerini temizlemek, eşitlenmemiş kayıtları da silebi
 
 Eşitlemeyi onayladığınızda kişisel kelimeler, yazdığınız cümleler, koleksiyonlar,
 favoriler, değerlendirmeler, test sonuçları ve çalışma geçmişi hesabınıza bağlı
-olarak Supabase'e HTTPS ile aktarılır. Sunucu ve cihaz kayıtları aynı anda değişirse
-işlem durur. Çıkış yapmak hesap silme talebi oluşturmaz.
+olarak Supabase'e HTTPS ile aktarılır. İlk eşitlemede web hesabınızdaki tekrar geçmişi
+okunabilir. Mevcut yerel değerlendirmeler korunur. Birbirinden bağımsız değişiklikler
+birleştirilir. Aynı alan üzerinde çakışma olursa aktarım durur. Çıkış yapmak hesap silme talebi oluşturmaz.
 
-Yapay zekâ önerileri isteğe bağlıdır. Hizmet etkinleştirildiğinde öneri almak için
-onay verdiğiniz sözcük ve hedef dil işlenir. Kişisel bilgi girmeyin. Öneriler hatalı
-olabilir ve kendiliğinden kaydedilmez. Günlük kota için hesap kimliğine bağlı son
-kullanım tarihi ve sayaç tutulur. Almanca seslendirme cihazdaki çevrimdışı sesi kullanır.
+Yapay zekâ önerileri isteğe bağlıdır. Desteklenen cihazlarda yüklü Gemini Nano modeli
+Almanca sözcüğü ve hedef dili cihazda işler. Öneriler yanlış olabilir. Kaydetmeden önce
+gözden geçirin. Uygulama öneri almak için sözcüğü bir dış model sunucusuna göndermez.
+Kaydedilen kişisel kelimeler, eşitlemeyi onayladığınızda hesabınıza aktarılır.
+Google ML Kit çalışma durumu ve tanılama bilgilerini işleyebilir. Almanca seslendirme
+cihazdaki çevrimdışı sesi kullanır.
 
 [Hesap silme talebi](https://deutschnivo.bilgepanter.com/kelime/delete-account.html)
 ve [iletişim](mailto:bilgepanter@gmail.com).
 
 ## Yayın öncesi iç kontrol
 
-- Gerçek hizmet sağlayıcısı, alt işleyenler, saklama süreleri ve bölge netleşmeden
-  öneri hizmetini etkinleştirmeyin. Geliştirme metnini doğrudan yayımlamayın.
+- Google ML Kit tanılama ve cihaz tanımlayıcılarını son paketle karşılaştırın.
+  https://developers.google.com/ml-kit/android-data-disclosure Geliştirme metnini doğrudan yayımlamayın.
 - Play formunu tüm dağıtılan sürümlere göre denetleyin. Hesap bilgileri, kullanıcı
   kimlikleri, kullanıcı içerikleri, uygulama etkinliği, varsa ses kayıtları ve
   üçüncü tarafa aktarım amaçlarını ayrı ayrı doğrulayın.

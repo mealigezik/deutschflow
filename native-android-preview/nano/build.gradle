@@ -2,6 +2,7 @@ plugins { id 'com.android.dynamic-feature' }
 android {
     namespace 'com.bilgepanter.deutschnivo.nano'
     compileSdk 36
+    androidResources { additionalParameters += ['--allow-reserved-package-id'] }
     defaultConfig { minSdk 26 }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     buildTypes {
