@@ -55,3 +55,7 @@ dependencies {
     implementation 'androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.2'
     implementation 'androidx.lifecycle:lifecycle-livedata:2.6.2'
 }
+dependencies {
+    implementation platform('org.jetbrains.kotlin:kotlin-bom:2.2.21')
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.2.21'
+}
