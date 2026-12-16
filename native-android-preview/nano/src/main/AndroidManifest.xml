@@ -9,5 +9,8 @@
         </dist:delivery>
         <dist:fusing dist:include="false"/>
     </dist:module>
-    <application><provider android:name="com.google.mlkit.common.internal.MlKitInitProvider" tools:node="remove" /></application>
+    <application><provider android:name="com.google.mlkit.common.internal.MlKitInitProvider" tools:node="remove" tools:ignore="MissingClass" />
+        <provider android:name="androidx.startup.InitializationProvider" android:authorities="${applicationId}.androidx-startup" android:exported="false" tools:node="merge" tools:ignore="MissingClass">
+            <meta-data android:name="androidx.emoji2.text.EmojiCompatInitializer" tools:node="remove" />
+        </provider></application>
 </manifest>
