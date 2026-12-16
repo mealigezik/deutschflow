@@ -59,3 +59,9 @@ dependencies {
     implementation platform('org.jetbrains.kotlin:kotlin-bom:2.2.21')
     implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.2.21'
 }
+
+// Shared implementation belongs to base, including devices without nano.
+dependencies {
+    implementation 'com.google.guava:guava:33.4.8-android'
+    implementation 'com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava'
+}
