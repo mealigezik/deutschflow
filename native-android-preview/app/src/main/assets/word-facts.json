@@ -5687,5 +5687,11 @@
     "meaning_sha": "b0181019a971f4d05215c477f59d9a8db87cff2ae5077854c0c6ee14cdbd2b3e",
     "topic": "Umwelt",
     "pos": "Nomen"
+  },
+  "861": {
+    "word": "reine Folge / Konsequenz",
+    "meaning": "yalnızca sonuç; doğrudan sonuç",
+    "topic": "Grammatik",
+    "pos": "Nominalphrase"
   }
 }
