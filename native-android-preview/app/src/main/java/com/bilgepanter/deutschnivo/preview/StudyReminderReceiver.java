@@ -12,7 +12,7 @@ import java.util.*;
 public final class StudyReminderReceiver extends BroadcastReceiver {
     static final String ENABLED="reminder_enabled_v1",HOUR="reminder_hour_v1",MINUTE="reminder_minute_v1";
     private static final String ACTION="com.bilgepanter.deutschnivo.STUDY_REMINDER",CHANNEL="study_reminders";
-    static SharedPreferences prefs(Context context){return context.getSharedPreferences(CloudAccount.file(CloudAccount.current),Context.MODE_PRIVATE);}
+    static SharedPreferences prefs(Context context){CloudAccount.restore(context);return context.getSharedPreferences(CloudAccount.file(CloudAccount.current),Context.MODE_PRIVATE);}
     static PendingIntent alarmIntent(Context context){return PendingIntent.getBroadcast(context,2401,new Intent(context,StudyReminderReceiver.class).setAction(ACTION),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);}
     static boolean permitted(Context context){
         NotificationManager manager=(NotificationManager)context.getSystemService(Context.NOTIFICATION_SERVICE);

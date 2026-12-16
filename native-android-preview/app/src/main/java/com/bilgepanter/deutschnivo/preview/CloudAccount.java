@@ -16,7 +16,7 @@ final class CloudAccount {
     static final String CALLBACK="https://deutschnivo.bilgepanter.com/android/oauth/callback";
     static volatile NativeCloudClient.Session current;
     static boolean restored;
-    static synchronized void restore(Activity a){if(!restored){restored=true;current=SessionVault.load(a);}}
+    static synchronized void restore(android.content.Context a){if(!restored){restored=true;current=SessionVault.load(a);}}
     static String verifier;
     static long expires;
     static String encode(byte[] bytes){

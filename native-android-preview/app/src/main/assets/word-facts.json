@@ -30,7 +30,9 @@
     "pos": "Nomen",
     "topic": "Alltag",
     "cefr_level": "B2",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Auswirkungen",
+    "hint_symbol": "link"
   },
   "5": {
     "word": "bearbeiten",
@@ -60,7 +62,10 @@
     "topic": "Studium",
     "pos": "Verb",
     "cefr_level": "B1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "present": "bezeichnet",
+    "preterite": "bezeichnete",
+    "perfect": "hat bezeichnet"
   },
   "8": {
     "word": "fertigstellen",
@@ -68,7 +73,10 @@
     "topic": "Technik",
     "pos": "Verb · trennbar",
     "cefr_level": "B1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "present": "stellt fertig",
+    "preterite": "stellte fertig",
+    "perfect": "hat fertiggestellt"
   },
   "9": {
     "word": "die Maßnahme",
@@ -76,7 +84,9 @@
     "pos": "Nomen",
     "topic": "Alltag",
     "cefr_level": "B2",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Maßnahmen",
+    "hint_symbol": "shield"
   },
   "10": {
     "word": "gegensätzlich",
@@ -93,7 +103,8 @@
     "topic": "Studium",
     "hint_symbol": "book",
     "cefr_level": "B2",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Subjekte"
   },
   "12": {
     "word": "das Ufer",
@@ -158,7 +169,8 @@
     "topic": "Studium",
     "hint_symbol": "book",
     "cefr_level": "B2",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Objekte"
   },
   "20": {
     "word": "das Interesse",
@@ -208,7 +220,10 @@
     "pos": "Verb",
     "hint_symbol": "sprout",
     "cefr_level": "B2",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "present": "begrünt",
+    "preterite": "begrünte",
+    "perfect": "hat begrünt"
   },
   "26": {
     "word": "die Übersicht",
@@ -216,7 +231,9 @@
     "pos": "Nomen",
     "topic": "Studium",
     "cefr_level": "B1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Übersichten",
+    "hint_symbol": "book"
   },
   "27": {
     "word": "der Innenhof",
@@ -225,7 +242,8 @@
     "topic": "Alltag",
     "hint_symbol": "home",
     "cefr_level": "B1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Innenhöfe"
   },
   "28": {
     "word": "trist",
@@ -241,7 +259,10 @@
     "topic": "Alltag",
     "pos": "Verb",
     "cefr_level": "B2",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "present": "entführt",
+    "preterite": "entführte",
+    "perfect": "hat entführt"
   },
   "30": {
     "word": "die Überlebensstrategie",
@@ -250,7 +271,8 @@
     "topic": "Alltag",
     "hint_symbol": "shield",
     "cefr_level": "C1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Überlebensstrategien"
   },
   "31": {
     "word": "heutzutage",
@@ -278,7 +300,9 @@
     "pos": "Nomen",
     "topic": "Technik",
     "cefr_level": "C1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Schadstoffe",
+    "hint_symbol": "shield"
   },
   "34": {
     "word": "intensiv (intensiver)",
@@ -316,7 +340,9 @@
     "pos": "Nomen",
     "topic": "Alltag",
     "cefr_level": "B2",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Einschränkungen",
+    "hint_symbol": "shield"
   },
   "38": {
     "word": "der Verlust",
@@ -352,7 +378,8 @@
     "pos": "Nomen",
     "topic": "Alltag",
     "cefr_level": "B1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Kindergartenkinder"
   },
   "42": {
     "word": "anstelle",
@@ -377,7 +404,8 @@
     "pos": "Nomen",
     "topic": "Umwelt",
     "cefr_level": "B2",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Meeresböden"
   },
   "45": {
     "word": "die Geschmackssache",
@@ -385,7 +413,8 @@
     "pos": "Nomen",
     "topic": "Alltag",
     "cefr_level": "B1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Geschmackssachen"
   },
   "46": {
     "word": "manipulieren",
@@ -393,7 +422,10 @@
     "topic": "Verhalten",
     "pos": "Verb",
     "cefr_level": "C1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "present": "manipuliert",
+    "preterite": "manipulierte",
+    "perfect": "hat manipuliert"
   },
   "47": {
     "word": "Man lernt aus den Fehlern",
@@ -456,7 +488,8 @@
     "topic": "Studium",
     "hint_symbol": "book",
     "cefr_level": "B2",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Aufnahmebestätigungen"
   },
   "55": {
     "word": "sowieso",
@@ -490,7 +523,8 @@
     "pos": "Nomen",
     "topic": "Technik",
     "cefr_level": "C1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Anlagerungen"
   },
   "59": {
     "word": "das Sprechtraining",
@@ -498,7 +532,8 @@
     "pos": "Nomen",
     "topic": "Studium",
     "cefr_level": "B2",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Sprechtrainings"
   },
   "60": {
     "word": "das Abzeichen",
@@ -506,7 +541,8 @@
     "pos": "Nomen",
     "topic": "Alltag",
     "cefr_level": "B1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Abzeichen"
   },
   "61": {
     "word": "eher",
@@ -521,7 +557,10 @@
     "topic": "Verhalten",
     "pos": "Verb",
     "cefr_level": "B1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "present": "schummelt",
+    "preterite": "schummelte",
+    "perfect": "hat geschummelt"
   },
   "63": {
     "word": "übernehmen",
@@ -557,7 +596,8 @@
     "pos": "Nomen",
     "topic": "Alltag",
     "cefr_level": "C1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Kommunikationsfähigkeiten"
   },
   "67": {
     "word": "stattdessen",
@@ -590,7 +630,9 @@
     "pos": "Nomen",
     "topic": "Studium",
     "cefr_level": "B1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Teilnahmebescheinigungen",
+    "hint_symbol": "check"
   },
   "71": {
     "word": "verbergen",
@@ -598,7 +640,10 @@
     "topic": "Verhalten",
     "pos": "Verb",
     "cefr_level": "B2",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "present": "verbirgt",
+    "preterite": "verbarg",
+    "perfect": "hat verborgen"
   },
   "72": {
     "word": "das Redemittel",
@@ -607,7 +652,8 @@
     "topic": "Studium",
     "hint_symbol": "book",
     "cefr_level": "B1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Redemittel"
   },
   "73": {
     "word": "das Doping",
@@ -623,7 +669,9 @@
     "pos": "Nomen",
     "topic": "Umwelt",
     "cefr_level": "B2",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Nahrungsketten",
+    "hint_symbol": "link"
   },
   "75": {
     "word": "das soziale Netzwerk",
@@ -632,7 +680,8 @@
     "pos": "Nomen",
     "hint_symbol": "link",
     "cefr_level": "B1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die sozialen Netzwerke"
   },
   "76": {
     "word": "das Grundwissen",
@@ -657,7 +706,11 @@
     "topic": "Verhalten",
     "pos": "Verb",
     "cefr_level": "B2",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "present": "fälscht",
+    "preterite": "fälschte",
+    "perfect": "hat gefälscht",
+    "hint_symbol": "shield"
   },
   "79": {
     "word": "das Statussymbol",
@@ -665,7 +718,8 @@
     "pos": "Nomen",
     "topic": "Alltag",
     "cefr_level": "B1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Statussymbole"
   },
   "80": {
     "word": "das Faktenwissen",
@@ -717,7 +771,8 @@
     "pos": "Nomen",
     "topic": "Umwelt",
     "cefr_level": "C1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Miesmuscheln"
   },
   "86": {
     "word": "die Ablagerung",
@@ -725,7 +780,8 @@
     "pos": "Nomen",
     "topic": "Umwelt",
     "cefr_level": "C1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Ablagerungen"
   },
   "87": {
     "word": "der Eintrag",
@@ -733,7 +789,8 @@
     "pos": "Nomen",
     "topic": "Alltag",
     "cefr_level": "B1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Einträge"
   },
   "88": {
     "word": "kontrovers",
@@ -749,7 +806,9 @@
     "pos": "Nomen",
     "topic": "Alltag",
     "cefr_level": "B2",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Klagen",
+    "hint_symbol": "balance"
   },
   "90": {
     "word": "reduzieren",
@@ -785,7 +844,10 @@
     "topic": "Verhalten",
     "pos": "Verb",
     "cefr_level": "C1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "present": "flunkert",
+    "preterite": "flunkerte",
+    "perfect": "hat geflunkert"
   },
   "94": {
     "word": "aktiv",
@@ -836,7 +898,8 @@
     "pos": "Nomen",
     "topic": "Alltag",
     "cefr_level": "C1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Laufställe"
   },
   "100": {
     "word": "prosozial",
@@ -852,7 +915,9 @@
     "pos": "Nomen",
     "topic": "Alltag",
     "cefr_level": "B2",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Rückgänge",
+    "hint_symbol": "sprout"
   },
   "102": {
     "word": "Spaß machen",
@@ -932,7 +997,8 @@
     "pos": "Nomen",
     "topic": "Technik",
     "cefr_level": "C1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Plastikpellets"
   },
   "112": {
     "word": "der Vorteil",
@@ -957,7 +1023,8 @@
     "topic": "Alltag",
     "pos": "Nomen",
     "cefr_level": "B1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die faulen Ausreden"
   },
   "115": {
     "word": "die Ladung",
@@ -965,7 +1032,8 @@
     "pos": "Nomen",
     "topic": "Alltag",
     "cefr_level": "B1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Ladungen"
   },
   "116": {
     "word": "nützlich",
@@ -988,7 +1056,10 @@
     "topic": "Studium",
     "pos": "Verb",
     "cefr_level": "B2",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "present": "erwirbt",
+    "preterite": "erwarb",
+    "perfect": "hat erworben"
   },
   "119": {
     "word": "schick",
@@ -1029,7 +1100,9 @@
     "pos": "Nomen",
     "topic": "Studium",
     "cefr_level": "C1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Modalpartikeln",
+    "hint_symbol": "book"
   },
   "124": {
     "word": "sandstrahlen",
@@ -1045,7 +1118,10 @@
     "topic": "Alltag",
     "pos": "Verb · trennbar",
     "cefr_level": "C1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "present": "schwächt ab",
+    "preterite": "schwächte ab",
+    "perfect": "hat abgeschwächt"
   },
   "126": {
     "word": "trotz",
@@ -1110,7 +1186,9 @@
     "pos": "Nomen",
     "topic": "Studium",
     "cefr_level": "C1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Stilmittel",
+    "hint_symbol": "book"
   },
   "134": {
     "word": "dadurch",
@@ -1157,7 +1235,10 @@
     "topic": "Alltag",
     "pos": "Verb",
     "cefr_level": "B1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "present": "tröstet",
+    "preterite": "tröstete",
+    "perfect": "hat getröstet"
   },
   "140": {
     "word": "schrecklich",
@@ -1184,7 +1265,8 @@
     "topic": "Studium",
     "hint_symbol": "book",
     "cefr_level": "C1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Tutorien"
   },
   "143": {
     "word": "das Kunststoffprodukt",
@@ -1192,7 +1274,8 @@
     "pos": "Nomen",
     "topic": "Technik",
     "cefr_level": "C1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Kunststoffprodukte"
   },
   "144": {
     "word": "schwindeln",
@@ -1200,7 +1283,10 @@
     "topic": "Verhalten",
     "pos": "Verb",
     "cefr_level": "B1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "present": "schwindelt",
+    "preterite": "schwindelte",
+    "perfect": "hat geschwindelt"
   },
   "145": {
     "word": "die Traube",
@@ -1208,7 +1294,8 @@
     "pos": "Nomen",
     "topic": "Alltag",
     "cefr_level": "A1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Trauben"
   },
   "146": {
     "word": "plagiieren",
@@ -1216,7 +1303,10 @@
     "topic": "Studium",
     "pos": "Verb",
     "cefr_level": "C1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "present": "plagiiert",
+    "preterite": "plagiierte",
+    "perfect": "hat plagiiert"
   },
   "147": {
     "word": "die Erzieherin",
@@ -1224,7 +1314,8 @@
     "pos": "Nomen",
     "topic": "Alltag",
     "cefr_level": "B1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Erzieherinnen"
   },
   "148": {
     "word": "ausfallen",
@@ -1284,7 +1375,8 @@
     "pos": "Nomen",
     "topic": "Alltag",
     "cefr_level": "B1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Strichmännchen"
   },
   "155": {
     "word": "die Gruppenarbeit",
@@ -1292,7 +1384,9 @@
     "pos": "Nomen",
     "topic": "Studium",
     "cefr_level": "B1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Gruppenarbeiten",
+    "hint_symbol": "link"
   },
   "156": {
     "word": "anlügen",
@@ -1300,7 +1394,10 @@
     "topic": "Verhalten",
     "pos": "Verb · trennbar",
     "cefr_level": "B1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "present": "lügt an",
+    "preterite": "log an",
+    "perfect": "hat angelogen"
   },
   "157": {
     "word": "höchstens",
@@ -1323,7 +1420,10 @@
     "topic": "Verhalten",
     "pos": "Verb",
     "cefr_level": "B2",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "present": "trickst",
+    "preterite": "trickste",
+    "perfect": "hat getrickst"
   },
   "160": {
     "word": "die Lernmethode",
@@ -1332,7 +1432,8 @@
     "topic": "Studium",
     "hint_symbol": "book",
     "cefr_level": "B1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Lernmethoden"
   },
   "161": {
     "word": "unerforscht",
@@ -1348,7 +1449,10 @@
     "topic": "Technik",
     "pos": "Verb",
     "cefr_level": "C1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "present": "zerkleinert",
+    "preterite": "zerkleinerte",
+    "perfect": "hat zerkleinert"
   },
   "163": {
     "word": "Schicki-micki",
@@ -1372,7 +1476,9 @@
     "pos": "Nomen",
     "topic": "Studium",
     "cefr_level": "B2",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Kursbestätigungen",
+    "hint_symbol": "check"
   },
   "166": {
     "word": "die Prognose",
@@ -1380,7 +1486,9 @@
     "pos": "Nomen",
     "topic": "Alltag",
     "cefr_level": "C1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Prognosen",
+    "hint_symbol": "clock"
   },
   "167": {
     "word": "beschränken",
@@ -1499,7 +1607,8 @@
     "pos": "Nomen",
     "topic": "Alltag",
     "cefr_level": "B1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Ausreden"
   },
   "181": {
     "word": "scheinen",
@@ -1507,7 +1616,10 @@
     "topic": "Alltag",
     "pos": "Verb",
     "cefr_level": "B1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "present": "scheint",
+    "preterite": "schien",
+    "perfect": "hat geschienen"
   },
   "182": {
     "word": "der Vortrag",
@@ -1532,7 +1644,9 @@
     "pos": "Nomen",
     "topic": "Studium",
     "cefr_level": "B1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Überblicke",
+    "hint_symbol": "book"
   },
   "185": {
     "word": "erfragen",
@@ -1540,7 +1654,10 @@
     "topic": "Studium",
     "pos": "Verb",
     "cefr_level": "B1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "present": "erfragt",
+    "preterite": "erfragte",
+    "perfect": "hat erfragt"
   },
   "186": {
     "word": "bereiten",
@@ -1548,7 +1665,10 @@
     "topic": "Alltag",
     "pos": "Verb",
     "cefr_level": "B2",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "present": "bereitet",
+    "preterite": "bereitete",
+    "perfect": "hat bereitet"
   },
   "187": {
     "word": "treffen",
@@ -1592,7 +1712,10 @@
     "topic": "Alltag",
     "pos": "Verb · trennbar",
     "cefr_level": "B1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "present": "lockt an",
+    "preterite": "lockte an",
+    "perfect": "hat angelockt"
   },
   "192": {
     "word": "die Adaption",
@@ -1600,7 +1723,8 @@
     "pos": "Nomen",
     "topic": "Alltag",
     "cefr_level": "C1",
-    "cefr_source": "estimated"
+    "cefr_source": "estimated",
+    "plural": "die Adaptionen"
   },
   "193": {
     "word": "befragen",
