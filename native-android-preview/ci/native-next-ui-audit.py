@@ -10,12 +10,12 @@ translations=json.loads((root/'app/src/main/assets/native-next-ui.json').read_te
 languages=set('ar bg es fa fr hi ko pl pt ro ru uk zh'.split())
 assert set(translations)==languages
 keys=set(translations['ar'])
-assert len(keys)>=35
+assert len(keys)>=98
 for lang, dictionary in translations.items():
     assert set(dictionary)==keys, lang
     assert all(isinstance(s,str) and s.strip() for s in dictionary.values()),lang
 calls={m[2] for m in re.findall(r'ui\("([^"]*)","([^"]*)","([^"]*)"\)',main)}
-assert keys <= calls, sorted(keys-calls)
+assert keys == calls, (sorted(keys-calls), sorted(calls-keys))
 assert 'locale.extra(turkish,german,english)' in main
 assert 'native-next-ui.json' in locale
 assert "applicationIdSuffix '.dev'" in build
@@ -27,5 +27,5 @@ assert 'sessionIds' in main
 assert 'undoRating' in main
 assert 'persistPersonal' in main
 print(f'UI dictionaries: {len(languages)} languages × {len(keys)} primary controls')
-print(f'Explicitly covered: {len(keys)}/{len(calls)} unique new UI labels; remaining labels use existing dictionaries or English fallback')
+print(f'Explicitly covered: {len(keys)}/{len(calls)} unique new UI labels')
 print('Static guard passed; this is not device or language-quality acceptance.')
