@@ -694,7 +694,8 @@ public final class MainActivity extends Activity {
         String tag=faceLanguage.toUpperCase(Locale.ROOT)+" · "+NativeLocale.name(faceLanguage).toUpperCase(Locale.forLanguageTag(faceLanguage));
         TextView language=label(tag,10,sub,true);language.setIncludeFontPadding(false);top.addView(language,new LinearLayout.LayoutParams(0,-2,1));
         String cefr=cardLevel(activeCard);
-        TextView levelChip=label(cefr.isEmpty()?"CEFR ?":cefr,11,ink,true);levelChip.setIncludeFontPadding(false);levelChip.setPadding(dp(6),dp(3),dp(6),dp(3));levelChip.setBackground(shape(revealed?0x18000000:0x25ffffff,0,6));levelChip.setContentDescription(cefr.isEmpty()?ui("Seviye bilinmiyor","Niveau unbekannt","Level unknown"):cefr);LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(-2,-2);cp.rightMargin=dp(8);top.addView(levelChip,cp);
+        boolean estimatedLevel="estimated".equals(activeCard.optString("cefr_source"));
+        TextView levelChip=label(cefr.isEmpty()?"CEFR ?":(estimatedLevel?"≈":"")+cefr,11,ink,true);levelChip.setIncludeFontPadding(false);levelChip.setPadding(dp(6),dp(3),dp(6),dp(3));levelChip.setBackground(shape(revealed?0x18000000:0x25ffffff,0,6));levelChip.setContentDescription(cefr.isEmpty()?ui("Seviye bilinmiyor","Niveau unbekannt","Level unknown"):(estimatedLevel?"≈":"")+cefr);LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(-2,-2);cp.rightMargin=dp(8);top.addView(levelChip,cp);
         TextView number=label((sessionIndex()+1)+" / "+sessionCount(),10,sub,false);number.setIncludeFontPadding(false);top.addView(number);add(v,top,0);
         LinearLayout center=column();center.setGravity(Gravity.CENTER);v.addView(center,new LinearLayout.LayoutParams(-1,0,1));
         TextView word=label(meaningSide?locale.meaning(activeCard):val(activeCard,"word"),32,ink,true);word.setGravity(Gravity.CENTER);word.setIncludeFontPadding(false);word.setMaxLines(4);
