@@ -48,7 +48,8 @@ jobs:
           cp /tmp/dn-real-split-base.apk native-android-preview/app/build/outputs/apk/debug/app-debug.apk
           SDK_TOOLS="$ANDROID_HOME/build-tools/36.0.0"
           "$SDK_TOOLS/aapt" dump xmltree native-android-preview/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk AndroidManifest.xml > /tmp/legacy-test-manifest.txt
-          ! grep -q 'MlKitInitProvider' /tmp/legacy-test-manifest.txt
+          "$SDK_TOOLS/aapt" dump xmltree native-android-preview/app/build/outputs/apk/debug/app-debug.apk AndroidManifest.xml > /tmp/legacy-base-manifest.txt
+          if grep -q 'MlKitInitProvider' /tmp/legacy-test-manifest.txt /tmp/legacy-base-manifest.txt; then echo "Unexpected startup provider"; exit 1; fi
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules

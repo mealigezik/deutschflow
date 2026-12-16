@@ -7,7 +7,10 @@ import java.util.concurrent.TimeUnit;
 
 /** On-device only. Never request a model download or transmit the user's input. */
 public final class Suggest {
-    public static String generate(String word,String language)throws Exception{
+    private static boolean initialized;
+    private static synchronized void ensureInit(android.content.Context context){if(!initialized){com.google.mlkit.common.MlKit.initialize(context.getApplicationContext());initialized=true;}}
+    public static String generate(android.content.Context context,String word,String language)throws Exception{
+        ensureInit(context);
         GenerativeModel model=Generation.INSTANCE.getClient();
         try{
             GenerativeModelFutures client=GenerativeModelFutures.from(model);

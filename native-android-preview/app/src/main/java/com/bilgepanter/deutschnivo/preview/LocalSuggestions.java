@@ -32,8 +32,8 @@ final class LocalSuggestions {
             .setMessage(a.locale.cloud("review")).setNegativeButton(android.R.string.cancel,null)
             .setPositiveButton(android.R.string.ok,(d,i)->a.worker.execute(()->{
                 try{
-                    String raw=(String)Class.forName(PROVIDER).getMethod("generate",String.class,String.class)
-                        .invoke(null,word,NativeLocale.NAMES[index]);
+                    String raw=(String)Class.forName(PROVIDER).getMethod("generate",android.content.Context.class,String.class,String.class)
+                        .invoke(null,a.getApplicationContext(),word,NativeLocale.NAMES[index]);
                     JSONObject result=parse(raw);
                     a.runOnUiThread(()->{
                         if(!fields[0].isAttachedToWindow()||a.isDestroyed()||a.isFinishing()

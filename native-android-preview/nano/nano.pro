@@ -1,1 +1,1 @@
--keep class com.bilgepanter.deutschnivo.nano.Suggest { public static java.lang.String generate(java.lang.String,java.lang.String); }
+-keep class com.bilgepanter.deutschnivo.nano.Suggest { public static java.lang.String generate(android.content.Context,java.lang.String,java.lang.String); }

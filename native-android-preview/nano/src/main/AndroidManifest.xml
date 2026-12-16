@@ -1,4 +1,4 @@
-<manifest xmlns:dist="http://schemas.android.com/apk/distribution">
+<manifest xmlns:dist="http://schemas.android.com/apk/distribution" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
     <dist:module dist:instant="false" dist:title="@string/nano_module_name">
         <dist:delivery>
             <dist:install-time>
@@ -9,4 +9,5 @@
         </dist:delivery>
         <dist:fusing dist:include="false"/>
     </dist:module>
+    <application><provider android:name="com.google.mlkit.common.internal.MlKitInitProvider" tools:node="remove" /></application>
 </manifest>
