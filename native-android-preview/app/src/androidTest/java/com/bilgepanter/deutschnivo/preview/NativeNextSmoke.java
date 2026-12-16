@@ -45,6 +45,23 @@ public final class NativeNextSmoke extends Instrumentation {
                     a.go(3);require(a.sessionIds.isEmpty(),"Session ends");
                     a.locale.set("ar");a.render();require(a.locale.rtl(),"Arabic RTL");
                     require(!a.ui("Yeni kelime ekle","Wort hinzufügen","Add word").equals("Add word"),"Arabic new control");
+                    require(NativeLocale.CODES.length==16,"Language count");
+                    require(a.catalogOrder.stream().anyMatch(c->"A1".equals(a.cardLevel(c))),"Offline facts");
+                    a.restoreAll("local:smoke-test");
+                    for(String code:NativeLocale.CODES){
+                        a.locale.set(code);
+                        boolean rtl=code.equals("fa")||code.equals("ar");
+                        a.go(1);
+                        require(a.root.getLayoutDirection()==(rtl?1:0),"Layout "+code);
+                        for(boolean reverse:new boolean[]{false,true}){
+                            a.reverseCards=reverse;
+                            for(boolean back:new boolean[]{false,true}){
+                                a.revealed=back;a.renderFace();
+                                require(a.activeFace.getContentDescription().toString().contains("B2"),"Accessible level "+code);
+                            }
+                        }
+                    }
+                    a.toggleTheme();a.toggleTheme();
                     a.locale.set("tr");a.render();
                     require(a.prefs.getString("personal_cards_v1","").contains("local:smoke-test"),"Local record persisted");
                     a.finish();

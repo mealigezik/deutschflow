@@ -1,0 +1,466 @@
+{
+  "376": {
+    "word": "der Verein",
+    "meaning": "dernek, kulüp",
+    "cefr_level": "A1",
+    "topic": "Alltag",
+    "pos": "Nomen",
+    "plural": "die Vereine"
+  },
+  "501": {
+    "word": "das Praktikum",
+    "meaning": "staj",
+    "cefr_level": "A1",
+    "topic": "Studium",
+    "pos": "Nomen",
+    "plural": "die Praktika"
+  },
+  "566": {
+    "word": "sofort",
+    "meaning": "hemen, derhal",
+    "cefr_level": "A1",
+    "topic": "Alltag",
+    "pos": "Adverb",
+    "hint_symbol": "clock"
+  },
+  "607": {
+    "word": "das Beispiel",
+    "meaning": "örnek",
+    "cefr_level": "A1",
+    "topic": "Studium",
+    "pos": "Nomen",
+    "plural": "die Beispiele",
+    "hint_symbol": "book"
+  },
+  "766": {
+    "word": "glücklich",
+    "meaning": "mutlu",
+    "cefr_level": "A1",
+    "topic": "Alltag",
+    "pos": "Adjektiv"
+  },
+  "808": {
+    "word": "die Nummer",
+    "meaning": "numara",
+    "cefr_level": "A1",
+    "topic": "Alltag",
+    "pos": "Nomen",
+    "plural": "die Nummern"
+  },
+  "20": {
+    "word": "das Interesse",
+    "meaning": "İlgi, çıkar, beklenti",
+    "cefr_level": "A2",
+    "topic": "Studium",
+    "pos": "Nomen",
+    "plural": "die Interessen"
+  },
+  "94": {
+    "word": "aktiv",
+    "meaning": "aktif; etkin",
+    "cefr_level": "A2",
+    "topic": "Alltag",
+    "pos": "Adjektiv"
+  },
+  "116": {
+    "word": "nützlich",
+    "meaning": "faydalı; yararlı",
+    "cefr_level": "A2",
+    "topic": "Alltag",
+    "pos": "Adjektiv"
+  },
+  "140": {
+    "word": "schrecklich",
+    "meaning": "korkunç, berbat, dehşet verici",
+    "cefr_level": "A2",
+    "topic": "Alltag",
+    "pos": "Adjektiv"
+  },
+  "175": {
+    "word": "fleißig",
+    "meaning": "çalışkan",
+    "cefr_level": "A2",
+    "topic": "Studium",
+    "pos": "Adjektiv"
+  },
+  "226": {
+    "word": "sogar",
+    "meaning": "hatta, bile",
+    "cefr_level": "A2",
+    "topic": "Alltag",
+    "pos": "Partikel"
+  },
+  "601": {
+    "word": "weil",
+    "meaning": "çünkü, ...dığı için",
+    "cefr_level": "A2",
+    "topic": "Studium",
+    "pos": "Konjunktion"
+  },
+  "677": {
+    "word": "das Tier",
+    "meaning": "hayvan",
+    "cefr_level": "A2",
+    "topic": "Alltag",
+    "pos": "Nomen",
+    "plural": "die Tiere"
+  },
+  "764": {
+    "word": "plötzlich",
+    "meaning": "aniden",
+    "cefr_level": "A2",
+    "topic": "Alltag",
+    "pos": "Adverb"
+  },
+  "809": {
+    "word": "besonders",
+    "meaning": "özellikle",
+    "cefr_level": "A2",
+    "topic": "Alltag",
+    "pos": "Adverb"
+  },
+  "13": {
+    "word": "das Gebäude",
+    "meaning": "Bina, yapı",
+    "cefr_level": "B1",
+    "topic": "Technik",
+    "pos": "Nomen",
+    "plural": "die Gebäude",
+    "hint_symbol": "home"
+  },
+  "14": {
+    "word": "der Architekt",
+    "meaning": "Mimar",
+    "cefr_level": "B1",
+    "topic": "Technik",
+    "pos": "Nomen",
+    "plural": "die Architekten"
+  },
+  "15": {
+    "word": "ungewöhnlich",
+    "meaning": "Alışılmadık, sıra dışı",
+    "cefr_level": "B1",
+    "topic": "Alltag",
+    "pos": "Adjektiv"
+  },
+  "16": {
+    "word": "der Turm",
+    "meaning": "Kule",
+    "cefr_level": "B1",
+    "topic": "Technik",
+    "pos": "Nomen",
+    "plural": "die Türme"
+  },
+  "38": {
+    "word": "der Verlust",
+    "meaning": "kayıp; yitirme",
+    "cefr_level": "B1",
+    "topic": "Alltag",
+    "pos": "Nomen",
+    "plural": "die Verluste"
+  },
+  "39": {
+    "word": "die Sprechstunde",
+    "meaning": "görüşme saati",
+    "cefr_level": "B1",
+    "topic": "Studium",
+    "pos": "Nomen",
+    "plural": "die Sprechstunden",
+    "hint_symbol": "clock"
+  },
+  "51": {
+    "word": "die Frisur",
+    "meaning": "saç modeli, saç şekli",
+    "cefr_level": "B1",
+    "topic": "Alltag",
+    "pos": "Nomen",
+    "plural": "die Frisuren"
+  },
+  "91": {
+    "word": "die Beziehung",
+    "meaning": "ilişki, bağlantı, münasebet",
+    "cefr_level": "B1",
+    "topic": "Alltag",
+    "pos": "Nomen",
+    "plural": "die Beziehungen",
+    "hint_symbol": "link"
+  },
+  "107": {
+    "word": "deshalb",
+    "meaning": "bu nedenle; bu yüzden",
+    "cefr_level": "B1",
+    "topic": "Studium",
+    "pos": "Konjunktionaladverb"
+  },
+  "109": {
+    "word": "außerdem",
+    "meaning": "ayrıca; bunun yanında",
+    "cefr_level": "B1",
+    "topic": "Studium",
+    "pos": "Konjunktionaladverb"
+  },
+  "110": {
+    "word": "trotzdem",
+    "meaning": "buna rağmen; yine de",
+    "cefr_level": "B1",
+    "topic": "Studium",
+    "pos": "Konjunktionaladverb"
+  },
+  "112": {
+    "word": "der Vorteil",
+    "meaning": "avantaj",
+    "cefr_level": "B1",
+    "topic": "Alltag",
+    "pos": "Nomen",
+    "plural": "die Vorteile"
+  },
+  "126": {
+    "word": "trotz",
+    "meaning": "-e rağmen",
+    "cefr_level": "B1",
+    "topic": "Studium",
+    "pos": "Präposition",
+    "valency": "trotz + Genitiv"
+  },
+  "131": {
+    "word": "die Möglichkeit",
+    "meaning": "imkân; olanak",
+    "cefr_level": "B1",
+    "topic": "Alltag",
+    "pos": "Nomen",
+    "plural": "die Möglichkeiten",
+    "hint_symbol": "fork"
+  },
+  "136": {
+    "word": "obwohl",
+    "meaning": "-mesine rağmen; her ne kadar",
+    "cefr_level": "B1",
+    "topic": "Studium",
+    "pos": "Konjunktion"
+  },
+  "170": {
+    "word": "der Mangel",
+    "meaning": "eksiklik, yetersizlik",
+    "cefr_level": "B1",
+    "topic": "Alltag",
+    "pos": "Nomen",
+    "plural": "die Mängel"
+  },
+  "176": {
+    "word": "die Stimme",
+    "meaning": "insan sesi; oy",
+    "cefr_level": "B1",
+    "topic": "Alltag",
+    "pos": "Nomen",
+    "plural": "die Stimmen"
+  },
+  "182": {
+    "word": "der Vortrag",
+    "meaning": "sunum, konuşma",
+    "cefr_level": "B1",
+    "topic": "Studium",
+    "pos": "Nomen",
+    "plural": "die Vorträge"
+  },
+  "188": {
+    "word": "die Folge",
+    "meaning": "sonuç, netice; devam bölümü",
+    "cefr_level": "B1",
+    "topic": "Alltag",
+    "pos": "Nomen",
+    "plural": "die Folgen",
+    "hint_symbol": "link"
+  },
+  "189": {
+    "word": "die Angabe",
+    "meaning": "bilgi; beyan; veri; keine Angabe: cevap yok",
+    "cefr_level": "B1",
+    "topic": "Studium",
+    "pos": "Nomen",
+    "plural": "die Angaben"
+  },
+  "221": {
+    "word": "geeignet",
+    "meaning": "uygun, elverişli",
+    "cefr_level": "B1",
+    "topic": "Alltag",
+    "pos": "Adjektiv"
+  },
+  "223": {
+    "word": "die Voraussetzung",
+    "meaning": "ön koşul, gereklilik",
+    "cefr_level": "B1",
+    "topic": "Studium",
+    "pos": "Nomen",
+    "plural": "die Voraussetzungen",
+    "hint_symbol": "check"
+  },
+  "95": {
+    "word": "verschieben",
+    "meaning": "ertelemek; başka zamana almak",
+    "cefr_level": "A2",
+    "topic": "Alltag",
+    "pos": "Verb · nicht trennbar",
+    "present": "verschiebt",
+    "preterite": "verschob",
+    "perfect": "hat verschoben",
+    "valency": "Akkusativ",
+    "hint_symbol": "clock"
+  },
+  "106": {
+    "word": "verletzen",
+    "meaning": "yaralamak, incitmek; bir kuralı ihlal etmek",
+    "cefr_level": "A2",
+    "topic": "Gesundheit",
+    "pos": "Verb · nicht trennbar",
+    "present": "verletzt",
+    "preterite": "verletzte",
+    "perfect": "hat verletzt",
+    "valency": "Akkusativ"
+  },
+  "187": {
+    "word": "treffen",
+    "meaning": "buluşmak, karşılaşmak; isabet etmek; karar vermek (getroffen: Partizip II)",
+    "cefr_level": "A2",
+    "topic": "Alltag",
+    "pos": "Verb",
+    "present": "trifft",
+    "preterite": "traf",
+    "perfect": "hat getroffen",
+    "valency": "jemanden treffen / sich mit + Dativ treffen"
+  },
+  "202": {
+    "word": "erreichen",
+    "meaning": "ulaşmak; başarmak",
+    "cefr_level": "A2",
+    "topic": "Alltag",
+    "pos": "Verb · nicht trennbar",
+    "present": "erreicht",
+    "preterite": "erreichte",
+    "perfect": "hat erreicht",
+    "valency": "Akkusativ"
+  },
+  "358": {
+    "word": "verlieren",
+    "meaning": "kaybetmek",
+    "cefr_level": "A2",
+    "topic": "Alltag",
+    "pos": "Verb · nicht trennbar",
+    "present": "verliert",
+    "preterite": "verlor",
+    "perfect": "hat verloren",
+    "valency": "Akkusativ"
+  },
+  "393": {
+    "word": "kontrollieren",
+    "meaning": "kontrol etmek",
+    "cefr_level": "A2",
+    "topic": "Technik",
+    "pos": "Verb · nicht trennbar",
+    "present": "kontrolliert",
+    "preterite": "kontrollierte",
+    "perfect": "hat kontrolliert",
+    "valency": "Akkusativ",
+    "hint_symbol": "check"
+  },
+  "771": {
+    "word": "sammeln",
+    "meaning": "toplamak, biriktirmek",
+    "cefr_level": "A2",
+    "topic": "Alltag",
+    "pos": "Verb",
+    "present": "sammelt",
+    "preterite": "sammelte",
+    "perfect": "hat gesammelt",
+    "valency": "Akkusativ"
+  },
+  "5": {
+    "word": "bearbeiten",
+    "meaning": "işlemek, düzenlemek, ele almak; bir başvuruyu işleme almak",
+    "cefr_level": "B1",
+    "topic": "Technik",
+    "pos": "Verb · nicht trennbar",
+    "present": "bearbeitet",
+    "preterite": "bearbeitete",
+    "perfect": "hat bearbeitet",
+    "valency": "Akkusativ"
+  },
+  "6": {
+    "word": "zerstören",
+    "meaning": "Yıkmak, tahrip etmek",
+    "cefr_level": "B1",
+    "topic": "Technik",
+    "pos": "Verb · nicht trennbar",
+    "present": "zerstört",
+    "preterite": "zerstörte",
+    "perfect": "hat zerstört",
+    "valency": "Akkusativ"
+  },
+  "50": {
+    "word": "ersetzen",
+    "meaning": "yerine koymak; değiştirmek; ikame etmek",
+    "cefr_level": "B1",
+    "topic": "Technik",
+    "pos": "Verb · nicht trennbar",
+    "present": "ersetzt",
+    "preterite": "ersetzte",
+    "perfect": "hat ersetzt",
+    "valency": "Akkusativ + durch + Akkusativ"
+  },
+  "63": {
+    "word": "übernehmen",
+    "meaning": "üstlenmek, devralmak; masrafları karşılamak",
+    "cefr_level": "B1",
+    "topic": "Alltag",
+    "pos": "Verb · nicht trennbar",
+    "present": "übernimmt",
+    "preterite": "übernahm",
+    "perfect": "hat übernommen",
+    "valency": "Akkusativ"
+  },
+  "141": {
+    "word": "beobachten",
+    "meaning": "gözlemlemek; izlemek",
+    "cefr_level": "B1",
+    "topic": "Studium",
+    "pos": "Verb · nicht trennbar",
+    "present": "beobachtet",
+    "preterite": "beobachtete",
+    "perfect": "hat beobachtet",
+    "valency": "Akkusativ"
+  },
+  "194": {
+    "word": "vermeiden",
+    "meaning": "Kaçınmak; önlemek",
+    "cefr_level": "B1",
+    "topic": "Alltag",
+    "pos": "Verb · nicht trennbar",
+    "present": "vermeidet",
+    "preterite": "vermied",
+    "perfect": "hat vermieden",
+    "valency": "Akkusativ"
+  },
+  "195": {
+    "word": "verbinden",
+    "meaning": "bağlamak; birleştirmek",
+    "cefr_level": "B1",
+    "topic": "Technik",
+    "pos": "Verb · nicht trennbar",
+    "present": "verbindet",
+    "preterite": "verband",
+    "perfect": "hat verbunden",
+    "valency": "Akkusativ + mit + Dativ",
+    "hint_symbol": "link"
+  },
+  "204": {
+    "word": "erfinden",
+    "meaning": "icat etmek; uydurmak",
+    "cefr_level": "B1",
+    "topic": "Technik",
+    "pos": "Verb · nicht trennbar",
+    "present": "erfindet",
+    "preterite": "erfand",
+    "perfect": "hat erfunden",
+    "valency": "Akkusativ"
+  }
+}

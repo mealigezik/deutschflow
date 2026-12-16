@@ -73,8 +73,12 @@ final class CatalogRepository {
         }
         throw new IOException("Incomplete catalog");
     }
-    private static ArrayList<JSONObject> parse(JSONArray raw) throws JSONException,IOException {
+    private ArrayList<JSONObject> parse(JSONArray raw) throws JSONException,IOException {
         ArrayList<JSONObject> result=new ArrayList<>();HashSet<Integer> ids=new HashSet<>();
+        JSONObject facts = new JSONObject();
+        try(InputStream input=context.getAssets().open("word-facts.json")){
+            facts=new JSONObject(read(input));
+        }catch(IOException|JSONException ignored){ /* Optional overlay. Keep base cards. */ }
         if(raw.length()==0||raw.length()>MAX_ROWS)throw new IOException("Invalid catalog size");
         for(int i=0;i<raw.length();i++){
             JSONObject row=raw.getJSONObject(i);
@@ -88,6 +92,12 @@ final class CatalogRepository {
                 if(value.length()>30000)throw new IOException("Oversized text");
                 if(REJECT.matcher(value).find())rejected=true;
                 clean.put(field,value);
+            }
+            JSONObject fact=facts.optJSONObject(Integer.toString(id));
+            if(fact!=null && clean.getString("word").equals(fact.optString("word"))
+                    && clean.getString("meaning").equals(fact.optString("meaning"))){
+                for(String key:new String[]{"cefr_level","topic","pos","plural","present","preterite","perfect","valency","hint_symbol"})
+                    if(fact.has(key))clean.put(key,fact.getString(key));
             }
             if(!rejected)result.add(clean);
         }

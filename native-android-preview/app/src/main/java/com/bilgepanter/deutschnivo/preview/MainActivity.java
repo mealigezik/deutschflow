@@ -127,7 +127,7 @@ public final class MainActivity extends Activity {
         String[] sourceNames={ui("Tüm kelimeler","Alle Wörter","All words"),ui("Ortak kelimeler","Gemeinsame Wörter","Shared words"),ui("Kişisel kelimeler","Meine Wörter","My words"),ui("Favoriler","Favoriten","Favorites")};
         Spinner source=selection(body,ui("Kelime kaynağı","Wortquelle","Word source"),sourceNames,sourceFilter);
         ArrayList<String> collKeys=new ArrayList<>(collections.keySet());ArrayList<String> collNames=new ArrayList<>();collNames.add(ui("Tümü","Alle","All"));collNames.addAll(collKeys);Spinner collection=selection(body,ui("Koleksiyon","Sammlung","Collection"),collNames.toArray(new String[0]),0);
-        ArrayList<String> categories=new ArrayList<>();for(JSONObject card:cards){String category=val(card,"category");if(!category.isEmpty()&&!categories.contains(category))categories.add(category);}Collections.sort(categories);
+        ArrayList<String> categories=new ArrayList<>();for(JSONObject card:cards){String category=card.optString("topic",val(card,"category"));if(!category.isEmpty()&&!categories.contains(category))categories.add(category);}Collections.sort(categories);
         ArrayList<String> topicNames=new ArrayList<>();topicNames.add(ui("Tümü","Alle","All"));for(String key:categories)topicNames.add(key.equals("personal")?ui("Kişisel","Persönlich","Personal"):key);
         Spinner topic=selection(body,ui("Konu / kategori","Thema / Kategorie","Topic / category"),topicNames.toArray(new String[0]),0);
         String[] levelKeys={"A1","A2","B1","B2","C1","C2",""};String[] levelNames={"A1","A2","B1","B2","C1","C2",ui("Bilinmiyor","Unbekannt","Unknown")};
@@ -141,7 +141,7 @@ public final class MainActivity extends Activity {
             boolean anyGrade=false;for(CheckBox check:grades)if(check.isChecked())anyGrade=true;
             ArrayList<JSONObject> pool=new ArrayList<>();for(JSONObject card:cards){String id=val(card,"id");if(!validSource(card,source.getSelectedItemPosition()))continue;
                 int ci=collection.getSelectedItemPosition();if(ci>0&&!collections.get(collKeys.get(ci-1)).contains(id))continue;
-                int ti=topic.getSelectedItemPosition();if(ti>0&&!val(card,"category").equals(categories.get(ti-1)))continue;
+                int ti=topic.getSelectedItemPosition();if(ti>0&&!card.optString("topic",val(card,"category")).equals(categories.get(ti-1)))continue;
                 if(!selectedLevels.isEmpty()&&!selectedLevels.contains(cardLevel(card)))continue;
                 if(anyGrade){ReviewScheduler.Rating g=lastGrades.get(id);int gi=g==null?(reviews.containsKey(id)?5:4):Arrays.asList(gradeValues).indexOf(g);if(gi<0||!grades[gi].isChecked())continue;}pool.add(card);
             }
@@ -683,7 +683,8 @@ public final class MainActivity extends Activity {
         TextView number=label((sessionIndex()+1)+" / "+sessionCount(),10,sub,false);number.setIncludeFontPadding(false);top.addView(number);add(v,top,0);
         LinearLayout center=column();center.setGravity(Gravity.CENTER);v.addView(center,new LinearLayout.LayoutParams(-1,0,1));
         TextView word=label(meaningSide?locale.meaning(activeCard):val(activeCard,"word"),32,ink,true);word.setGravity(Gravity.CENTER);word.setIncludeFontPadding(false);word.setMaxLines(4);
-        if(!meaningSide)word.setTextLocale(Locale.GERMAN);
+        word.setTextLocale(Locale.forLanguageTag(faceLanguage));
+        word.setTextDirection(("ar".equals(faceLanguage)||"fa".equals(faceLanguage))?View.TEXT_DIRECTION_RTL:View.TEXT_DIRECTION_LTR);
         int maxFont=32;
         float available=dp(Math.max(100,getResources().getConfiguration().screenWidthDp-94));
         for(String token:word.getText().toString().split("\\s+")){float measured=word.getPaint().measureText(token);if(measured>available)maxFont=Math.min(maxFont,Math.max(14,(int)(32*available/measured)));}
@@ -695,7 +696,7 @@ public final class MainActivity extends Activity {
         String subtitle=revealed?(meaningSide?val(activeCard,"word"):locale.meaning(activeCard)):(meaningSide?"":wordType(activeCard));
         if(!subtitle.isEmpty()){TextView original=label(subtitle,13,sub,false);original.setGravity(Gravity.CENTER);original.setIncludeFontPadding(false);add(center,original,2);}
         TextView tip=label("↻ "+tr(revealed?"Ön yüze dön":"Çevirmek için dokun"),11,sub,false);tip.setGravity(Gravity.CENTER);tip.setIncludeFontPadding(false);add(v,tip,13);
-        v.setContentDescription(tr("Kart")+" "+(sessionIndex()+1)+" / "+sessionCount()+", "+word.getText()+", "+tr(revealed?"Cevabı gizle":"Cevabı göster"));
+        v.setContentDescription(tr("Kart")+" "+(sessionIndex()+1)+" / "+sessionCount()+", "+levelChip.getContentDescription()+", "+word.getText()+", "+tr(revealed?"Cevabı gizle":"Cevabı göster"));
     }
     void renderRatings(){
         if(ratingsArea==null||activeCard==null)return;LinearLayout p=ratingsArea;p.removeAllViews();p.setVisibility(View.VISIBLE);
@@ -806,7 +807,9 @@ public final class MainActivity extends Activity {
                 if(voice.getName().equals(preferredGermanVoice)){best=voice;break;}
                 if(best==null||compareGermanVoice(voice,best)>0)best=voice;
             }
-            if(best!=null)tts.setVoice(best);
+            if(best==null||tts.setVoice(best)!=TextToSpeech.SUCCESS)return;
+            android.speech.tts.Voice selected=tts.getVoice();
+            if(selected==null||selected.isNetworkConnectionRequired()||!"de".equals(selected.getLocale().getLanguage()))return;
             tts.setSpeechRate(germanSpeechRate);
             ttsReady=true;
         }catch(RuntimeException e){android.util.Log.w("DeutschNivoNative","German voice configuration unavailable");}
