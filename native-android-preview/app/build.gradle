@@ -47,3 +47,11 @@ tasks.register('bundleLocales', Sync) {
 tasks.named('preBuild').configure { dependsOn 'bundleCatalog', 'bundleBrand', 'bundleLocales' }
 // The base manifest linker also resolves metadata from conditional feature manifests.
 dependencies { implementation 'com.google.android.gms:play-services-basement:18.7.1' }
+// Startup providers run before feature entry points. Align Lifecycle in the base
+// so both split and base-only installs resolve the same observer interfaces.
+dependencies {
+    implementation 'androidx.lifecycle:lifecycle-process:2.6.2'
+    implementation 'androidx.lifecycle:lifecycle-runtime:2.6.2'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-savedstate:2.6.2'
+    implementation 'androidx.lifecycle:lifecycle-livedata:2.6.2'
+}
