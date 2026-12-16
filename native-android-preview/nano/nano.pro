@@ -1,0 +1,1 @@
+-keep class com.bilgepanter.deutschnivo.nano.Suggest { public static java.lang.String generate(java.lang.String,java.lang.String); }

@@ -86,6 +86,13 @@ public final class NativeNextSmoke extends Instrumentation {
                     a.rate(personal,ReviewScheduler.Rating.EASY);
                     a.undoRating();
                     require(a.reviews.get("local:smoke-test")==old&&a.lastGrades.get("local:smoke-test")==ReviewScheduler.Rating.HARD,"Undo prior FSRS");
+                    JSONObject suggestion=new JSONObject().put("meaning","tren").put("explanation","Ein Verkehrsmittel")
+                            .put("syn","Bahn").put("coll","Zug fahren").put("example","Der Zug kommt.").put("id","ignored");
+                    require(!LocalSuggestions.parse(suggestion.toString()).has("id"),"Safe suggestion fields");
+                    try{
+                        LocalSuggestions.parse(suggestion.put("example","https://invalid.example").toString());
+                        throw new AssertionError("Invalid suggestion accepted");
+                    }catch(org.json.JSONException expected){}
                     JSONObject legacy=new JSONObject().put("card_id",23).put("last_at",1000L).put("due_at",5000L)
                             .put("attempts",3).put("correct",2).put("last_rating","good");
                     JSONObject prior=new JSONObject();

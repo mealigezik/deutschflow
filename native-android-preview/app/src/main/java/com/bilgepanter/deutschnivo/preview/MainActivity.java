@@ -945,8 +945,7 @@ public final class MainActivity extends Activity {
         Spinner symbols=new Spinner(this);String[] symbolLabels={ui("Sembol yok","Kein Symbol","No symbol"),"△ · "+ui("Dağ / engel","Berg / Hürde","Mountain / obstacle"),"↗ · "+ui("Karar","Entscheidung","Decision"),"♧ · "+ui("Gelişim","Wachstum","Growth"),"⚖ · "+ui("Denge","Waage","Balance"),"∞ · "+ui("Bağlantı","Verbindung","Connection"),"◷ · "+ui("Zaman","Zeit","Time"),"◇ · "+ui("Koruma","Schutz","Protection"),"▤ · "+ui("Kitap","Buch","Book"),"⌂ · "+ui("Ev","Haus","Home"),"✓ · "+ui("Kontrol","Kontrolle","Check")};symbols.setAdapter(new ArrayAdapter<String>(this,android.R.layout.simple_spinner_dropdown_item,symbolLabels));symbols.setSelection(original==null?0:Math.max(0,Arrays.asList(hintKeys).indexOf(hintKey(original))));add(body,symbols,6);
         String initialLanguage=original==null?locale.language:original.optString("meaning_language",locale.language);
         Spinner meaningLanguage=selection(body,ui("Anlam dili","Sprache der Bedeutung","Meaning language"),NativeLocale.NAMES,Arrays.asList(NativeLocale.CODES).indexOf(initialLanguage));
-        if(accountSession!=null&&getPackageName().endsWith(".dev"))add(body,action("AI · QA",false,()->
-                CloudAccount.suggest(this,fields,keys,meaningLanguage)),8);
+        if(LocalSuggestions.installed())add(body,action("Gemini Nano",false,()->LocalSuggestions.offer(this,fields,keys,meaningLanguage)),8);
         add(body,action(ui("Ortak katalogdan doldur","Aus dem gemeinsamen Wortschatz ausfüllen","Fill from shared vocabulary"),false,()->{
             JSONObject match=exactSharedWord(fields[0].getText().toString());
             if(match==null){Toast.makeText(this,ui("Tek bir kesin eşleşme bulunamadı.","Kein eindeutiger Treffer gefunden.","No unique exact match found."),Toast.LENGTH_LONG).show();return;}
