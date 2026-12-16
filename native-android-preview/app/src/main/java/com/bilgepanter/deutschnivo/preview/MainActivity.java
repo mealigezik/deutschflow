@@ -24,6 +24,7 @@ import java.util.*;
 public final class MainActivity extends Activity {
     NativeCloudClient.Session accountSession;
     boolean syncBusy;
+    int syncRequest,retryCount;
     int BG=0xff111925, PANEL=0xff1b2636, EDGE=0xff354358, GOLD=0xfff9bb19, WHITE=0xfff8fafc, MUTED=0xffa6b3c6;
     static final int BRAND=0xfff9bb19, INK=0xff142235, MINT=0xff69ddb0;
     boolean light=false, motion=true, haptics=false, soundEffects=false, flipping=false;
@@ -321,7 +322,7 @@ public final class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        accountSession=getPackageName().endsWith(".dev")?CloudAccount.current:null;
+        accountSession=CloudAccount.current;
         prefs=getSharedPreferences(CloudAccount.file(accountSession),MODE_PRIVATE);
         if(state!=null&&!CloudAccount.file(accountSession).equals(state.getString("scope")))state=null;
         light=prefs.getBoolean("aurora_light",false);motion=prefs.getBoolean("aurora_motion",true);haptics=prefs.getBoolean("aurora_haptics",false);soundEffects=prefs.getBoolean("aurora_sound",false);loadPractice();
@@ -557,7 +558,6 @@ public final class MainActivity extends Activity {
         }else{
             add(p,label(tr("Hesabım"),28,WHITE,true),10);add(p,label(tr("Misafir / yerel profil"),20,GOLD,true),12);
             add(p,label(tr("Google hesabı bağlı değil"),16,WHITE,true),12);
-            if(!getPackageName().endsWith(".dev"))add(p,label(tr("Google girişi ve bulut eşitlemesi bu önizlemede henüz kullanılamıyor. Kayıtlar yalnızca bu cihazda saklanır."),15,MUTED,false),8);
             add(p,action(tr("Bu cihazda devam et"),true,this::finishProfile),18);
             add(p,action(tr("Geri"),false,()->{setupStep=1;render();}),8);
         }
@@ -575,9 +575,8 @@ public final class MainActivity extends Activity {
     void account(){
         LinearLayout p=panel();title(p,tr("Hesabım"));if(accountSession==null){add(p,label(tr("Misafir / yerel profil"),24,WHITE,true),12);
         add(p,label(tr("Google hesabı bağlı değil"),16,GOLD,true),10);
-        if(!getPackageName().endsWith(".dev"))add(p,label(tr("Google girişi ve bulut eşitlemesi bu önizlemede henüz kullanılamıyor. Kayıtlar yalnızca bu cihazda saklanır."),15,MUTED,false),8);
-        }else add(p,label("Google · QA",18,GOLD,true),10);
-        if(getPackageName().endsWith(".dev"))CloudAccount.controls(this,p);
+        }else add(p,label("Google",18,GOLD,true),10);
+        CloudAccount.controls(this,p);
         LinearLayout q=panel();title(q,tr("Öğrenme profilin"));titleField(q,tr("Arayüz dili"));add(q,label(NativeLocale.name(locale.language),20,WHITE,true),5);
         add(q,languageButton(false),10);
         titleField(q,tr("Almanca seviyen"));add(q,label(levelName(),24,WHITE,true),5);
@@ -946,7 +945,7 @@ public final class MainActivity extends Activity {
         Spinner symbols=new Spinner(this);String[] symbolLabels={ui("Sembol yok","Kein Symbol","No symbol"),"△ · "+ui("Dağ / engel","Berg / Hürde","Mountain / obstacle"),"↗ · "+ui("Karar","Entscheidung","Decision"),"♧ · "+ui("Gelişim","Wachstum","Growth"),"⚖ · "+ui("Denge","Waage","Balance"),"∞ · "+ui("Bağlantı","Verbindung","Connection"),"◷ · "+ui("Zaman","Zeit","Time"),"◇ · "+ui("Koruma","Schutz","Protection"),"▤ · "+ui("Kitap","Buch","Book"),"⌂ · "+ui("Ev","Haus","Home"),"✓ · "+ui("Kontrol","Kontrolle","Check")};symbols.setAdapter(new ArrayAdapter<String>(this,android.R.layout.simple_spinner_dropdown_item,symbolLabels));symbols.setSelection(original==null?0:Math.max(0,Arrays.asList(hintKeys).indexOf(hintKey(original))));add(body,symbols,6);
         String initialLanguage=original==null?locale.language:original.optString("meaning_language",locale.language);
         Spinner meaningLanguage=selection(body,ui("Anlam dili","Sprache der Bedeutung","Meaning language"),NativeLocale.NAMES,Arrays.asList(NativeLocale.CODES).indexOf(initialLanguage));
-        if(accountSession!=null)add(body,action("AI · QA",false,()->
+        if(accountSession!=null&&getPackageName().endsWith(".dev"))add(body,action("AI · QA",false,()->
                 CloudAccount.suggest(this,fields,keys,meaningLanguage)),8);
         add(body,action(ui("Ortak katalogdan doldur","Aus dem gemeinsamen Wortschatz ausfüllen","Fill from shared vocabulary"),false,()->{
             JSONObject match=exactSharedWord(fields[0].getText().toString());

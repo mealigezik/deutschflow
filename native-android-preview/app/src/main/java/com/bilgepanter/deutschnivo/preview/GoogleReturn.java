@@ -5,7 +5,7 @@ import android.os.Bundle;
 import android.net.Uri;
 import org.json.JSONObject;
 
-/** Debug-only PKCE callback. Never put tokens in intents, logs, or preferences. */
+/** HTTPS App Link PKCE callback. Never put tokens in intents, logs, or preferences. */
 public final class GoogleReturn extends Activity {
     @Override public void onCreate(Bundle state){
         super.onCreate(state);

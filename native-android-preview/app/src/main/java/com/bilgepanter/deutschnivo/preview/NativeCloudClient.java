@@ -9,11 +9,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Properties;
 import java.util.UUID;
 
-/**
- * Staging client for owner-scoped cloud state. Intentionally not wired into the
- * production UI until Google login, account migration, backup and staging tests
- * have been accepted. No service-role key and no credentials in logs or files.
- */
+/** HTTPS access for the current authenticated account only. */
 final class NativeCloudClient {
     static final String ORIGIN="https://cciwxluamfmywgqlsqbw.supabase.co";
     static final int MAX_BYTES=2_097_152;

@@ -11,9 +11,9 @@ import java.security.*;
 import java.nio.charset.StandardCharsets;
 import org.json.JSONObject;
 
-/** Development only, with an in-memory session. Process death always returns to guest mode. */
+/** Account profiles use an in-memory session. Process death always returns to guest mode. */
 final class CloudAccount {
-    static final String CALLBACK="com.bilgepanter.deutschnivo.dev://auth/callback";
+    static final String CALLBACK="https://deutschnivo.bilgepanter.com/android/oauth/callback";
     static volatile NativeCloudClient.Session current;
     static String verifier;
     static long expires;
@@ -25,7 +25,7 @@ final class CloudAccount {
         return SystemClock.elapsedRealtime()<expires?s:null;
     }
     static void login(MainActivity a){
-        if(!a.getPackageName().endsWith(".dev")||current!=null)return;
+        if(current!=null)return;
         try{
             byte[] raw=new byte[48];new SecureRandom().nextBytes(raw);
             verifier=encode(raw);expires=SystemClock.elapsedRealtime()+300000;
@@ -39,6 +39,13 @@ final class CloudAccount {
     }
     static void switchTo(Activity activity,NativeCloudClient.Session session){
         current=session;verifier=null;
+        if(session!=null){
+            SharedPreferences account=activity.getSharedPreferences(file(session),0);
+            if(!account.contains("onboarding_v1_done")){
+                String language=activity.getSharedPreferences(file(null),0).getString("app_language","en");
+                account.edit().putString("app_language",language).putBoolean("onboarding_v1_done",true).apply();
+            }
+        }
         activity.startActivity(new Intent(activity,MainActivity.class)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TASK));
         activity.finish();
@@ -50,10 +57,10 @@ final class CloudAccount {
     static void controls(MainActivity a,LinearLayout panel){
         NativeCloudClient.Session session=a.accountSession;
         if(session==null){
-            a.add(panel,a.action("Google · QA",false,()->login(a)),10);
+            a.add(panel,a.action("Google",false,()->login(a)),10);
             return;
         }
-        a.add(panel,a.action(a.locale.cloud("sync")+" · QA",false,()->a.dialog().setTitle(a.locale.cloud("sync"))
+        a.add(panel,a.action(a.locale.cloud("sync"),false,()->a.dialog().setTitle(a.locale.cloud("sync"))
             .setMessage(a.locale.cloud("syncConsent"))
             .setNegativeButton(android.R.string.cancel,null)
             .setPositiveButton(android.R.string.ok,(d,i)->sync(a,session)).show()),10);
@@ -65,6 +72,7 @@ final class CloudAccount {
         if(current!=session||a.accountSession!=session||session==null||a.syncBusy)return;
         SharedPreferences prefs=a.prefs;
         a.syncBusy=true;
+        final int request=++a.syncRequest;
         a.worker.execute(()->{
             try{
                 JSONObject snapshot=StudySync.capture(prefs);
@@ -77,13 +85,22 @@ final class CloudAccount {
                     try{
                         if(!local.equals(StudySync.canonical(StudySync.capture(prefs)))){notifyUser(a,a.locale.cloud("pending"));return;}
                         if(!StudySync.install(prefs,result.data,result.revision))throw new java.io.IOException();
+                        a.retryCount=0;
                         notifyUser(a,a.locale.cloud("sync")+" ✓");
-                        if(result.action==StudySync.Action.PULL)switchTo(a,session);
+                        if(!local.equals(StudySync.canonical(result.data)))switchTo(a,session);
                     }catch(Exception ignored){notifyUser(a,a.locale.cloud("pending"));}
                 });
             }catch(Exception error){
                 a.runOnUiThread(()->{
                     a.syncBusy=false;
+                    if(current==session&&!a.isFinishing()&&!a.isDestroyed()&&request==a.syncRequest
+                            &&error instanceof java.io.IOException&&!(error instanceof NativeCloudClient.Conflict)
+                            &&a.retryCount<3){
+                        long delay=5000L << a.retryCount++;
+                        a.catalogHandler.postDelayed(()->{
+                            if(current==session&&request==a.syncRequest&&a.hasWindowFocus()&&a.page==5)sync(a,session);
+                        },delay);
+                    }
                     if(current==session&&!a.isFinishing()&&!a.isDestroyed())
                         notifyUser(a,error instanceof NativeCloudClient.Conflict?a.locale.cloud("conflict"):a.locale.cloud("pending"));
                 });

@@ -47,6 +47,7 @@ final class StudySync {
                 if(!(v instanceof Integer)||(Integer)v<0)throw new JSONException("Invalid score");
             }else if(!(v instanceof String))throw new JSONException("Invalid field");
         }
+        if(data.optInt("quiz_correct",0)>data.optInt("quiz_answered",0))throw new JSONException("Invalid score");
         JSONArray cards=new JSONArray(data.optString("personal_cards_v1","[]"));
         HashSet<String> ids=new HashSet<>();
         for(int i=0;i<cards.length();i++){
@@ -101,11 +102,16 @@ final class StudySync {
         validate(local);
         NativeCloudClient.State state=api.read(session);
         if(state.revision<revision)throw new NativeCloudClient.Conflict();
+        if(state.revision==0)local=LegacyProgress.firstSync(api,session,local);
         JSONObject remote=state.revision==0?new JSONObject():state.payload.getJSONObject("study");
         if(state.revision>0&&!session.uid.equals(state.payload.getString("owner")))throw new SecurityException();
         validate(remote);
         Action action=decide(base,canonical(local),canonical(remote));
-        if(action==Action.CONFLICT)throw new NativeCloudClient.Conflict();
+        if(action==Action.CONFLICT){
+            local=StudyMerge.merge(new JSONObject(base),local,remote);
+            if(canonical(local).equals(canonical(remote)))return new Result(remote,state.revision,Action.ACK);
+            action=Action.PUSH;
+        }
         if(action==Action.PUSH){
             JSONObject payload=new JSONObject().put("schema",1).put("owner",session.uid).put("study",local);
             return new Result(local,api.compareAndSet(session,state.revision,payload),action);

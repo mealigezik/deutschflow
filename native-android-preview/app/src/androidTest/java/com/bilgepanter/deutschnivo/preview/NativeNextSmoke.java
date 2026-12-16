@@ -86,6 +86,20 @@ public final class NativeNextSmoke extends Instrumentation {
                     a.rate(personal,ReviewScheduler.Rating.EASY);
                     a.undoRating();
                     require(a.reviews.get("local:smoke-test")==old&&a.lastGrades.get("local:smoke-test")==ReviewScheduler.Rating.HARD,"Undo prior FSRS");
+                    JSONObject legacy=new JSONObject().put("card_id",23).put("last_at",1000L).put("due_at",5000L)
+                            .put("attempts",3).put("correct",2).put("last_rating","good");
+                    JSONObject prior=new JSONObject();
+                    java.util.Set<String> known=new java.util.HashSet<>();
+                    LegacyProgress.merge(legacy,prior,known);
+                    LegacyProgress.merge(legacy.put("attempts",99),prior,known);
+                    require(prior.getJSONObject("23").getInt("reviews")==3&&known.contains("23"),"Keep previous schedule");
+                    JSONObject left=new JSONObject().put("own_sentence_1","eins");
+                    JSONObject right=new JSONObject().put("own_sentence_2","zwei");
+                    require(StudyMerge.merge(new JSONObject(),left,right).length()==2,"Independent edits");
+                    try{
+                        StudyMerge.merge(new JSONObject(),left,right.put("own_sentence_1","anders"));
+                        throw new AssertionError("Overlapping edits accepted");
+                    }catch(NativeCloudClient.Conflict expected){}
                     JSONObject data=StudySync.capture(a.prefs);
                     require(!data.has("app_language")&&!data.has("catalog_last_success"),"Device fields stay local");
                     SharedPreferences second=context.getSharedPreferences("second_device_test",Context.MODE_PRIVATE);
