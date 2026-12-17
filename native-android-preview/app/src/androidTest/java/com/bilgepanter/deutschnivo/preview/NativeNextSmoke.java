@@ -44,7 +44,7 @@ public final class NativeNextSmoke extends Instrumentation {
                     require(!MainActivity.usableGermanVoice(new Voice("missing",Locale.GERMANY,500,100,false,
                             Collections.singleton(android.speech.tts.TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED))),"Missing TTS");
                     require(!a.catalogOrder.isEmpty(),"Bundled catalog");
-                    JSONObject personal=new JSONObject().put("id","local:smoke-test").put("word","die Prüfaufgabe").put("meaning","deneme görevi").put("meaning_language","tr").put("category","personal").put("cefr_level","B2").put("hint_symbol","book");
+                    JSONObject personal=new JSONObject().put("id","local:smoke-test").put("word","die Prüfaufgabe").put("meaning","deneme görevi").put("meaning_language","tr").put("category","personal").put("cefr_level","B2").put("cefr_source","estimated").put("hint_symbol","book");
                     ArrayList<JSONObject> next=new ArrayList<>(a.personalCards);next.add(personal);
                     require(a.persistPersonal(next),"Personal card stored");
                     a.restoreAll("local:smoke-test");
@@ -60,6 +60,19 @@ public final class NativeNextSmoke extends Instrumentation {
                     a.go(3);a.startGradeCards(ReviewScheduler.Rating.HARD);
                     require(a.page==1&&a.sessionCount()==1&&a.sessionIds.contains("local:smoke-test"),"Hard cards only");
                     a.go(3);require(a.sessionIds.isEmpty(),"Session ends");
+                    for(ReviewScheduler.Rating grade:new ReviewScheduler.Rating[]{
+                            ReviewScheduler.Rating.AGAIN,ReviewScheduler.Rating.GOOD,
+                            ReviewScheduler.Rating.EASY,ReviewScheduler.Rating.HARD}){
+                        a.restoreAll("local:smoke-test");a.go(1);a.clearFeedback();a.rate(personal,grade);
+                        require(a.lastGrades.get("local:smoke-test")==grade,"Updated grade "+grade);
+                        a.openGradeFilter(grade,false);
+                        require(a.matchesGrade(personal),"Vocabulary grade filter "+grade);
+                        a.startGradeCards(grade);
+                        require(a.page==1&&a.sessionCount()==1&&a.sessionIds.contains("local:smoke-test"),"Only selected grade "+grade);
+                        a.go(3);
+                    }
+                    a.startGradeCards(ReviewScheduler.Rating.AGAIN);
+                    require(a.sessionIds.isEmpty()&&a.page==3,"Empty grade does not start a session");
                     a.locale.set("ar");a.render();require(a.locale.rtl(),"Arabic RTL");
                     require(!a.ui("Yeni kelime ekle","Wort hinzufügen","Add word").equals("Add word"),"Arabic new control");
                     require(NativeLocale.CODES.length==16,"Language count");
@@ -75,7 +88,7 @@ public final class NativeNextSmoke extends Instrumentation {
                             a.reverseCards=reverse;
                             for(boolean back:new boolean[]{false,true}){
                                 a.revealed=back;a.renderFace();
-                                require(a.activeFace.getContentDescription().toString().contains("B2"),"Accessible level "+code);
+                                require(a.activeFace.getContentDescription().toString().contains("≈B2"),"Accessible estimated level "+code);
                             }
                         }
                     }
