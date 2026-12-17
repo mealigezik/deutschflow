@@ -1,0 +1,131 @@
+name: Native Android store screenshots (isolated)
+on:
+  push:
+    branches: [ops/native-0.0.0.0.2-store-assets]
+    paths: ['.github/workflows/native-store-screenshots.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: ""
+          log-accepted-android-sdk-licenses: false
+      - run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools" "emulator" "system-images;android-33;google_apis;x86_64"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Install isolated screenshot instrumentation
+        shell: bash
+        run: |
+          cat > native-android-preview/app/src/androidTest/java/com/bilgepanter/deutschnivo/preview/NativeNextSmoke.java <<'JAVA'
+          package com.bilgepanter.deutschnivo.preview;
+          import android.app.Instrumentation;
+          import android.app.Activity;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.content.SharedPreferences;
+          import android.graphics.Bitmap;
+          import android.os.Bundle;
+          import java.io.File;
+          import java.io.FileOutputStream;
+          public final class NativeNextSmoke extends Instrumentation {
+              @Override public void onCreate(Bundle b){super.onCreate(b);start();}
+              void shot(Context c,String name) throws Exception {
+                  waitForIdleSync(); Thread.sleep(800);
+                  Bitmap bmp=getUiAutomation().takeScreenshot();
+                  if(bmp==null||bmp.getWidth()!=1080||bmp.getHeight()!=1920) throw new AssertionError("Wrong screenshot size");
+                  File out=new File(c.getFilesDir(), "store-"+name+".png");
+                  try(FileOutputStream s=new FileOutputStream(out)){if(!bmp.compress(Bitmap.CompressFormat.PNG,100,s))throw new AssertionError("PNG failed");}
+                  bmp.recycle();
+              }
+              @Override public void onStart(){
+                  Bundle result=new Bundle();
+                  try{
+                      Context c=getTargetContext();
+                      if(!c.getPackageName().endsWith(".dev"))throw new AssertionError("Isolated debug target required");
+                      SessionVault.clear(c);
+                      SharedPreferences p=c.getSharedPreferences("native_preview_progress",Context.MODE_PRIVATE);
+                      if(!p.edit().clear().putBoolean("onboarding_v1_done",true).putString("app_language","en").putString("profile_level","B2").putString("profile_goal","TestDaF").putBoolean("aurora_motion",false).putLong("catalog_last_success",System.currentTimeMillis()).commit())throw new AssertionError("Seed failed");
+                      MainActivity a=(MainActivity)startActivitySync(new Intent(c,MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                      waitForIdleSync();
+                      if(a.catalogOrder.isEmpty())throw new AssertionError("No catalog");
+                      for(String lang:new String[]{"en","tr"}){
+                          runOnMainSync(()->{a.locale.set(lang);a.go(0);});shot(c,lang+"-01-plan");
+                          runOnMainSync(()->a.go(1));shot(c,lang+"-02-card");
+                          runOnMainSync(()->a.showAnswer(true));shot(c,lang+"-03-answer");
+                          runOnMainSync(()->a.go(2));shot(c,lang+"-04-library");
+                          runOnMainSync(()->{a.go(4);a.openQuiz(a.quizPool(0),false);});shot(c,lang+"-05-quiz");
+                          runOnMainSync(()->{a.closeStudy();a.go(3);});shot(c,lang+"-06-progress");
+                      }
+                      runOnMainSync(a::finish);
+                      result.putString("stream","\nSTORE_ASSETS_PASS\n"); finish(Activity.RESULT_OK,result);
+                  }catch(Throwable e){result.putString("stream","\nSTORE_ASSETS_FAIL: "+e+"\n");finish(Activity.RESULT_CANCELED,result);}
+              }
+          }
+          JAVA
+          gradle -p native-android-preview -PdnBaseOnlyTest :app:assembleDebug :app:assembleDebugAndroidTest
+      - name: Capture actual native guest screens
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo chmod a+rw /dev/kvm
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo no | avdmanager create avd --force --name DeutschNivoStore --package "system-images;android-33;google_apis;x86_64"
+          "$ANDROID_HOME/emulator/emulator" -avd DeutschNivoStore -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          trap 'adb emu kill || true' EXIT
+          timeout 300 adb wait-for-device
+          timeout 420 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 5; done'
+          adb shell input keyevent 82
+          adb shell wm size 1080x1920
+          adb shell wm density 420
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+          adb shell svc wifi disable
+          adb shell svc data disable
+          adb install native-android-preview/app/build/outputs/apk/debug/app-debug.apk
+          adb install native-android-preview/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          adb shell am instrument -w com.bilgepanter.deutschnivo.dev.test/com.bilgepanter.deutschnivo.preview.NativeNextSmoke | tee "$RUNNER_TEMP/test.log"
+          grep STORE_ASSETS_PASS "$RUNNER_TEMP/test.log"
+          mkdir -p assets/en assets/tr
+          for lang in en tr; do
+            for name in 01-plan 02-card 03-answer 04-library 05-quiz 06-progress; do
+              adb exec-out run-as com.bilgepanter.deutschnivo.dev cat "files/store-$lang-$name.png" > "assets/$lang/$name.png"
+            done
+          done
+          python3 - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          files=list(Path('assets').rglob('*.png'))
+          assert len(files)==12
+          for p in files:
+              with Image.open(p) as im:
+                  assert im.size==(1080,1920),p
+                  im.verify()
+              assert 10000<p.stat().st_size<8*1024*1024,p
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-store-screenshots-0.0.0.0.2
+          path: assets/
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: native-store-capture-logs
+          path: |
+            ${{ runner.temp }}/emulator.log
+            ${{ runner.temp }}/test.log
+          if-no-files-found: ignore
