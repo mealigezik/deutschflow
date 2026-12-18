@@ -30,9 +30,19 @@ public final class NativeNextSmoke extends Instrumentation {
             require(loaded!=null&&loaded.uid.equals(fake.uid)&&loaded.refreshToken.equals("synthetic-refresh"),"Encrypted session round trip");
             require(!context.getSharedPreferences(SessionVault.PREF,0).getAll().toString().contains("synthetic-refresh"),"No plaintext token");
             require(SessionVault.clear(context)&&SessionVault.load(context)==null,"Local signout clears envelope");
+            // The test deliberately put a synthetic credential in the vault. On some
+            // Android 35 launches the app may have restored it before the test cleared it.
+            // Reset the isolated .dev in-memory fixture too; never touch a real account.
+            runOnMainSync(()->{
+                synchronized(CloudAccount.class){
+                    CloudAccount.current=null;CloudAccount.restored=false;CloudAccount.verifier=null;
+                    CloudAccount.restore(context);
+                }
+            });
+            require(CloudAccount.current==null,"Cleared in-memory guest fixture");
             SharedPreferences p=context.getSharedPreferences("native_preview_progress",Context.MODE_PRIVATE);
             require(p.edit().clear().putBoolean("onboarding_v1_done",true).putString("app_language","tr").putBoolean("aurora_motion",false).putLong("catalog_last_success",System.currentTimeMillis()).commit(),"Seed isolated test data");
-            Intent intent=new Intent(context,MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            Intent intent=new Intent(context,MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TASK);
             MainActivity a=(MainActivity)startActivitySync(intent);waitForIdleSync();
             AtomicReference<Throwable> failure=new AtomicReference<>();
             runOnMainSync(()->{
