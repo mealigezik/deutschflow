@@ -96,20 +96,21 @@ public final class NativeNextSmoke extends Instrumentation {
                         require(a.locale.cloudStrings.getJSONObject(code).length()==11,"Cloud and reminder translations");
                         int supplementCount=0;
                         for(JSONObject card:a.catalogOrder){
-                            int id=card.optInt("id",0);if(id<823||id>861)continue;
+                            int id=card.optInt("id",0);if(id<822||id>861)continue;
                             require(a.locale.translated(card)&&code.equals(a.locale.meaningLanguage(card))&&!a.locale.meaning(card).trim().isEmpty(),"Exact-source translation "+code+" "+id);
                             String german=a.locale.germanExample(card);
                             require(!german.isEmpty()&&!german.equals(card.optString("example")),"German TTS example "+id);
+                            if(id==822&&code.equals("en"))require(a.locale.meaning(card).startsWith("blunt-cut"),"Override incorrect legacy translation");
                             String example=a.locale.example(card);
                             require(example.startsWith(german),"German example retained "+code+" "+id);
-                            require((code.equals("en")||code.equals("tr"))?example.contains(" = "):example.equals(german),"No Turkish leak into other languages "+code+" "+id);
+                            require((code.equals("en")||code.equals("tr")||(id==822&&!code.equals("de")))?example.contains(" = "):example.equals(german),"No Turkish leak into other languages "+code+" "+id);
                             if(!code.equals("tr")&&!code.equals("de")){
                                 JSONObject stale=new JSONObject(card.toString()).put("meaning","changed source");
                                 require(!a.locale.translated(stale),"Reject stale translation "+code+" "+id);
                             }
                             supplementCount++;
                         }
-                        require(supplementCount==39,"All 39 new cards checked "+code);
+                        require(supplementCount==40,"All 39 new cards and corrected card checked "+code);
                         boolean rtl=code.equals("fa")||code.equals("ar");
                         a.go(1);
                         require(a.root.getLayoutDirection()==(rtl?1:0),"Layout "+code);

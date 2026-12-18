@@ -2,6 +2,47 @@
   "version": 1,
   "review_status": "model-produced; native-speaker review pending",
   "cards": {
+    "822": {
+      "word": "stumpf geschnitten",
+      "source": "küt kesilmiş, uçları düz kesilmiş (saç)",
+      "originalExample": "Das Mädchen hat stumpf geschnittene Haare, die bis zum Kinn reichen. = Kızın çenesine kadar uzanan küt kesilmiş saçları var.",
+      "germanExample": "Das Mädchen hat stumpf geschnittene Haare, die bis zum Kinn reichen.",
+      "turkishExample": "Kızın çenesine kadar uzanan küt kesilmiş saçları var.",
+      "englishExample": "The girl has blunt-cut hair that reaches her chin.",
+      "meaning": {
+        "en": "blunt-cut; cut straight across (hair)",
+        "ar": "مقصوص بشكل مستقيم ومتساوي الأطراف (الشعر)",
+        "bg": "подстригано с равни, прави краища (коса)",
+        "es": "cortado recto, sin capas (cabello)",
+        "fa": "صاف و یکدست کوتاه‌شده (مو)",
+        "fr": "coupé droit, avec les pointes nettes (cheveux)",
+        "hi": "सीधे और बराबर कटे हुए (बाल)",
+        "ko": "끝을 일자로 똑같이 자른 (머리카락)",
+        "pl": "obcięte na prosto, równe na końcach (włosy)",
+        "pt": "cortado a direito, com pontas retas (cabelo)",
+        "ro": "tuns drept, cu vârfurile la același nivel (păr)",
+        "ru": "подстриженные ровным срезом (волосы)",
+        "uk": "підстрижені рівним зрізом (волосся)",
+        "zh": "齐剪的；发尾剪成一条直线的（头发）"
+      },
+      "examples": {
+        "en": "The girl has blunt-cut hair that reaches her chin.",
+        "ar": "شعر الفتاة مقصوص بشكل مستقيم ويصل إلى ذقنها.",
+        "bg": "Момичето има коса, подстригана с равни краища, която стига до брадичката ѝ.",
+        "es": "La niña tiene el pelo cortado recto, hasta la barbilla.",
+        "fa": "موهای دختر صاف و یکدست کوتاه شده و تا چانه‌اش می‌رسد.",
+        "fr": "La fille a les cheveux coupés droit, qui lui arrivent au menton.",
+        "hi": "लड़की के बाल सीधे कटे हुए हैं और उसकी ठोड़ी तक आते हैं।",
+        "ko": "소녀는 턱까지 오는 일자로 자른 머리카락을 하고 있다.",
+        "pl": "Dziewczynka ma włosy obcięte na prosto, sięgające brody.",
+        "pt": "A menina tem o cabelo cortado a direito, à altura do queixo.",
+        "ro": "Fata are părul tuns drept, până la bărbie.",
+        "ru": "У девочки волосы подстрижены ровным срезом до подбородка.",
+        "uk": "У дівчинки волосся підстрижене рівним зрізом до підборіддя.",
+        "zh": "女孩的头发齐剪至下巴。"
+      },
+      "correction": true
+    },
     "823": {
       "word": "sich zuwenden",
       "source": "Bir şeye yönelmek, bir konuyu ele almak",

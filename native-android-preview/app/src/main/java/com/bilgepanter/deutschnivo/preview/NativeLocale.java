@@ -61,8 +61,8 @@ final class NativeLocale {
     private JSONObject translation(JSONObject card){
         JSONObject cards=pack.optJSONObject("cards");
         JSONObject row=cards==null?null:cards.optJSONObject(card.optString("id"));
-        if(matchesSource(row,card)&&!row.optString("meaning").trim().isEmpty())return row;
         JSONObject entry=supplemental(card);
+        if(matchesSource(row,card)&&!row.optString("meaning").trim().isEmpty()&&(entry==null||!entry.optBoolean("correction",false)))return row;
         if(entry==null)return null;
         String meaning=lookup(entry.optJSONObject("meaning"),language);
         if(meaning.trim().isEmpty())return null;
@@ -95,6 +95,8 @@ final class NativeLocale {
         if(entry!=null&&original.equals(entry.optString("originalExample"))){
             String german=entry.optString("germanExample");
             if(language.equals("tr"))return german+" = "+entry.optString("turkishExample");
+            String corrected=lookup(entry.optJSONObject("examples"),language);
+            if(!corrected.trim().isEmpty())return german+" = "+corrected;
             if(language.equals("en"))return german+" = "+entry.optString("englishExample");
             return german;
         }

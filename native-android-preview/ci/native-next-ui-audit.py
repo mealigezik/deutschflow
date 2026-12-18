@@ -50,7 +50,7 @@ print('Metadata rows',len(facts),'exam-list matches',sum('cefr_level' in row for
 # Source-bound supplemental translations: 39 cards × 14 meanings.
 supplement=json.loads((root/'app/src/main/assets/native-card-supplement.json').read_text())
 assert supplement['review_status']=='model-produced; native-speaker review pending'
-assert set(supplement['cards'])==set(map(str,range(823,862)))
+assert set(supplement['cards'])==set(map(str,range(822,862)))
 for card_id,row in supplement['cards'].items():
     source=bundled[card_id]
     assert row['word']==source['word'] and row['source']==source['meaning']
@@ -58,8 +58,11 @@ for card_id,row in supplement['cards'].items():
     assert set(row['meaning'])==languages|{'en'}
     assert all(isinstance(s,str) and s.strip() for s in row['meaning'].values())
     assert all(row[field].strip() for field in ('germanExample','turkishExample','englishExample'))
-    assert row['originalExample'] in (row['germanExample']+' ('+row['turkishExample']+')',row['germanExample']+' - '+row['turkishExample'])
-print('Supplemental translations: 39 × 14 = 546 source-bound glosses; 39 English examples; German examples in all other languages')
+    assert row['originalExample'] in (row['germanExample']+' ('+row['turkishExample']+')',row['germanExample']+' - '+row['turkishExample'],row['germanExample']+' = '+row['turkishExample'])
+    if card_id=='822':
+        assert row['correction'] is True and set(row['examples'])==languages|{'en'}
+        assert all(isinstance(s,str) and s.strip() for s in row['examples'].values())
+print('Supplemental translations: 39 × 14 = 546 new source-bound glosses; 14 legacy gloss and example corrections; 39 new English examples')
 
 # C2-target editorial candidates remain out of the shipped catalog.
 draft=json.loads((root.parent/'ops/staging/c2-candidate-cards.json').read_text())
