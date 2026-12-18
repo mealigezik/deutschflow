@@ -12,7 +12,7 @@ final class NativeLocale {
     static final String[] FLAGS={"🇬🇧","🇩🇪","🇹🇷","🇸🇦","🇧🇬","🇪🇸","🇮🇷","🇫🇷","🇮🇳","🇰🇷","🇵🇱","🇵🇹","🇷🇴","🇷🇺","🇺🇦","🇨🇳"};
     final Context context; final JSONObject core, nativeStrings, english;
     private JSONObject pack=new JSONObject();
-    final JSONObject extraStrings, cloudStrings, supplementalCards;
+    final JSONObject extraStrings, cloudStrings, supplementalCards, englishCorrections;
     String cloud(String key){
         String value=lookup(cloudStrings.optJSONObject(language),key);
         return value.isEmpty()?lookup(cloudStrings.optJSONObject("en"),key):value;
@@ -20,7 +20,7 @@ final class NativeLocale {
     String language="en";
     NativeLocale(Context c){
         context=c;
-        supplementalCards=read("native-card-supplement.json").optJSONObject("cards");cloudStrings=read("native-cloud.json");core=read("native-core.json");nativeStrings=read("native-ui.json");english=read("translations/en.json").optJSONObject("ui");extraStrings=read("native-next-ui.json");
+        JSONObject supplement=read("native-card-supplement.json");supplementalCards=supplement.optJSONObject("cards");englishCorrections=supplement.optJSONObject("englishCorrections");cloudStrings=read("native-cloud.json");core=read("native-core.json");nativeStrings=read("native-ui.json");english=read("translations/en.json").optJSONObject("ui");extraStrings=read("native-next-ui.json");
     }
     static boolean supports(String code){return Arrays.asList(CODES).contains(code);}
     static String name(String code){int i=Arrays.asList(CODES).indexOf(code);return NAMES[i<0?0:i];}
@@ -59,6 +59,8 @@ final class NativeLocale {
         return matchesSource(row,card)?row:null;
     }
     private JSONObject translation(JSONObject card){
+        JSONObject corrected=language.equals("en")&&englishCorrections!=null?englishCorrections.optJSONObject(card.optString("id")):null;
+        if(matchesSource(corrected,card))return corrected;
         JSONObject cards=pack.optJSONObject("cards");
         JSONObject row=cards==null?null:cards.optJSONObject(card.optString("id"));
         JSONObject entry=supplemental(card);

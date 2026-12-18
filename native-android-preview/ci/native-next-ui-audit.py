@@ -78,3 +78,11 @@ for r in drafts:
     assert r['word'].casefold().strip() not in known_words
     assert all(r[k].strip() for k in ('meaning_tr','explanation_de','synonyms_de','collocation_de','example_de','example_tr','pos','grammar','topic'))
 print('15 original C2-target candidates validated structurally (staging, not published)')
+
+assert len(supplement['englishCorrections'])==23
+for card_id,row in supplement['englishCorrections'].items():
+    source=bundled[card_id]
+    assert row['word']==source['word'] and row['source']==source['meaning'] and row['originalExample']==source['example']
+    assert row['meaning'].strip() and row['example'].strip()
+    assert [line.split(' = ')[0] for line in row['example'].splitlines() if line.strip()]==[line.split(' = ')[0] for line in row['originalExample'].splitlines() if line.strip()]
+print('23 legacy English meaning and example corrections, source bound')

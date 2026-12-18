@@ -121,6 +121,18 @@ public final class NativeNextSmoke extends Instrumentation {
                             supplementCount++;
                         }
                         require(supplementCount==40,"All 39 new cards and corrected card checked "+code);
+                        if(code.equals("en")){
+                            require(a.locale.englishCorrections.length()==23,"Legacy correction count");
+                            int englishChecked=0;
+                            for(JSONObject card:a.catalogOrder){
+                                JSONObject expected=a.locale.englishCorrections.optJSONObject(card.optString("id"));
+                                if(expected==null)continue;
+                                require(a.locale.meaning(card).equals(expected.getString("meaning")),"Legacy meaning override "+card.optString("id"));
+                                require(a.locale.example(card).equals(expected.getString("example")),"Legacy example override "+card.optString("id"));
+                                englishChecked++;
+                            }
+                            require(englishChecked==23,"All English legacy corrections checked");
+                        }
                         boolean rtl=code.equals("fa")||code.equals("ar");
                         a.go(1);
                         require(a.root.getLayoutDirection()==(rtl?1:0),"Layout "+code);

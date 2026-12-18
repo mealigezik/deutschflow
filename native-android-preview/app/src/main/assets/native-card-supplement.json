@@ -979,5 +979,168 @@
       "turkishExample": "Araba su birikintisinden geçti, bunun sonucunda ıslandım.",
       "englishExample": "The car drove through the puddle, so I got wet."
     }
+  },
+  "englishCorrections": {
+    "3": {
+      "word": "die Abschaffung",
+      "source": "kaldırılma, ilga",
+      "meaning": "abolition; repeal",
+      "originalExample": "Die Abschaffung der Studiengebühren wird kontrovers diskutiert. = Üniversite harçlarının kaldırılması tartışmalı biçimde ele alınıyor.\n\nDie Abschaffung der Regelung hat Vorteile. = Düzenlemenin kaldırılmasının avantajları var.",
+      "example": "Die Abschaffung der Studiengebühren wird kontrovers diskutiert. = The abolition of tuition fees is the subject of controversial debate.\n\nDie Abschaffung der Regelung hat Vorteile. = Abolishing the regulation has advantages."
+    },
+    "38": {
+      "word": "der Verlust",
+      "source": "kayıp; yitirme",
+      "meaning": "loss",
+      "originalExample": "Beim Schiffsverkehr kann es zum Verlust von Ladung kommen. = Gemi taşımacılığında yük kaybı yaşanabilir.\n\nDer Verlust wichtiger Daten wäre problematisch. = Önemli verilerin kaybı sorun yaratırdı.",
+      "example": "Beim Schiffsverkehr kann es zum Verlust von Ladung kommen. = Cargo may be lost during maritime transport.\n\nDer Verlust wichtiger Daten wäre problematisch. = The loss of important data would be problematic."
+    },
+    "58": {
+      "word": "die Anlagerung",
+      "source": "tutunma; birikme",
+      "meaning": "accumulation; deposition; attachment",
+      "originalExample": "Die Anlagerung von Schadstoffen an Mikroplastik wird untersucht. = Zararlı maddelerin mikroplastiğe tutunması inceleniyor.\n\nDie Anlagerung erfolgt an der Oberfläche. = Tutunma yüzeyde gerçekleşiyor.",
+      "example": "Die Anlagerung von Schadstoffen an Mikroplastik wird untersucht. = The attachment of pollutants to microplastics is being studied.\n\nDie Anlagerung erfolgt an der Oberfläche. = The attachment occurs on the surface."
+    },
+    "122": {
+      "word": "das Gruppenlernen",
+      "source": "grup hâlinde öğrenme",
+      "meaning": "group learning",
+      "originalExample": "Gruppenlernen kann motivierend sein. = Grup hâlinde öğrenmek motive edici olabilir.\n\nGruppenlernen fördert den Austausch von Ideen. = Grup hâlinde öğrenme fikir alışverişini destekler.",
+      "example": "Gruppenlernen kann motivierend sein. = Learning in groups can be motivating.\n\nGruppenlernen fördert den Austausch von Ideen. = Group learning encourages the exchange of ideas."
+    },
+    "182": {
+      "word": "der Vortrag",
+      "source": "sunum, konuşma",
+      "meaning": "presentation; talk; lecture",
+      "originalExample": "Morgen halte ich einen Vortrag. = Yarın bir sunum yapacağım.\n\nDer Vortrag behandelt den Klimawandel. = Sunum iklim değişikliğini ele alıyor.",
+      "example": "Morgen halte ich einen Vortrag. = I am giving a presentation tomorrow.\n\nDer Vortrag behandelt den Klimawandel. = The presentation deals with climate change."
+    },
+    "225": {
+      "word": "diskret",
+      "source": "gizliliğe dikkat eden, göze batmayan",
+      "meaning": "discreet; tactful; unobtrusive",
+      "originalExample": "Sie geht diskret mit persönlichen Daten um. = Kişisel verileri gizliliğe dikkat ederek işler.\n\nBitte behandeln Sie diese Information diskret. = Lütfen bu bilgiyi gizlilikle ele alın.",
+      "example": "Sie geht diskret mit persönlichen Daten um. = She handles personal data discreetly.\n\nBitte behandeln Sie diese Information diskret. = Please treat this information confidentially."
+    },
+    "232": {
+      "word": "die Kundenbetreuung",
+      "source": "müşteri hizmetleri, müşteriyle ilgilenme",
+      "meaning": "customer support; customer care",
+      "originalExample": "Gute Kundenbetreuung schafft Vertrauen. = İyi müşteri hizmetleri güven oluşturur.\n\nGute Kundenbetreuung schafft Vertrauen. = İyi müşteri hizmeti güven oluşturur.",
+      "example": "Gute Kundenbetreuung schafft Vertrauen. = Good customer care builds trust.\n\nGute Kundenbetreuung schafft Vertrauen. = Good customer care builds trust."
+    },
+    "261": {
+      "word": "der Wegfall",
+      "source": "ortadan kalkma, kaldırılma",
+      "meaning": "elimination; discontinuation; cessation",
+      "originalExample": "Der Wegfall der Gebühr entlastet viele Familien. = Ücretin kaldırılması birçok aileyi rahatlatıyor.\n\nDer Wegfall dieser Kosten entlastet den Haushalt. = Bu masrafların kalkması bütçeyi rahatlatıyor.",
+      "example": "Der Wegfall der Gebühr entlastet viele Familien. = Removing the fee relieves many families financially.\n\nDer Wegfall dieser Kosten entlastet den Haushalt. = Removing these costs eases the household budget."
+    },
+    "323": {
+      "word": "die Täuschung",
+      "source": "aldatma, yanıltma",
+      "meaning": "deception; misleading",
+      "originalExample": "Sie bemerkte die Täuschung sofort. = Aldatmacayı hemen fark etti.\n\nDie Täuschung wurde schnell entdeckt. = Aldatma hızla ortaya çıkarıldı.",
+      "example": "Sie bemerkte die Täuschung sofort. = She noticed the deception immediately.\n\nDie Täuschung wurde schnell entdeckt. = The deception was quickly discovered."
+    },
+    "430": {
+      "word": "die Abkürzung",
+      "source": "kısaltma",
+      "meaning": "abbreviation",
+      "originalExample": "Was bedeutet diese Abkürzung? = Bu kısaltma ne anlama geliyor?\n\nDiese Abkürzung steht für eine Organisation. = Bu kısaltma bir kuruluşu ifade ediyor.",
+      "example": "Was bedeutet diese Abkürzung? = What does this abbreviation mean?\n\nDiese Abkürzung steht für eine Organisation. = This abbreviation stands for an organisation."
+    },
+    "444": {
+      "word": "sondern",
+      "source": "değil, aksine",
+      "meaning": "but rather (after a negation)",
+      "originalExample": "Ich fahre nicht mit dem Auto, sondern mit dem Bus. = Arabayla değil, otobüsle gidiyorum.\n\nDas Problem liegt nicht am Preis, sondern an der Qualität. = Sorun fiyattan değil, kaliteden kaynaklanıyor.",
+      "example": "Ich fahre nicht mit dem Auto, sondern mit dem Bus. = I am not travelling by car, but rather by bus.\n\nDas Problem liegt nicht am Preis, sondern an der Qualität. = The problem is not the price, but rather the quality."
+    },
+    "497": {
+      "word": "der Notizzettel",
+      "source": "not kâğıdı",
+      "meaning": "note slip; notepad sheet",
+      "originalExample": "Ich schreibe die neuen Wörter auf einen Notizzettel. = Yeni kelimeleri not kâğıdına yazıyorum.\n\nIch schreibe die Adresse auf einen Notizzettel. = Adresi küçük bir not kâğıdına yazıyorum.",
+      "example": "Ich schreibe die neuen Wörter auf einen Notizzettel. = I write the new words on a note slip.\n\nIch schreibe die Adresse auf einen Notizzettel. = I write the address on a small note slip."
+    },
+    "552": {
+      "word": "die Einführung",
+      "source": "Giriş, tanıtım, uygulamaya koyma",
+      "meaning": "introduction; implementation; launch",
+      "originalExample": "Der Text gibt eine kurze Einführung in das Thema Smart Home. = Metin akıllı ev konusuna kısa bir giriş yapıyor.\n\nDie Einführung neuer Technologien braucht Zeit. = Yeni teknolojilerin devreye alınması zaman alıyor.",
+      "example": "Der Text gibt eine kurze Einführung in das Thema Smart Home. = The text gives a brief introduction to the topic of smart homes.\n\nDie Einführung neuer Technologien braucht Zeit. = Introducing new technologies takes time."
+    },
+    "554": {
+      "word": "die Anschaffung",
+      "source": "Satın alma, edinme, temin etme",
+      "meaning": "purchase; acquisition; procurement",
+      "originalExample": "Die Anschaffung smarter Geräte kann sehr teuer sein. = Akıllı cihazların satın alınması çok pahalı olabilir.\n\nDie Anschaffung eines neuen Computers lohnt sich. = Yeni bir bilgisayar almak buna değer.",
+      "example": "Die Anschaffung smarter Geräte kann sehr teuer sein. = Purchasing smart devices can be very expensive.\n\nDie Anschaffung eines neuen Computers lohnt sich. = Buying a new computer is worthwhile."
+    },
+    "574": {
+      "word": "die Auseinandersetzung mit etwas",
+      "source": "bir konuyla derinlemesine ilgilenme, ele alma",
+      "meaning": "in-depth engagement with a topic; examination of an issue",
+      "originalExample": "Die Auseinandersetzung mit Musik fördert neue Ideen.",
+      "example": "Die Auseinandersetzung mit Musik fördert neue Ideen. = Engaging deeply with music encourages new ideas."
+    },
+    "578": {
+      "word": "die kreative Auseinandersetzung",
+      "source": "yaratıcı biçimde ele alma",
+      "meaning": "creative engagement with a subject",
+      "originalExample": "Digitale Programme fördern die kreative Auseinandersetzung mit Musik.",
+      "example": "Digitale Programme fördern die kreative Auseinandersetzung mit Musik. = Digital programs encourage creative engagement with music."
+    },
+    "697": {
+      "word": "die Rückverweisung",
+      "source": "önceki ifadeye gönderme",
+      "meaning": "back-reference; reference to an earlier statement",
+      "originalExample": "Das Pronomen stellt eine Rückverweisung her. = Zamir önceki ifadeye gönderme yapıyor.",
+      "example": "Das Pronomen stellt eine Rückverweisung her. = The pronoun refers back to an earlier statement."
+    },
+    "698": {
+      "word": "die Wiederaufnahme",
+      "source": "yeniden ele alma",
+      "meaning": "resumption; taking up again",
+      "originalExample": "Die Wiederaufnahme des Themas macht den Text verständlicher. = Konunun yeniden ele alınması metni anlaşılır kılıyor.",
+      "example": "Die Wiederaufnahme des Themas macht den Text verständlicher. = Taking up the topic again makes the text easier to understand."
+    },
+    "706": {
+      "word": "der Verzicht",
+      "source": "vazgeçme",
+      "meaning": "renunciation; foregoing something",
+      "originalExample": "Ein vollständiger Verzicht ist schwierig. = Tamamen vazgeçmek zordur.",
+      "example": "Ein vollständiger Verzicht ist schwierig. = Giving something up completely is difficult."
+    },
+    "723": {
+      "word": "Verzicht auf",
+      "source": "...den vazgeçme",
+      "meaning": "foregoing; renunciation of something",
+      "originalExample": "Der Verzicht auf soziale Medien ist nicht einfach. = Sosyal medyadan vazgeçmek kolay değil.",
+      "example": "Der Verzicht auf soziale Medien ist nicht einfach. = Giving up social media is not easy."
+    },
+    "724": {
+      "word": "Umgang mit",
+      "source": "... ile başa çıkma, kullanma biçimi",
+      "meaning": "handling; dealing with something",
+      "originalExample": "Ein bewusster Umgang mit dem Internet ist wichtig. = İnternetin bilinçli kullanımı önemlidir.",
+      "example": "Ein bewusster Umgang mit dem Internet ist wichtig. = It is important to use the internet consciously."
+    },
+    "739": {
+      "word": "die Vernetzung",
+      "source": "ağ üzerinden bağlantı kurma",
+      "meaning": "networking; interconnection",
+      "originalExample": "Die Vernetzung der Geräte erleichtert den Alltag. = Cihazların birbirine bağlanması günlük hayatı kolaylaştırır.",
+      "example": "Die Vernetzung der Geräte erleichtert den Alltag. = Connecting the devices makes everyday life easier."
+    },
+    "741": {
+      "word": "der Einbruch",
+      "source": "hırsızlık amacıyla zorla girme",
+      "meaning": "break-in; burglary",
+      "originalExample": "Die Kamera meldet einen Einbruch. = Kamera bir eve izinsiz girildiğini bildiriyor.",
+      "example": "Die Kamera meldet einen Einbruch. = The camera reports a break-in."
+    }
   }
 }
