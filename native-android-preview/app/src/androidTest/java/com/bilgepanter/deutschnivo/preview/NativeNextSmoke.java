@@ -53,9 +53,18 @@ public final class NativeNextSmoke extends Instrumentation {
                     require(a.hintKey(personal).equals("book"),"Personal visual hint");
                     require(a.validSource(personal,2)&&!a.validSource(personal,1),"Personal source filter");
                     a.toggleFavorite(personal);require(a.validSource(personal,3),"Favorite filter");
-                    a.go(1);a.rate(personal,ReviewScheduler.Rating.HARD);
+                    require(!a.reviews.containsKey("local:smoke-test"),"Fresh isolated review");
+                    a.startSession(Collections.singletonList(personal),"Undo regression");
+                    require(a.activeCard!=null&&"local:smoke-test".equals(a.activeCard.optString("id")),"Personal card active");
+                    require(a.saveReviews(),"Persist initial review state");
+                    String beforeUndo=StudySync.canonical(StudySync.capture(a.prefs));
+                    JSONObject unrelated=a.catalogOrder.get(0);
+                    a.rate(unrelated,ReviewScheduler.Rating.GOOD);
+                    require(!a.reviews.containsKey(unrelated.optString("id")),"Reject stale card rating");
+                    a.rate(personal,ReviewScheduler.Rating.HARD);
                     require(a.lastGrades.get("local:smoke-test")==ReviewScheduler.Rating.HARD,"Rating persisted");
                     a.undoRating();require(!a.reviews.containsKey("local:smoke-test"),"Undo new review");
+                    require(beforeUndo.equals(StudySync.canonical(StudySync.capture(a.prefs))),"Undo restores exact persisted progress");
                     a.rate(personal,ReviewScheduler.Rating.HARD);
                     a.go(3);a.startGradeCards(ReviewScheduler.Rating.HARD);
                     require(a.page==1&&a.sessionCount()==1&&a.sessionIds.contains("local:smoke-test"),"Hard cards only");
@@ -102,11 +111,14 @@ public final class NativeNextSmoke extends Instrumentation {
                     groups.put("test",new java.util.HashSet<>(java.util.Collections.singleton("local:smoke-test")));
                     require(a.saveCollections(groups),"Save collection");
                     require(a.prefs.edit().putString("own_sentence_local:smoke-test","Ein Test.").commit(),"Save sentence");
+                    a.startSession(Collections.singletonList(personal),"Undo existing review");
                     a.clearFeedback();
+                    String previousReview=StudySync.canonical(StudySync.capture(a.prefs));
                     ReviewScheduler.State old=a.reviews.get("local:smoke-test");
                     a.rate(personal,ReviewScheduler.Rating.EASY);
                     a.undoRating();
                     require(a.reviews.get("local:smoke-test")==old&&a.lastGrades.get("local:smoke-test")==ReviewScheduler.Rating.HARD,"Undo prior FSRS");
+                    require(previousReview.equals(StudySync.canonical(StudySync.capture(a.prefs))),"Undo prior review persisted exactly");
                     JSONObject suggestion=new JSONObject().put("meaning","tren").put("explanation","Ein Verkehrsmittel")
                             .put("syn","Bahn").put("coll","Zug fahren").put("example","Der Zug kommt.").put("id","ignored");
                     require(!LocalSuggestions.parse(suggestion.toString()).has("id"),"Safe suggestion fields");
@@ -114,6 +126,12 @@ public final class NativeNextSmoke extends Instrumentation {
                         LocalSuggestions.parse(suggestion.put("example","https://invalid.example").toString());
                         throw new AssertionError("Invalid suggestion accepted");
                     }catch(org.json.JSONException expected){}
+                    suggestion.put("example","Der Zug kommt.").put("meaning","قطار");
+                    require("قطار".equals(LocalSuggestions.parse(suggestion.toString()).getString("meaning")),"RTL AI suggestion");
+                    for(String invalid:new String[]{"", "x\u202Ey", "x\n y"}){
+                        try{LocalSuggestions.parse(suggestion.put("meaning",invalid).toString());throw new AssertionError("Invalid suggestion accepted");}
+                        catch(org.json.JSONException expected){}
+                    }
                     JSONObject legacy=new JSONObject().put("card_id",23).put("last_at",1000L).put("due_at",5000L)
                             .put("attempts",3).put("correct",2).put("last_rating","good");
                     JSONObject prior=new JSONObject();
@@ -134,6 +152,11 @@ public final class NativeNextSmoke extends Instrumentation {
                     require(StudySync.install(second,data,1),"Second store");
                     String same=StudySync.canonical(StudySync.capture(second));
                     require(same.equals(StudySync.canonical(data)),"Cross-store round trip");
+                    require(second.edit().putString("own_sentence_during_sync","Neuer Satz.").commit(),"Edit during upload");
+                    require(StudySync.acknowledgeUpload(second,data,2),"Acknowledge upload without overwriting edit");
+                    require("Neuer Satz.".equals(second.getString("own_sentence_during_sync",""))&&same.equals(second.getString(StudySync.BASE,""))&&second.getLong(StudySync.REV,0)==2,"Preserve concurrent local edit and advance baseline");
+                    require(!StudySync.acknowledgeUpload(second,data,1),"Reject older baseline");
+                    require(StudySync.install(second,data,2),"Restore isolated fixture");
                     require(StudySync.decide("{}",same,"{}")==StudySync.Action.PUSH,"First push");
                     require(StudySync.decide("{}","{}",same)==StudySync.Action.PULL,"First pull");
                     require(StudySync.decide("{}",same,same)==StudySync.Action.ACK,"Retry after lost ACK");

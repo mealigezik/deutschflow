@@ -26,6 +26,7 @@ final class LocalSuggestions {
     }
     static void offer(MainActivity a,EditText[] fields,String[] keys,Spinner language){
         String word=fields[0].getText().toString().trim();
+        final NativeCloudClient.Session account=a.accountSession;
         int index=language.getSelectedItemPosition();
         if(index<0||!word.matches("[\\p{L}\\p{M} ’'-]{1,80}")){CloudAccount.notifyUser(a,a.locale.cloud("word"));return;}
         a.dialog().setTitle("Gemini Nano · "+NativeLocale.NAMES[index])
@@ -36,13 +37,13 @@ final class LocalSuggestions {
                         .invoke(null,a.getApplicationContext(),word,NativeLocale.NAMES[index]);
                     JSONObject result=parse(raw);
                     a.runOnUiThread(()->{
-                        if(!fields[0].isAttachedToWindow()||a.isDestroyed()||a.isFinishing()
+                        if(CloudAccount.current!=account||!fields[0].isAttachedToWindow()||a.isDestroyed()||a.isFinishing()
                                 ||!word.equals(fields[0].getText().toString().trim())||index!=language.getSelectedItemPosition())return;
                         for(int n=1;n<=5;n++)if(fields[n].length()==0)fields[n].setText(result.optString(keys[n]));
                         CloudAccount.notifyUser(a,a.locale.cloud("review"));
                     });
                 }catch(Exception|LinkageError error){
-                    a.runOnUiThread(()->{if(!a.isDestroyed()&&fields[0].isAttachedToWindow())CloudAccount.notifyUser(a,a.locale.cloud("unavailable"));});
+                    a.runOnUiThread(()->{if(CloudAccount.current==account&&!a.isDestroyed()&&!a.isFinishing()&&fields[0].isAttachedToWindow())CloudAccount.notifyUser(a,a.locale.cloud("unavailable"));});
                 }
             })).show();
     }

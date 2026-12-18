@@ -448,7 +448,7 @@ public final class MainActivity extends Activity {
         startSession(new ArrayList<>(due.subList(0,Math.min(DAILY_GOAL,due.size()))),tr("Bugünkü çalışma"));
     }
     void rate(JSONObject card,ReviewScheduler.Rating rating){
-        String id=val(card,"id");if(id.equals(ratedId)||flipping)return;
+        String id=val(card,"id");if(page!=1||setupStep>=0||activeCard==null||!id.equals(val(activeCard,"id"))||id.equals(ratedId)||flipping||CloudAccount.current!=accountSession)return;
         syncDay();UndoState before=new UndoState(id);
         ReviewScheduler.State state=ReviewScheduler.review(before.state,rating,System.currentTimeMillis());
         reviews.put(id,state);lastGrades.put(id,rating);if(rating==ReviewScheduler.Rating.GOOD||rating==ReviewScheduler.Rating.EASY)learned.add(id);else if(rating==ReviewScheduler.Rating.AGAIN)learned.remove(id);
@@ -457,9 +457,8 @@ public final class MainActivity extends Activity {
         undoState=before;ratedId=id;feedbackRating=rating;reward(rating);renderRatings();updateDailyLabel();
     }
     void undoRating(){
-        if(undoState==null||activeCard==null||!undoState.id.equals(val(activeCard,"id"))||flipping)return;
-        if(!undoState.day.equals(dayKey(System.currentTimeMillis()))){undoState=null;renderRatings();return;}
-        UndoState after=new UndoState(undoState.id);undoState.restore();
+        if(page!=1||setupStep>=0||undoState==null||activeCard==null||!undoState.id.equals(ratedId)||!undoState.id.equals(val(activeCard,"id"))||flipping||CloudAccount.current!=accountSession)return;
+        syncDay();UndoState after=new UndoState(undoState.id);undoState.restore();syncDay();
         if(!saveReviews()){after.restore();Toast.makeText(this,tr("İlerleme kaydedilemedi. Yeniden dene."),Toast.LENGTH_LONG).show();return;}
         clearFeedback();renderRatings();updateDailyLabel();
     }
@@ -483,7 +482,7 @@ public final class MainActivity extends Activity {
     LinearLayout panel(){LinearLayout p=column();p.setPadding(dp(20),dp(18),dp(20),dp(18));p.setBackground(shape(PANEL,EDGE,22));add(content,p,14);return p;}
     void title(LinearLayout p,String text){add(p,label(text,14,MUTED,true),0);}
     void go(int dest){if(dest!=1){sessionIds.clear();sessionTitle="";}page=dest;revealed=false;clearFeedback();if(dest==0||dest==1||dest==2)applyPendingCatalog();if(dest==2){gradeFilter=null;legacyFilter=false;search="";wordLimit=80;}render();}
-    void render(){flipping=false;activeFace=null;answerDetails=null;ratingsArea=null;dailyLabel=null;dailySegments=null;root.removeAllViews();applyTheme();root.setLayoutDirection(locale.rtl()?View.LAYOUT_DIRECTION_RTL:View.LAYOUT_DIRECTION_LTR);
+    void render(){flipping=false;activeFace=null;activeCard=null;answerDetails=null;ratingsArea=null;dailyLabel=null;dailySegments=null;root.removeAllViews();applyTheme();root.setLayoutDirection(locale.rtl()?View.LAYOUT_DIRECTION_RTL:View.LAYOUT_DIRECTION_LTR);
         LinearLayout header=row();header.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);header.setPadding(dp(16),dp(6),dp(10),dp(8));
         ImageView logo=new ImageView(this);logo.setImageResource(R.drawable.header_symbol);logo.setScaleType(ImageView.ScaleType.FIT_CENTER);logo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);header.addView(logo,new LinearLayout.LayoutParams(dp(36),dp(40)));
         TextView name=label("DeutschNivo",20,WHITE,true);android.text.SpannableString brand=new android.text.SpannableString("DeutschNivo");brand.setSpan(new android.text.style.ForegroundColorSpan(light?0xff805600:BRAND),7,11,0);name.setText(brand);name.setSingleLine(true);name.setIncludeFontPadding(false);name.setPadding(dp(7),0,dp(5),0);name.setGravity(Gravity.CENTER_VERTICAL);name.setTextSize(21);name.setHorizontallyScrolling(false);name.setEllipsize(null);

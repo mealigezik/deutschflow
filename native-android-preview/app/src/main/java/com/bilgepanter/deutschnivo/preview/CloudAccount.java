@@ -99,7 +99,10 @@ final class CloudAccount {
                     a.syncBusy=false;
                     if(current!=session||a.isFinishing()||a.isDestroyed())return;
                     try{
-                        if(!local.equals(StudySync.canonical(StudySync.capture(prefs)))){notifyUser(a,a.locale.cloud("pending"));return;}
+                        if(!local.equals(StudySync.canonical(StudySync.capture(prefs)))){
+                            if(local.equals(StudySync.canonical(result.data))&&!StudySync.acknowledgeUpload(prefs,snapshot,result.revision))throw new java.io.IOException();
+                            notifyUser(a,a.locale.cloud("pending"));return;
+                        }
                         if(!StudySync.install(prefs,result.data,result.revision))throw new java.io.IOException();
                         a.retryCount=0;
                         notifyUser(a,a.locale.cloud("sync")+" ✓");

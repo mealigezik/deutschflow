@@ -93,6 +93,12 @@ final class StudySync {
         }
         return edit.putLong(REV,revision).putString(BASE,canonical(data)).commit();
     }
+    // A successful upload can be acknowledged without replacing newer local edits.
+    static boolean acknowledgeUpload(SharedPreferences prefs,JSONObject sent,long revision)throws JSONException{
+        validate(sent);
+        if(revision<prefs.getLong(REV,0))return false;
+        return prefs.edit().putLong(REV,revision).putString(BASE,canonical(sent)).commit();
+    }
     static final class Result {
         final JSONObject data;final long revision;final Action action;
         Result(JSONObject data,long revision,Action action){this.data=data;this.revision=revision;this.action=action;}
