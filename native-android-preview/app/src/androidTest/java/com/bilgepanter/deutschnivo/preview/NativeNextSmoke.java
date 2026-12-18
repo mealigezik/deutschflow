@@ -37,13 +37,17 @@ public final class NativeNextSmoke extends Instrumentation {
             AtomicReference<Throwable> failure=new AtomicReference<>();
             runOnMainSync(()->{
                 try{
+                    require(a.accountSession==null,"Isolated guest profile");
+                    // Complete the real onboarding path if Android delivers a fresh/restored setup activity.
+                    if(a.setupStep>=0)a.finishProfile();
+                    require(a.setupStep<0&&!a.isFinishing()&&!a.isDestroyed(),"Study activity ready after onboarding");
                     Voice local=new Voice("test-de",Locale.GERMANY,Voice.QUALITY_HIGH,Voice.LATENCY_LOW,false,Collections.emptySet());
                     Voice other=new Voice("test-at",new Locale("de","AT"),Voice.QUALITY_HIGH,Voice.LATENCY_LOW,false,Collections.emptySet());
                     require(MainActivity.usableGermanVoice(local)&&MainActivity.compareGermanVoice(local,other)>0,"de-DE tie break");
                     require(!MainActivity.usableGermanVoice(new Voice("network",Locale.GERMANY,500,100,true,Collections.emptySet())),"No network TTS");
                     require(!MainActivity.usableGermanVoice(new Voice("missing",Locale.GERMANY,500,100,false,
                             Collections.singleton(android.speech.tts.TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED))),"Missing TTS");
-                    require(!a.catalogOrder.isEmpty(),"Bundled catalog");
+                    require(a.catalogOrder.size()==859,"Complete offline-first catalog");
                     JSONObject personal=new JSONObject().put("id","local:smoke-test").put("word","die Prüfaufgabe").put("meaning","deneme görevi").put("meaning_language","tr").put("category","personal").put("cefr_level","B2").put("cefr_source","estimated").put("hint_symbol","book");
                     ArrayList<JSONObject> next=new ArrayList<>(a.personalCards);next.add(personal);
                     require(a.persistPersonal(next),"Personal card stored");
@@ -55,7 +59,7 @@ public final class NativeNextSmoke extends Instrumentation {
                     a.toggleFavorite(personal);require(a.validSource(personal,3),"Favorite filter");
                     require(!a.reviews.containsKey("local:smoke-test"),"Fresh isolated review");
                     a.startSession(Collections.singletonList(personal),"Undo regression");
-                    require(a.activeCard!=null&&"local:smoke-test".equals(a.activeCard.optString("id")),"Personal card active");
+                    require(a.activeCard!=null&&"local:smoke-test".equals(a.activeCard.optString("id")),"Personal card active; page="+a.page+", setup="+a.setupStep+", cursor="+a.cursor+", session="+a.sessionCount()+", shown="+(a.activeCard==null?"null":a.activeCard.optString("id")));
                     require(a.saveReviews(),"Persist initial review state");
                     String beforeUndo=StudySync.canonical(StudySync.capture(a.prefs));
                     JSONObject unrelated=a.catalogOrder.get(0);

@@ -964,8 +964,8 @@ public final class MainActivity extends Activity {
             String word=fields[0].getText().toString().trim(),meaning=fields[1].getText().toString().trim();
             if(word.isEmpty()){fields[0].setError(ui("Zorunlu","Erforderlich","Required"));return;}if(meaning.isEmpty()){fields[1].setError(ui("Zorunlu","Erforderlich","Required"));return;}
             String id=original==null?"local:"+UUID.randomUUID():val(original,"id");
-            String normalized=word.toLowerCase(Locale.GERMAN).replaceAll("\\s+"," ");
-            for(JSONObject old:personalCards)if(!id.equals(val(old,"id"))&&normalized.equals(val(old,"word").trim().toLowerCase(Locale.GERMAN).replaceAll("\\s+"," "))){fields[0].setError(ui("Kelime zaten kayıtlı","Wort bereits gespeichert","Word already saved"));return;}
+            String normalized=normalizePersonal(word);
+            for(JSONObject old:personalCards)if(!id.equals(val(old,"id"))&&normalized.equals(normalizePersonal(val(old,"word")))){fields[0].setError(ui("Kelime zaten kayıtlı","Wort bereits gespeichert","Word already saved"));return;}
             try{
                 JSONObject row=new JSONObject();row.put("id",id);row.put("meaning_language",NativeLocale.CODES[meaningLanguage.getSelectedItemPosition()]);row.put("category","personal");String chosenLevel=choices[levels.getSelectedItemPosition()];boolean automatic=chosenLevel.equals("?");if(automatic)chosenLevel=CefrEstimate.level(word,"personal");row.put("cefr_level",chosenLevel);row.put("cefr_source",automatic||original!=null&&"estimated".equals(original.optString("cefr_source"))&&chosenLevel.equals(cardLevel(original))?"estimated":"user");row.put("hint_symbol",hintKeys[symbols.getSelectedItemPosition()]);
                 for(int i=0;i<keys.length;i++)row.put(keys[i],fields[i].getText().toString().trim());

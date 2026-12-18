@@ -11,7 +11,7 @@ for i in range(1,7):
     file = catalog_dir / f'vocabulary-{i}.json'
     assert hashlib.sha256(file.read_bytes()).hexdigest() == meta['files'][file.name]
     catalog.extend(json.loads(file.read_text(encoding='utf-8')))
-assert len(catalog) == meta['count'] == 820
+assert len(catalog) == meta['count'] == 859
 assert len({x['id'] for x in catalog}) == len(catalog)
 assert all(isinstance(x['word'], str) and x['word'].strip() and isinstance(x['meaning'], str) and x['meaning'].strip() and x['example'].strip() for x in catalog)
 assert all(set(x) == {'id','word','meaning','explanation','syn','coll','example','category','priority'} for x in catalog)

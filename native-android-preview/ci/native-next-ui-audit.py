@@ -1,6 +1,6 @@
 """Static regression gate: no live data, credentials or network access."""
 from pathlib import Path
-import json,re
+import hashlib,json,re
 root=Path(__file__).resolve().parents[1]
 src=root/'app/src/main/java/com/bilgepanter/deutschnivo/preview'
 main=(src/'MainActivity.java').read_text()
@@ -32,13 +32,16 @@ print('Static guard passed; this is not device or language-quality acceptance.')
 
 facts=json.loads((root/'app/src/main/assets/word-facts.json').read_text())
 bundled={str(c['id']):c for f in (root/'catalog').glob('vocabulary-*.json') for c in json.loads(f.read_text())}
-assert set(bundled)<=set(facts)
+assert set(bundled)==set(facts)
+assert len(bundled)==859
 for identifier,row in facts.items():
     assert row['topic'] and row['pos'] and row['word']
     if identifier in bundled:
-        assert all(row[k]==bundled[identifier][k] for k in ('word','meaning'))
-    else:
-        assert re.fullmatch('[a-f0-9]{64}',row['meaning_sha'])
+        assert row['word']==bundled[identifier]['word']
+        if 'meaning' in row:
+            assert row['meaning']==bundled[identifier]['meaning']
+        else:
+            assert hashlib.sha256(bundled[identifier]['meaning'].encode('utf-8')).hexdigest()==row['meaning_sha']
     assert row.get('hint_symbol','') in ('','clock','book','sprout','link','mountain','balance','fork','shield','home','check')
     if 'cefr_level' in row:
         assert row['cefr_level'] in ('A1','A2','B1','B2','C1','C2')
