@@ -12,7 +12,7 @@ final class NativeLocale {
     static final String[] FLAGS={"🇬🇧","🇩🇪","🇹🇷","🇸🇦","🇧🇬","🇪🇸","🇮🇷","🇫🇷","🇮🇳","🇰🇷","🇵🇱","🇵🇹","🇷🇴","🇷🇺","🇺🇦","🇨🇳"};
     final Context context; final JSONObject core, nativeStrings, english;
     private JSONObject pack=new JSONObject();
-    final JSONObject extraStrings, cloudStrings;
+    final JSONObject extraStrings, cloudStrings, supplementalCards;
     String cloud(String key){
         String value=lookup(cloudStrings.optJSONObject(language),key);
         return value.isEmpty()?lookup(cloudStrings.optJSONObject("en"),key):value;
@@ -20,7 +20,7 @@ final class NativeLocale {
     String language="en";
     NativeLocale(Context c){
         context=c;
-        cloudStrings=read("native-cloud.json");core=read("native-core.json");nativeStrings=read("native-ui.json");english=read("translations/en.json").optJSONObject("ui");extraStrings=read("native-next-ui.json");
+        supplementalCards=read("native-card-supplement.json").optJSONObject("cards");cloudStrings=read("native-cloud.json");core=read("native-core.json");nativeStrings=read("native-ui.json");english=read("translations/en.json").optJSONObject("ui");extraStrings=read("native-next-ui.json");
     }
     static boolean supports(String code){return Arrays.asList(CODES).contains(code);}
     static String name(String code){int i=Arrays.asList(CODES).indexOf(code);return NAMES[i<0?0:i];}
@@ -51,10 +51,28 @@ final class NativeLocale {
         if(s.isEmpty())s=lookup(pack.optJSONObject("ui"),turkish);
         return s.isEmpty()?englishText:s;
     }
+    private boolean matchesSource(JSONObject row,JSONObject card){
+        return row!=null&&row.optString("word").equals(card.optString("word"))&&row.optString("source").equals(card.optString("meaning"));
+    }
+    private JSONObject supplemental(JSONObject card){
+        JSONObject row=supplementalCards==null?null:supplementalCards.optJSONObject(card.optString("id"));
+        return matchesSource(row,card)?row:null;
+    }
     private JSONObject translation(JSONObject card){
-        JSONObject cards=pack.optJSONObject("cards");if(cards==null)return null;
-        JSONObject row=cards.optJSONObject(card.optString("id"));
-        return row!=null&&row.optString("word").equals(card.optString("word"))&&row.optString("source").equals(card.optString("meaning"))?row:null;
+        JSONObject cards=pack.optJSONObject("cards");
+        JSONObject row=cards==null?null:cards.optJSONObject(card.optString("id"));
+        if(matchesSource(row,card)&&!row.optString("meaning").trim().isEmpty())return row;
+        JSONObject entry=supplemental(card);
+        if(entry==null)return null;
+        String meaning=lookup(entry.optJSONObject("meaning"),language);
+        if(meaning.trim().isEmpty())return null;
+        try{return new JSONObject().put("meaning",meaning);}catch(JSONException ignored){return null;}
+    }
+    String germanExample(JSONObject card){
+        String original=card.optString("example","");
+        JSONObject entry=supplemental(card);
+        if(entry!=null&&original.equals(entry.optString("originalExample")))return entry.optString("germanExample");
+        return original;
     }
     boolean localCard(JSONObject card){return card.optString("id").startsWith("local:");}
     String meaningLanguage(JSONObject card){if(!localCard(card))return translated(card)?language:"de";String source=card.optString("meaning_language","tr");if(language.equals(source))return source;return card.optString("explanation").trim().isEmpty()?source:"de";}
@@ -71,9 +89,16 @@ final class NativeLocale {
     String example(JSONObject card){
         String original=card.optString("example","");
         if(localCard(card)){if(language.equals(card.optString("meaning_language","tr")))return original;StringBuilder local=new StringBuilder();for(String line:original.split("\\n")){int split=line.indexOf(" = ");String de=split>=0?line.substring(0,split):line;if(!de.trim().isEmpty()){if(local.length()>0)local.append("\n");local.append(de.trim());}}return local.toString();}
-        if(language.equals("tr"))return original;
         JSONObject row=translation(card);
-        if(row!=null&&original.equals(row.optString("originalExample"))&&!row.optString("example","").isEmpty())return row.optString("example");
+        if(!language.equals("tr")&&row!=null&&original.equals(row.optString("originalExample"))&&!row.optString("example","").isEmpty())return row.optString("example");
+        JSONObject entry=supplemental(card);
+        if(entry!=null&&original.equals(entry.optString("originalExample"))){
+            String german=entry.optString("germanExample");
+            if(language.equals("tr"))return german+" = "+entry.optString("turkishExample");
+            if(language.equals("en"))return german+" = "+entry.optString("englishExample");
+            return german;
+        }
+        if(language.equals("tr"))return original;
         if(!original.contains(" = "))return original;
         StringBuilder b=new StringBuilder();for(String line:original.split("\\n")){int split=line.indexOf(" = ");String de=split>=0?line.substring(0,split):line;if(split>=0&&!de.trim().isEmpty()){if(b.length()>0)b.append("\n\n");b.append(de.trim());}}
         return b.toString();

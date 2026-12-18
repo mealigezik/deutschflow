@@ -46,3 +46,32 @@ for identifier,row in facts.items():
     if 'cefr_level' in row:
         assert row['cefr_level'] in ('A1','A2','B1','B2','C1','C2')
 print('Metadata rows',len(facts),'exam-list matches',sum('cefr_level' in row for row in facts.values()))
+
+# Source-bound supplemental translations: 39 cards × 14 meanings.
+supplement=json.loads((root/'app/src/main/assets/native-card-supplement.json').read_text())
+assert supplement['review_status']=='model-produced; native-speaker review pending'
+assert set(supplement['cards'])==set(map(str,range(823,862)))
+for card_id,row in supplement['cards'].items():
+    source=bundled[card_id]
+    assert row['word']==source['word'] and row['source']==source['meaning']
+    assert row['originalExample']==source['example']
+    assert set(row['meaning'])==languages|{'en'}
+    assert all(isinstance(s,str) and s.strip() for s in row['meaning'].values())
+    assert all(row[field].strip() for field in ('germanExample','turkishExample','englishExample'))
+    assert row['originalExample'] in (row['germanExample']+' ('+row['turkishExample']+')',row['germanExample']+' - '+row['turkishExample'])
+print('Supplemental translations: 39 × 14 = 546 source-bound glosses; 39 English examples; German examples in all other languages')
+
+# C2-target editorial candidates remain out of the shipped catalog.
+draft=json.loads((root.parent/'ops/staging/c2-candidate-cards.json').read_text())
+assert draft['status']=='staging_review_only'
+drafts=draft['cards']
+assert len(drafts)==15
+assert len({r['candidate_id'] for r in drafts})==15
+assert len({r['word'].casefold().strip() for r in drafts})==15
+known_words={r['word'].casefold().strip() for r in facts.values()}
+for r in drafts:
+    assert r['target_level']=='C2' and r['publish'] is False
+    assert r['review_status']=='linguistic_review_required'
+    assert r['word'].casefold().strip() not in known_words
+    assert all(r[k].strip() for k in ('meaning_tr','explanation_de','synonyms_de','collocation_de','example_de','example_tr','pos','grammar','topic'))
+print('15 original C2-target candidates validated structurally (staging, not published)')

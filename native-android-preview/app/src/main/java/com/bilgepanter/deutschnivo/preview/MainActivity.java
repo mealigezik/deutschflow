@@ -955,7 +955,7 @@ public final class MainActivity extends Activity {
                 else if(sourceLanguage.equals("de"))fields[1].setText(val(match,"explanation"));
                 else if(sourceLanguage.equals(locale.language)&&locale.translated(match))fields[1].setText(locale.meaning(match));
             }
-            for(int i=2;i<keys.length;i++){if(fields[i].getText().toString().trim().isEmpty()){String value=val(match,keys[i]);if(keys[i].equals("example")&&!sourceLanguage.equals("tr")){StringBuilder german=new StringBuilder();for(String line:value.split("\\n")){String sentence=originalSentence(line);if(!sentence.isEmpty()){if(german.length()>0)german.append("\n");german.append(sentence);}}value=german.toString();}fields[i].setText(value);}}
+            for(int i=2;i<keys.length;i++){if(fields[i].getText().toString().trim().isEmpty()){String value=val(match,keys[i]);if(keys[i].equals("example")&&!sourceLanguage.equals("tr")){StringBuilder german=new StringBuilder();for(String line:locale.germanExample(match).split("\\n")){String sentence=originalSentence(line);if(!sentence.isEmpty()){if(german.length()>0)german.append("\n");german.append(sentence);}}value=german.toString();}fields[i].setText(value);}}
             // Leave automatic levels in estimate mode; a user may explicitly choose a level.
             int hi=Arrays.asList(hintKeys).indexOf(hintKey(match));if(hi>0&&symbols.getSelectedItemPosition()==0)symbols.setSelection(hi);
             Toast.makeText(this,ui("Katalog bilgileri eklendi. Kaydetmeden önce kontrol et.","Wortschatzdaten ergänzt. Vor dem Speichern prüfen.","Catalog fields filled. Review before saving."),Toast.LENGTH_LONG).show();
